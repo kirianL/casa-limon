@@ -78,6 +78,7 @@
 :root {
   /* Colour */
   --wash: #fefefe;
+  --page: var(--wash);
   --paper: #ffffff;
   --ink: #07130d;
   --deep: #08130d;
@@ -135,6 +136,8 @@
   /* Motion */
   --duration-fast: 0.12s;
   --duration-quick: 0.15s;
+  --duration-swap: 0.16s;
+  --duration-settle: 0.18s;
   --duration-medium: 0.2s;
   --duration-pop: 0.22s;
   --duration-panel: 0.26s;

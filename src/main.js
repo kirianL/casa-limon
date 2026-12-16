@@ -15,6 +15,7 @@ import { initImages } from "./js/images.js";
 import { initSmoothScroll } from "./js/scroll.js";
 import { initTheme } from "./js/theme.js";
 import { initDetails } from "./js/details.js";
+import { onIdle, preload } from "./js/media.js";
 
 initImages();
 initSmoothScroll();
@@ -28,7 +29,13 @@ initDemo();
 const dialogs = initDialogs();
 const race = initRace();
 const raceStart = initRaceStart(race);
-initRaceMap({ race, raceStart, dialogs });
-initPricing();
+const raceMap = initRaceMap({ race, raceStart, dialogs });
+initPricing({ onSelectMapStop: (id) => raceMap?.selectStop(id) });
 initJetty();
 initClock();
+
+onIdle(() => {
+  preload(
+    Array.from({ length: 13 }, (_, i) => `/assets/art/racer-${String(i + 1).padStart(2, "0")}.png`)
+  );
+});

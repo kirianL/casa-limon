@@ -88,8 +88,8 @@
   object-fit: cover;
   image-rendering: pixelated;
   opacity: 0;
-  visibility: hidden;
-  transition: opacity var(--duration-medium) steps(4, end), visibility 0s;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .fleet[data-tier="0"] .tier[data-n="0"],
@@ -97,7 +97,7 @@
 .fleet[data-tier="2"] .tier[data-n="2"],
 .fleet[data-tier="3"] .tier[data-n="3"] {
   opacity: 1;
-  visibility: visible;
+  z-index: 2;
 }
 
 .fleet-key {
@@ -421,6 +421,10 @@
   white-space: nowrap;
 }
 
+.bars.is-dragging .bar-rail > span {
+  transition: none;
+}
+
 .provider-bar:active,
 .provider-bar[aria-expanded="true"] {
   background: var(--mist);
@@ -492,7 +496,7 @@
   }
 
   .type-row {
-    grid-template-columns: 1fr 2fr 1fr 1fr;
+    grid-template-columns: minmax(5.4em, 1.15fr) minmax(0, 1.55fr) auto auto;
   }
 
   .type-row > span:nth-child(3) {
@@ -565,7 +569,7 @@
   }
 
   .type-row {
-    grid-template-columns: 1fr auto 1fr 1fr;
+    grid-template-columns: minmax(5.2em, 1.1fr) minmax(0, 1.4fr) auto auto;
   }
 
   .amount span:first-child {
@@ -791,6 +795,112 @@
   color: var(--low);
 }
 
+.directory {
+  display: grid;
+  gap: 24px;
+}
+
+.field-index {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  border-bottom: var(--rule);
+}
+
+.field-index [role="tablist"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+
+.field-index [role="tab"] {
+  background: none;
+  color: var(--low);
+  padding: 10px 0 12px;
+  min-height: 44px;
+  font-size: var(--text-body);
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.field-index [role="tab"][aria-selected="true"] {
+  color: var(--deep);
+  font-weight: 500;
+  box-shadow: inset 0 -2px 0 var(--accent-text);
+}
+
+.field-panels > [role="tabpanel"] {
+  scroll-margin-top: 24px;
+}
+
+.field-zones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-top: 10px;
+  color: var(--low);
+}
+
+.field-zones button {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.field-zones button[aria-pressed="true"] {
+  color: var(--deep);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: default;
+}
+
+.food-dish {
+  color: var(--deep);
+  font-weight: 500;
+  max-width: 64ch;
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+.food-hours {
+  font-family: var(--font-code);
+  font-size: 0.85em;
+  color: var(--low);
+  font-variant-numeric: tabular-nums;
+}
+
+.field-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding-block: 8px;
+  text-align: left;
+  color: var(--accent-text);
+  font-weight: 500;
+  border-bottom: var(--rule);
+}
+
+.food-glossary {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 16px;
+  margin-top: 4px;
+}
+
+.food-glossary dt {
+  color: var(--deep);
+  font-weight: 500;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .modes [role="tab"][aria-selected="false"]:hover {
     background: var(--foam);
@@ -815,6 +925,12 @@
     text-underline-offset: 4px;
     text-decoration: underline;
   }
+
+  .field-index [role="tab"][aria-selected="false"]:hover,
+  .field-zones button[aria-pressed="false"]:hover,
+  .field-more:hover {
+    color: var(--accent-hover);
+  }
 }
 
 @media (pointer: coarse), (max-width: 767px) {
@@ -823,7 +939,9 @@
   }
 
   .stays .stays-tabs button,
-  .stay-links a {
+  .stay-links a,
+  .field-zones button,
+  .field-index [role="tab"] {
     min-height: 44px;
   }
 }

@@ -1,4 +1,6 @@
 import { $, formatColones, formatDuration, reducedMotion } from "./helpers.js";
+import { preload } from "./media.js";
+import { createSwap } from "./swap.js";
 import { rollText } from "./text-roll.js";
 
 const STEPS = [
@@ -50,9 +52,11 @@ export function initDemo() {
   const lamp = $(".lamp", cli.closest(".experiment"));
   const state = $("[data-demo-state]");
   const usage = $("[data-demo-usage]");
-  const art = $(".demo-art");
   const picture = $(".demo-picture");
   const again = $(".demo-again", cli);
+  const swapArt = createSwap(picture, { duration: 0 });
+
+  preload(STEPS.map((step) => `/assets/art/${step.art}`));
 
   let index = 0;
   let raf = 0;
@@ -70,11 +74,7 @@ export function initDemo() {
   const setIcon = (id) => runIcon?.setAttribute("href", `#${id}`);
 
   const showArt = (step) => {
-    art.src = `/assets/art/${step.art}`;
-    art.alt = step.alt;
-    picture.classList.remove("is-swapping");
-    void picture.offsetWidth;
-    picture.classList.add("is-swapping");
+    swapArt(`/assets/art/${step.art}`, step.alt);
   };
 
   const renderStep = (i) => {
@@ -115,30 +115,18 @@ export function initDemo() {
       if (typeof title.animate === "function") {
         finishAnims.push(
           title.animate(
-            reduce
-              ? [{ opacity: 0.45 }, { opacity: 1 }]
-              : [
-                  { opacity: 0, transform: "translateY(4px)" },
-                  { opacity: 1, transform: "none" },
-                ],
-            { duration: reduce ? 120 : 220, easing: reduce ? "ease" : easeOut }
+            reduce ? [{ opacity: 0.6 }, { opacity: 1 }] : [{ opacity: 0.5 }, { opacity: 1 }],
+            { duration: reduce ? 120 : 180, easing: reduce ? "ease" : easeOut }
           )
         );
       }
       if (typeof again.animate === "function") {
         finishAnims.push(
           again.animate(
-            reduce
-              ? [{ opacity: 0.45 }, { opacity: 1 }]
-              : [
-                  { opacity: 0, transform: "translateY(4px)" },
-                  { opacity: 1, transform: "none" },
-                ],
+            reduce ? [{ opacity: 0.6 }, { opacity: 1 }] : [{ opacity: 0.45 }, { opacity: 1 }],
             {
-              duration: reduce ? 120 : 200,
-              delay: reduce ? 0 : 40,
+              duration: reduce ? 120 : 180,
               easing: reduce ? "ease" : easeOut,
-              fill: "backwards",
             }
           )
         );

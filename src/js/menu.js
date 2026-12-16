@@ -1,24 +1,37 @@
 import { $, reducedMotion } from "./helpers.js";
 
-const CLOSE_MS = 130;
+const CLOSE_MS = 200;
 
 export function initMenu() {
   const trigger = $(".menu-trigger");
   const list = $("#menu-list");
+  const hero = $(".hero");
+  const copy = $(".a-hero-copy");
   if (!trigger || !list) return;
 
   let closeTimer = 0;
+  let openRaf = 0;
 
   const setOpen = (open, { immediate = false } = {}) => {
     window.clearTimeout(closeTimer);
+    window.cancelAnimationFrame(openRaf);
     trigger.setAttribute("aria-expanded", String(open));
     trigger.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    hero?.classList.toggle("is-menu-open", open);
+    if (copy) copy.inert = open;
+
     if (open) {
       list.hidden = false;
-      if (!reducedMotion()) void list.offsetHeight;
-      list.classList.add("is-open");
+      if (reducedMotion()) {
+        list.classList.add("is-open");
+      } else {
+        openRaf = window.requestAnimationFrame(() => {
+          list.classList.add("is-open");
+        });
+      }
       return;
     }
+
     list.classList.remove("is-open");
     if (immediate || reducedMotion() || list.hidden) {
       list.hidden = true;

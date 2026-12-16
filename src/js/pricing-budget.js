@@ -1,4 +1,4 @@
-import { $, $$, formatColones as money, plural } from "./helpers.js";
+import { $, $$, formatColones as money, plural, reducedMotion } from "./helpers.js";
 import {
   LODGING, FOOD, STOP, TRANSPORT, SCENARIOS, budgetBase, budgetStops, tierForStops,
 } from "./pricing-data.js";
@@ -23,7 +23,19 @@ export function initBudget(onChange) {
   const barButtons = $$("[data-b-lodging]", panel);
   const fleet = $('[data-fleet="budget"]', panel);
 
+  const list = $(".bars", panel);
+
   const barButton = (key) => $(`[data-b-lodging="${key}"]`, panel);
+  let draggingSlider = false;
+  let pendingSliderRaf = 0;
+  let fleetTimer = 0;
+
+  const setFleetTier = (stops) => {
+    const nextTier = String(tierForStops(stops));
+    if (fleet.dataset.tier !== nextTier) {
+      fleet.dataset.tier = nextTier;
+    }
+  };
 
   const collapse = () => {
     barButtons.forEach((button) => {
@@ -58,12 +70,14 @@ export function initBudget(onChange) {
     button.setAttribute("aria-expanded", "true");
   };
 
-  const render = () => {
+  const render = ({ reorder = true, syncFleet = true, syncSlider = true } = {}) => {
     const lodging = LODGING[state.lodging];
     const base = budgetBase(state.lodging);
     const stops = budgetStops(state.budget, state.lodging);
 
-    slider.value = String(state.budget);
+    if (syncSlider) {
+      slider.value = String(state.budget);
+    }
     valueEl.textContent = fmt(state.budget);
     stopsEl.textContent = stops === 0 ? "Sin paradas" : `${plural(stops, "parada", "paradas")} al día`;
     noteEl.textContent = `con ${fmt(state.budget)} por persona`;
@@ -97,12 +111,31 @@ export function initBudget(onChange) {
       stops: budgetStops(state.budget, key),
       base: budgetBase(key),
     }));
-    items.sort((a, b) => b.stops - a.stops || a.base - b.base);
-    const list = $(".bars", panel);
-    items.forEach((item) => {
-      const button = barButton(item.key);
-      if (button && list) list.appendChild(button.parentElement);
-    });
+
+    if (reorder && list) {
+      items.sort((a, b) => b.stops - a.stops || a.base - b.base);
+      const rowEls = items.map((item) => barButton(item.key)?.parentElement).filter(Boolean);
+      const firstTop = new Map();
+      const useFlip = !reducedMotion();
+      if (useFlip) {
+        rowEls.forEach((li) => firstTop.set(li, li.getBoundingClientRect().top));
+      }
+      rowEls.forEach((li) => list.appendChild(li));
+      if (useFlip) {
+        rowEls.forEach((li) => {
+          const prev = firstTop.get(li);
+          if (prev == null) return;
+          const dy = prev - li.getBoundingClientRect().top;
+          if (Math.abs(dy) >= 0.5 && typeof li.animate === "function") {
+            li.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], {
+              duration: 220,
+              easing: "cubic-bezier(0.23, 1, 0.32, 1)",
+            });
+          }
+        });
+      }
+    }
+
     const max = Math.max(...items.map((item) => item.stops), 1);
     items.forEach((item) => {
       const button = barButton(item.key);
@@ -114,13 +147,55 @@ export function initBudget(onChange) {
       button.classList.toggle("mine", item.key === state.lodging);
     });
     barsNote.textContent = `Con ${fmt(state.budget)} por persona. Más paradas por día aparecen primero.`;
-    fleet.dataset.tier = String(tierForStops(stops));
+
+    window.clearTimeout(fleetTimer);
+    if (syncFleet) {
+      setFleetTier(stops);
+    } else {
+      fleetTimer = window.setTimeout(() => {
+        setFleetTier(budgetStops(state.budget, state.lodging));
+      }, 120);
+    }
   };
 
+  slider.addEventListener("pointerdown", () => {
+    draggingSlider = true;
+    list?.classList.add("is-dragging");
+  });
+
+  const endDrag = () => {
+    if (!draggingSlider) return;
+    draggingSlider = false;
+    list?.classList.remove("is-dragging");
+    window.cancelAnimationFrame(pendingSliderRaf);
+    pendingSliderRaf = 0;
+    render({ reorder: true, syncFleet: true, syncSlider: false });
+  };
+
+  slider.addEventListener("pointerup", endDrag);
+  slider.addEventListener("pointercancel", endDrag);
+  slider.addEventListener("change", () => {
+    draggingSlider = false;
+    list?.classList.remove("is-dragging");
+    window.cancelAnimationFrame(pendingSliderRaf);
+    pendingSliderRaf = 0;
+    render({ reorder: true, syncFleet: true, syncSlider: false });
+  });
+
   slider.addEventListener("input", () => {
+    const nextBudget = Number(slider.value);
+    if (nextBudget === state.budget) return;
+    state.budget = nextBudget;
     collapse();
-    state.budget = Number(slider.value);
-    render();
+    if (!draggingSlider) {
+      render({ reorder: true, syncFleet: false, syncSlider: false });
+      return;
+    }
+    if (pendingSliderRaf) return;
+    pendingSliderRaf = window.requestAnimationFrame(() => {
+      pendingSliderRaf = 0;
+      render({ reorder: false, syncFleet: false, syncSlider: false });
+    });
   });
 
   choices.forEach((button) => {

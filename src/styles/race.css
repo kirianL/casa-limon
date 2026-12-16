@@ -92,8 +92,12 @@
 }
 
 .origin-meta {
-  display: grid;
-  gap: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  min-height: 2.2em;
+  margin-top: 6px;
 }
 
 .origin-action {
@@ -113,8 +117,7 @@
 }
 
 [data-start-reset]:not([hidden]) {
-  justify-self: start;
-  margin-top: 6px;
+  flex: none;
 }
 
 .origin-status {
@@ -124,10 +127,6 @@
   line-height: 1.45;
   color: var(--low);
   text-align: start;
-}
-
-.origin-status:not(:empty) {
-  margin-top: 8px;
 }
 
 .origin-status.is-error {
@@ -226,6 +225,7 @@
 .finish {
   text-align: right;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .lanes:not(:has(.is-origin)) .ours .finish,
@@ -342,8 +342,8 @@ input[type="range"]::-moz-range-thumb {
 
 @keyframes origin-swap {
   from {
-    opacity: 0;
-    transform: translateY(4px);
+    opacity: 0.6;
+    transform: translateY(2px);
   }
 }
 
@@ -693,7 +693,7 @@ input[type="range"]::-moz-range-thumb {
 @container (max-width: 486px) {
   .lane-btn {
     min-height: calc(var(--ch) * 3 + 4px);
-    grid-template-columns: 18px 7em minmax(0, 1fr) 6.5ch;
+    grid-template-columns: 18px 6.6em minmax(0, 1fr) 7ch;
     gap: 8px;
   }
 

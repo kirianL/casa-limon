@@ -340,6 +340,26 @@ function fadeToWhite(r, yStart, opts = {}) {
   }
 }
 
+function fadeToTransparent(r, yStart, opts = {}) {
+  const { seed = 2, strength = 1.05, amp = 0.09 } = opts;
+  const rand = rng(seed);
+  const H = r.h, W = r.w;
+  const clear = [0, 0, 0, 0];
+  for (let y = yStart; y < H; y++) {
+    const t = (y - yStart) / Math.max(1, H - 1 - yStart);
+    for (let x = 0; x < W; x++) {
+      const wave = amp * Math.sin(x * 0.11 + seed) + amp * 0.5 * Math.sin(x * 0.37 + y * 0.25 + seed);
+      const th = Math.pow(t, 1.35) * strength + wave + (rand() - 0.5) * 0.1;
+      const b = bayer(x, y);
+      if (b < th) r.set(x, y, clear);
+    }
+  }
+  // guarantee a clean bottom edge
+  for (let x = 0; x < W; x++) {
+    for (let y = H - 2; y < H; y++) r.set(x, y, clear);
+  }
+}
+
 /* ============================================================
    HERO: Bahía de Limón al atardecer
    ============================================================ */
@@ -651,8 +671,8 @@ function paintHero(W, H, cfg) {
     waveDashes(r, 0, waterTop + Math.round(wh * 0.5), w, Math.round(wh * 0.55), [C.blue5, C.blue6, C.navy, C.blue4], { seed: seed + 3, density: 0.02, minLen: 3, maxLen: 10 });
   }
 
-  // ---- pixel fade to white at the bottom
-  fadeToWhite(r, fadeStart, { seed: seed + 5, strength: 1.12, amp: 0.1 });
+  // ---- pixel fade to transparent at the bottom
+  fadeToTransparent(r, fadeStart, { seed: seed + 5, strength: 1.12, amp: 0.1 });
   return r;
 }
 
@@ -800,7 +820,6 @@ async function buildHeroMobile() {
   // waves
   waveDashes(r, 0, horizon + 3, W, 26, [C.blue5, C.blue6, C.blue4], { seed: seed + 1, density: 0.035, minLen: 2, maxLen: 6 });
   waveDashes(r, 0, horizon + 10, W, 24, [C.blue4, C.blue5, C.blue3, C.blue6], { seed: seed + 2, density: 0.04, minLen: 2, maxLen: 7 });
-  fadeToWhite(r, fadeStart, { seed: seed + 5, strength: 1.12, amp: 0.1 });
   await savePNG(r, `${OUT}/hero-mobile.png`, 5);
 }
 

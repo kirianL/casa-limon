@@ -1,4 +1,6 @@
 import { $, $$ } from "./helpers.js";
+import { preload } from "./media.js";
+import { createSwap } from "./swap.js";
 
 const STATES = [
   {
@@ -16,23 +18,31 @@ const STATES = [
 ];
 
 export function initFeatures() {
-  $$("[data-feature]").forEach((button, index) => {
+  const buttons = $$("[data-feature]");
+  const urls = [];
+  buttons.forEach((button) => {
+    const primary = $("img[data-src-a]", button);
+    if (primary) urls.push(primary.dataset.srcA, primary.dataset.srcB);
+  });
+  preload(urls);
+
+  buttons.forEach((button, index) => {
     const data = STATES[index];
     if (!data) return;
-    const image = $("img", button);
+    const primary = $("img[data-src-a]", button);
     const state = $(".picture-state", button);
     const next = $(".picture-next", button);
     const windowEl = $(".picture-window", button);
+    if (!primary || !windowEl) return;
 
-    const preload = new Image();
-    preload.src = image.dataset.srcB;
+    const srcA = primary.dataset.srcA;
+    const srcB = primary.dataset.srcB;
+    const swap = createSwap(windowEl, { duration: 0 });
 
     button.addEventListener("click", () => {
       const pressed = button.getAttribute("aria-pressed") !== "true";
       button.setAttribute("aria-pressed", String(pressed));
       const info = pressed ? data.b : data.a;
-      image.src = pressed ? image.dataset.srcB : image.dataset.srcA;
-      image.alt = info.alt;
       state.textContent = info.label;
       const first = next.firstChild;
       if (first && first.nodeType === Node.TEXT_NODE) {
@@ -40,10 +50,7 @@ export function initFeatures() {
       } else {
         next.prepend(document.createTextNode(`${info.next} `));
       }
-      windowEl.classList.remove("is-swapping");
-      void windowEl.offsetWidth;
-      windowEl.classList.add("is-swapping");
-      window.setTimeout(() => windowEl.classList.remove("is-swapping"), 360);
+      swap(pressed ? srcB : srcA, info.alt);
     });
   });
 }

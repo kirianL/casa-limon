@@ -260,7 +260,7 @@
   background: var(--ocean);
   color: var(--wash);
   font: 400 var(--text-caption)/1.4 var(--font-code);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 16px);
 }
 
 .a-status-in {
@@ -332,6 +332,10 @@
     overflow-wrap: anywhere;
   }
 
+  .a-status {
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), 24px);
+  }
+
   .a-status-in {
     gap: 12px;
   }
@@ -350,6 +354,10 @@
 @media (max-width: 389px) {
   .a-foot-cols {
     grid-template-columns: repeat(2, minmax(0, 1fr)) fit-content(40%);
+  }
+
+  .a-status {
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), 24px);
   }
 
   .a-status-in {

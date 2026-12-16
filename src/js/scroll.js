@@ -58,6 +58,12 @@ export async function initSmoothScroll() {
   });
 }
 
+export function setScrollLocked(locked) {
+  if (!lenis) return;
+  if (locked) lenis.stop();
+  else lenis.start();
+}
+
 export function scrollToId(id) {
   const target = document.getElementById(id);
   if (!target) return;

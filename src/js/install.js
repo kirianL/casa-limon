@@ -13,6 +13,34 @@ const CTA_ROUTES = {
   "cta-tab-bici": "bici: Limón a Moín por la ciclovía del tren, 20 min, 7 km",
 };
 
+function lockCommandHeight(install, notes) {
+  const code = $(".a-cmd code", install);
+  const note = $("[data-note]", install);
+  if (!code || !note) return;
+
+  const measure = () => {
+    const saved = note.textContent;
+    code.style.minHeight = "";
+    let maxHeight = code.getBoundingClientRect().height;
+    Object.values(notes).forEach((text) => {
+      note.textContent = text;
+      const h = code.getBoundingClientRect().height;
+      if (h > maxHeight) maxHeight = h;
+    });
+    note.textContent = saved;
+    if (maxHeight > 0) {
+      code.style.minHeight = `${Math.ceil(maxHeight)}px`;
+    }
+  };
+
+  measure();
+  if (typeof ResizeObserver === "function") {
+    const ro = new ResizeObserver(() => measure());
+    ro.observe(code);
+  }
+  document.fonts?.ready?.then(() => measure());
+}
+
 export function initInstall() {
   const heroInstall = $("#tab-muelle")?.closest(".install");
   const ctaInstall = $("#cta-tab-bus")?.closest(".install");
@@ -22,6 +50,7 @@ export function initInstall() {
     if (!install) return;
     const tablist = $("[role='tablist']", install);
     if (!tablist) return;
+    lockCommandHeight(install, notes);
     initTabs(tablist, (tab) => {
       const text = notes[tab.id];
       if (!text) return;
@@ -54,7 +83,7 @@ export function initInstall() {
       const word = $(".copy-word", button);
       const ok = await copyText(text);
       button.dataset.copied = ok ? "true" : "false";
-      if (word) rollText(word, ok ? "Copiado" : "No se pudo copiar", { duration: 220, stagger: 16 });
+      if (word) rollText(word, ok ? "Copiado" : "Sin copia", { duration: 220, stagger: 16 });
       if (live) {
         live.textContent = ok
           ? "Copiado al portapapeles."

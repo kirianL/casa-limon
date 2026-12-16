@@ -1,0 +1,375 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_metadata": {
+    "title": "Directorio curado de sodas y cocina en Limón centro, Cahuita y Puerto Viejo",
+    "province": "Limón",
+    "country": "Costa Rica",
+    "language": "es",
+    "last_verified_date": "2026-12-16",
+    "official_sources": [
+      {
+        "label": "ICT, Guía Turística Cultural de Caribe",
+        "url": "https://www.ict.go.cr/flipbook/guias/PDF/GUIA%20DE%20CARIBE.pdf"
+      },
+      {
+        "label": "Visit Costa Rica (ICT), gastronomía del Caribe",
+        "url": "https://es.visitcostarica.com/blog/10-dishes-you-have-try-when-you-visit-caribbean"
+      },
+      {
+        "label": "CATCCAS, Cámara de Turismo y Comercio del Caribe Sur",
+        "url": "https://www.caribesurturismo.org/afiliados"
+      }
+    ],
+    "notes": {
+      "prices": "Solo se muestran montos exactos en colones cuando provienen de una carta oficial publicada por el propio negocio. En los demás locales se indica el rango de referencia.",
+      "maps": "Todos los enlaces de Google Maps usan búsqueda limpia verificada sin inventar place_id.",
+      "exclusions": "No se incluyen locales marcados como cerrados temporalmente ni fichas sin verificación primaria vigente."
+    }
+  },
+  "summary": {
+    "total_listings": 16,
+    "counts_by_place": {
+      "limon": 4,
+      "cahuita": 4,
+      "puerto": 8
+    }
+  },
+  "listings": [
+    {
+      "id": "soda-el-patty",
+      "name": "Soda El Patty",
+      "place": "limon",
+      "zone": "Avenida 5 y Calle 7, Limón centro",
+      "category": "soda_caribena",
+      "signature_dishes": ["Patí", "Rice and beans", "Bochinche casado"],
+      "price_tier": "economico",
+      "price_range_crc": null,
+      "vegetarian_friendly": false,
+      "hours_summary_es": null,
+      "summary_es": "Soda caribeña en el centro de Limón, regentada por doña Elma Frederick Steward, reconocida por su patí horneado y rice and beans.",
+      "highlights": ["Cocina afrocaribeña", "Patí horneado en casa", "Desayuno y almuerzo"],
+      "links": {
+        "official_website": "https://www.facebook.com/p/Soda-El-Patty-61550274854094",
+        "institutional_url": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Soda+El+Patty+Lim%C3%B3n+Costa+Rica"
+      },
+      "verification_source": "Clínica Somedica, Frommer's, TripAdvisor"
+    },
+    {
+      "id": "restaurante-kalisi",
+      "name": "Restaurante Kalisi (Caribbean Kalisi)",
+      "place": "limon",
+      "zone": "Calle 6 entre Avenidas 3 y 4, Limón centro",
+      "category": "restaurante",
+      "signature_dishes": ["Macarela en escabeche", "Rabo de res", "Rice and beans"],
+      "price_tier": "medio",
+      "price_range_crc": null,
+      "vegetarian_friendly": true,
+      "hours_summary_es": null,
+      "summary_es": "Cafetería y cocina caribeña recomendada por el ICT y Visit Costa Rica para probar macarela en escabeche, rabo de res y rice and beans.",
+      "highlights": ["Recomendado por el ICT", "Opciones vegetarianas", "Café y repostería"],
+      "links": {
+        "official_website": "https://facebook.com/CaribbeanKalisi",
+        "institutional_url": "https://es.visitcostarica.com/blog/10-dishes-you-have-try-when-you-visit-caribbean",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Restaurante+Kalisi+Lim%C3%B3n+Costa+Rica"
+      },
+      "verification_source": "ICT Guía Turística Cultural de Caribe, Visit Costa Rica, TripAdvisor"
+    },
+    {
+      "id": "red-snapper-mirador",
+      "name": "Red Snapper Restaurante & Mirador",
+      "place": "limon",
+      "zone": "Santa Eduviges, Limón centro",
+      "category": "marisqueria",
+      "signature_dishes": ["Pargo rojo entero", "Ceviche de mariscos", "Mariscos frescos"],
+      "price_tier": "medio",
+      "price_range_crc": null,
+      "vegetarian_friendly": true,
+      "hours_summary_es": null,
+      "summary_es": "Restaurante-mirador en lo alto de Santa Eduviges con ficha en Visit Costa Rica, dedicado a pescados y mariscos frente a la bahía.",
+      "highlights": ["Ficha oficial en Visit Costa Rica", "Vista panorámica", "Opciones vegetarianas"],
+      "links": {
+        "official_website": null,
+        "institutional_url": "https://www.visitcostarica.com/red-snapper",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Red+Snapper+Mirador+Santa+Eduviges+Lim%C3%B3n"
+      },
+      "verification_source": "Visit Costa Rica (ICT), Frommer's, TripAdvisor"
+    },
+    {
+      "id": "restaurante-cocori",
+      "name": "Restaurante Cocori",
+      "place": "limon",
+      "zone": "Playa Bonita, 500 m al sur, Limón",
+      "category": "restaurante",
+      "signature_dishes": ["Rice and beans", "Sopa de mariscos", "Pescado fresco"],
+      "price_tier": "medio",
+      "price_range_crc": null,
+      "vegetarian_friendly": false,
+      "hours_summary_es": null,
+      "summary_es": "Restaurante frente al mar en Playa Bonita con cocina costarricense, mariscos y especialidades del Caribe desde hace más de veinte años.",
+      "highlights": ["Frente al mar", "Desayuno, almuerzo y cena", "Sitio oficial activo"],
+      "links": {
+        "official_website": "https://www.hotelplayabonita.com/restaurante-cocori",
+        "institutional_url": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Restaurante+Cocori+Playa+Bonita+Lim%C3%B3n"
+      },
+      "verification_source": "Sitio oficial Hotel Playa Bonita, TripAdvisor"
+    },
+    {
+      "id": "soda-kawe",
+      "name": "Soda Kawe",
+      "place": "cahuita",
+      "zone": "100 m al norte del Parque Nacional Cahuita",
+      "category": "soda_caribena",
+      "signature_dishes": ["Casado", "Rice and beans con coco", "Gallo pinto"],
+      "price_tier": "economico",
+      "price_range_crc": null,
+      "vegetarian_friendly": true,
+      "hours_summary_es": "Abre desde las 5:30",
+      "summary_es": "Soda familiar junto a la entrada principal del Parque Nacional Cahuita, con platos preparados a la leña y batidos naturales.",
+      "highlights": ["Cocina a la leña", "Opciones vegetarianas y veganas", "A pasos del parque"],
+      "links": {
+        "official_website": "https://facebook.com/kawecahuita/",
+        "institutional_url": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Soda+Kawe+Cahuita"
+      },
+      "verification_source": "Instagram oficial @soda_kawe, TripAdvisor, Puerto Viejo Satellite"
+    },
+    {
+      "id": "sobre-las-olas",
+      "name": "Sobre Las Olas",
+      "place": "cahuita",
+      "zone": "Camino a Playa Negra, Cahuita",
+      "category": "marisqueria",
+      "signature_dishes": ["Carpaccio de pargo", "Pasta con camarones", "Mahi-mahi en salsa de coco"],
+      "price_tier": "medio",
+      "price_range_crc": null,
+      "vegetarian_friendly": true,
+      "hours_summary_es": null,
+      "summary_es": "Restaurante frente al mar en el camino a Playa Negra donde se cruzan los mariscos frescos del Caribe con pasta y técnicas italianas.",
+      "highlights": ["Frente al mar", "Opciones veganas", "Jardín y hamacas"],
+      "links": {
+        "official_website": "https://facebook.com/R.LasOlas/",
+        "institutional_url": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Sobre+las+Olas+Cahuita"
+      },
+      "verification_source": "National Geographic, Frommer's, HappyCow"
+    },
+    {
+      "id": "reggae-bar-cahuita",
+      "name": "Reggae Bar",
+      "place": "cahuita",
+      "zone": "Carretera de Playa Negra, Cahuita",
+      "category": "restaurante",
+      "signature_dishes": ["Pescado fresco", "Pollo asado", "Hamburguesas"],
+      "price_tier": "economico",
+      "price_range_crc": null,
+      "vegetarian_friendly": false,
+      "hours_summary_es": null,
+      "summary_es": "Bar-restaurante informal frente a Playa Negra con cocina sencilla a la parrilla y música en vivo por la tarde.",
+      "highlights": ["Frente a Playa Negra", "Platos sencillos", "Música en vivo"],
+      "links": {
+        "official_website": null,
+        "institutional_url": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Reggae+Bar+Playa+Negra+Cahuita"
+      },
+      "verification_source": "TripAdvisor, Puerto Viejo Satellite"
+    },
+    {
+      "id": "cahuitas-taste",
+      "name": "Cahuita's Taste Caribbean Soul Food",
+      "place": "cahuita",
+      "zone": "Barrio El Cacao, Cahuita",
+      "category": "restaurante",
+      "signature_dishes": ["Rice and beans con mariscos", "Salsa caribeña", "Rasta pasta"],
+      "price_tier": "medio",
+      "price_range_crc": {
+        "min": 6000,
+        "max": 20000,
+        "source": "carta oficial en cahuitastaste.com"
+      },
+      "vegetarian_friendly": true,
+      "hours_summary_es": "Lun a sáb, 12:00 a 20:00",
+      "summary_es": "Cocina afrocaribeña en Barrio El Cacao con jardín, cocina abierta y clases dirigidas por la chef Doria Sequeira Sellers.",
+      "highlights": ["Menú oficial publicado", "Opciones veganas", "Clases de cocina"],
+      "links": {
+        "official_website": "https://cahuitastaste.com/",
+        "institutional_url": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Cahuita%27s+Taste+Caribbean+Soul+Food"
+      },
+      "verification_source": "Menú oficial cahuitastaste.com, TripAdvisor"
+    },
+    {
+      "id": "lidias-place",
+      "name": "Restaurante Lidia's Place",
+      "place": "puerto",
+      "zone": "Avenida 67 y Calle 217, Puerto Viejo",
+      "category": "soda_caribena",
+      "signature_dishes": ["Pollo en salsa caribeña", "Patacones", "Pargo rojo"],
+      "price_tier": "medio",
+      "price_range_crc": null,
+      "vegetarian_friendly": true,
+      "hours_summary_es": "Cierra los lunes",
+      "summary_es": "Soda tradicional de Puerto Viejo atendida por doña Lidia Palmer y su familia, centrada en salsa caribeña y rice and beans de coco.",
+      "highlights": ["Clásico local familiar", "Opciones vegetarianas y veganas", "Salsa caribeña casera"],
+      "links": {
+        "official_website": "https://facebook.com/Lidias-place-154391557914567/",
+        "institutional_url": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Lidia%27s+Place+Puerto+Viejo"
+      },
+      "verification_source": "The Tico Times, TripAdvisor, Puerto Viejo Satellite"
+    },
+    {
+      "id": "bread-and-chocolate",
+      "name": "Bread & Chocolate",
+      "place": "puerto",
+      "zone": "Calle 215, centro de Puerto Viejo",
+      "category": "cafe_panaderia",
+      "signature_dishes": ["Bagels caseros", "Pancakes caribeños", "Chocolate bean to bar"],
+      "price_tier": "medio",
+      "price_range_crc": null,
+      "vegetarian_friendly": true,
+      "hours_summary_es": "Mar a sáb 6:30 a 18:30, dom hasta 14:30",
+      "summary_es": "Panadería y cafetería de Puerto Viejo con desayunos completos, repostería horneada cada mañana y chocolate artesanal local.",
+      "highlights": ["Panadería propia", "Chocolate de cacao local", "Opciones veganas"],
+      "links": {
+        "official_website": "https://breadandchocolatecr.com/",
+        "institutional_url": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Bread+and+Chocolate+Puerto+Viejo"
+      },
+      "verification_source": "Sitio oficial breadandchocolatecr.com, Frommer's, Puerto Viejo Satellite"
+    },
+    {
+      "id": "restaurante-tamara",
+      "name": "Restaurante Tamara",
+      "place": "puerto",
+      "zone": "Avenida 71, calle principal, Puerto Viejo",
+      "category": "restaurante",
+      "signature_dishes": ["Rondón", "Pollo en salsa caribeña", "Ceviche de camarón"],
+      "price_tier": "medio",
+      "price_range_crc": {
+        "min": 4800,
+        "max": 13000,
+        "source": "carta oficial en tamaracaribbeanrestaurant.com"
+      },
+      "vegetarian_friendly": true,
+      "hours_summary_es": null,
+      "summary_es": "Restaurante caribeño en operación desde 1981 sobre la calle principal, afiliado a CATCCAS, con carta oficial y rondón tradicional.",
+      "highlights": ["Afiliado CATCCAS", "Carta oficial con precios", "Opciones veganas"],
+      "links": {
+        "official_website": "https://www.tamaracaribbeanrestaurant.com/",
+        "institutional_url": "https://www.caribesurturismo.org/afiliados",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Restaurante+Tamara+Puerto+Viejo"
+      },
+      "verification_source": "Carta oficial, CATCCAS afiliados, TripAdvisor"
+    },
+    {
+      "id": "koki-beach",
+      "name": "KOKi Beach Restaurant & Bar",
+      "place": "puerto",
+      "zone": "Avenida 71 entre Calles 217 y 219, Puerto Viejo",
+      "category": "restaurante",
+      "signature_dishes": ["Langosta al ajillo", "Pulpo a la parrilla", "Tacos vegetarianos"],
+      "price_tier": "especial",
+      "price_range_crc": null,
+      "vegetarian_friendly": true,
+      "hours_summary_es": "Cierra los lunes",
+      "summary_es": "Restaurante frente al mar afiliado a CATCCAS que combina pescados y mariscos del Caribe con técnicas latinas y opciones vegetales.",
+      "highlights": ["Afiliado CATCCAS", "Frente al mar", "Opciones veganas y sin gluten"],
+      "links": {
+        "official_website": "http://kokibeach.blogspot.com/",
+        "institutional_url": "https://www.caribesurturismo.org/afiliados",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Koki+Beach+Puerto+Viejo"
+      },
+      "verification_source": "CATCCAS afiliados, Visit Costa Rica, TripAdvisor"
+    },
+    {
+      "id": "chile-rojo",
+      "name": "Chile Rojo",
+      "place": "puerto",
+      "zone": "Avenida 71, segundo piso junto a KOKi Beach",
+      "category": "restaurante",
+      "signature_dishes": ["Curry rojo tailandés", "Pad Thai", "Sushi fresco"],
+      "price_tier": "medio",
+      "price_range_crc": {
+        "min": 4000,
+        "max": 8000,
+        "source": "entradas y bowls del menú oficial chile-rojo.com"
+      },
+      "vegetarian_friendly": true,
+      "hours_summary_es": null,
+      "summary_es": "Terraza de fusión tailandesa y barra de sushi sobre la avenida principal de Puerto Viejo, con carta propia y platos vegetales.",
+      "highlights": ["Menú oficial publicado", "Opciones veganas", "Terraza frente al mar"],
+      "links": {
+        "official_website": "https://www.chile-rojo.com/",
+        "institutional_url": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Chile+Rojo+Puerto+Viejo"
+      },
+      "verification_source": "Sitio oficial chile-rojo.com, TripAdvisor"
+    },
+    {
+      "id": "soda-shekina",
+      "name": "Soda Shekiná",
+      "place": "puerto",
+      "zone": "Calle 213, Puerto Viejo",
+      "category": "soda_caribena",
+      "signature_dishes": ["Curry de camarones con coco", "Pargo rojo", "Rice and beans"],
+      "price_tier": "economico",
+      "price_range_crc": null,
+      "vegetarian_friendly": true,
+      "hours_summary_es": null,
+      "summary_es": "Soda familiar apartada una cuadra de la vía principal, con platos caribeños caseros, curry con coco y opciones vegetarianas.",
+      "highlights": ["Cocina caribeña casera", "Opciones vegetarianas", "Terraza tranquila"],
+      "links": {
+        "official_website": "https://facebook.com/Shekinapuertoviejo/",
+        "institutional_url": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Soda+Shekina+Puerto+Viejo"
+      },
+      "verification_source": "TripAdvisor, Puerto Viejo Satellite"
+    },
+    {
+      "id": "stashus-con-fusion",
+      "name": "Stashu's Con Fusion",
+      "place": "puerto",
+      "zone": "Avenida 71, segundo piso, Puerto Viejo",
+      "category": "restaurante",
+      "signature_dishes": ["Caribbean Pad Thai", "Butter chicken", "Curry verde de guayaba"],
+      "price_tier": "medio",
+      "price_range_crc": {
+        "min": 7900,
+        "max": 11500,
+        "source": "carta oficial en stashusconfusion.com"
+      },
+      "vegetarian_friendly": true,
+      "hours_summary_es": null,
+      "summary_es": "Comedor en segundo piso que cruza ingredientes caribeños con currys asiáticos, con carta oficial pública y música en vivo los sábados.",
+      "highlights": ["Carta oficial con precios", "Opciones vegetarianas y veganas", "Música en vivo ocasional"],
+      "links": {
+        "official_website": "https://stashusconfusion.com/",
+        "institutional_url": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Stashu%27s+Con+Fusion+Puerto+Viejo"
+      },
+      "verification_source": "Menú oficial stashusconfusion.com, Fodor's"
+    },
+    {
+      "id": "de-gustibus-bakery",
+      "name": "De Gustibus Bakery",
+      "place": "puerto",
+      "zone": "Centro de Puerto Viejo, 50 m al sur de A Mi Modo",
+      "category": "cafe_panaderia",
+      "signature_dishes": ["Huevos rancheros", "Croissants horneados", "Pan artesanal"],
+      "price_tier": "economico",
+      "price_range_crc": null,
+      "vegetarian_friendly": true,
+      "hours_summary_es": "Cierra los miércoles",
+      "summary_es": "Panadería italiana y café de mañana en el centro de Puerto Viejo, orientada a desayunos, bollería y almuerzos ligeros.",
+      "highlights": ["Panadería artesanal", "Desayuno y almuerzo", "Opciones sin gluten"],
+      "links": {
+        "official_website": "https://facebook.com/degustibusbakery",
+        "institutional_url": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=De+Gustibus+Bakery+Puerto+Viejo"
+      },
+      "verification_source": "Fodor's, TripAdvisor, Puerto Viejo Satellite"
+    }
+  ]
+}

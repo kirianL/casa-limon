@@ -20,12 +20,7 @@
 }
 
 [data-theme="dark"] body {
-  background: var(--page);
   color: var(--deep);
-}
-
-[data-theme="dark"] .hero {
-  background: var(--page);
 }
 
 [data-theme="dark"] :focus-visible {

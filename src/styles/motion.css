@@ -55,22 +55,8 @@
   transition: transform var(--duration-quick) steps(2, end);
 }
 
-.tier {
-  transform: translateY(3px);
-  transition:
-    opacity var(--duration-medium) steps(4, end),
-    transform var(--duration-medium) var(--ease-out);
-}
-
-.fleet[data-tier="0"] .tier[data-n="0"],
-.fleet[data-tier="1"] .tier[data-n="1"],
-.fleet[data-tier="2"] .tier[data-n="2"],
-.fleet[data-tier="3"] .tier[data-n="3"] {
-  transform: none;
-}
-
 .a-flot .jetty-lit {
-  transition: opacity var(--duration-slow) steps(3, end);
+  transition: opacity var(--duration-medium) var(--ease-out);
 }
 
 @keyframes copy-pop {
@@ -126,7 +112,7 @@
 .menu-list.is-open > a:nth-child(4) { transition-delay: 90ms, 90ms, 0ms, 0ms; }
 
 @keyframes note-in {
-  from { opacity: 0; transform: translateY(3px); filter: blur(1px); }
+  from { opacity: 0.72; }
 }
 
 [data-note].is-swapping {
@@ -244,6 +230,10 @@ details.is-expanded > .details-body {
     boat-bob 2.8s steps(2, end) var(--duration-slow) infinite alternate;
 }
 
+.lake-boat.is-dragging {
+  animation: none;
+}
+
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .with-icon:hover .icon,
   .next-step:hover .icon,
@@ -340,13 +330,10 @@ details.is-expanded > .details-body {
   .lake-lights i,
   [data-copied="true"] .icon,
   [data-note].is-swapping,
-  .picture-window.is-swapping img,
-  .demo-picture.is-swapping img,
   [data-race-heading-origin].is-swapping {
     animation: none;
   }
 
-  .tier,
   .menu-list,
   .manual {
     transform: none;

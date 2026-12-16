@@ -1,4 +1,5 @@
 import { $, clamp } from "./helpers.js";
+import { loadImage, onIdle, preload } from "./media.js";
 
 const SPRITES = ["lake-1.png", "lake-2.png", "lake-3.png"];
 const MAX_BOATS = 8;
@@ -11,27 +12,42 @@ export function initLake() {
   const hint = $("[data-lake-hint]", lake);
   const boats = [];
   let added = 0;
+  let pending = 0;
+
+  onIdle(() => preload(SPRITES.map((sprite) => `/assets/art/${sprite}`)));
 
   const announce = (message) => {
     if (live) live.textContent = message;
   };
 
-  const addBoat = (x, y) => {
-    if (boats.length >= MAX_BOATS) {
+  const addBoat = async (x, y) => {
+    if (boats.length + pending >= MAX_BOATS) {
       announce("El agua está llena. Mueve las lanchas con las flechas.");
       return;
     }
+    pending += 1;
+    const spriteIndex = added % SPRITES.length;
+    added += 1;
+    const url = `/assets/art/${SPRITES[spriteIndex]}`;
+    try {
+      await loadImage(url);
+    } catch {
+      /* proceed with direct src if prefetch failed */
+    } finally {
+      pending = Math.max(0, pending - 1);
+    }
+    if (boats.length >= MAX_BOATS) return;
+
     const boat = document.createElement("img");
     boat.className = "lake-boat";
     boat.alt = "";
     boat.width = 112;
     boat.height = 72;
-    boat.src = `/assets/art/${SPRITES[added % SPRITES.length]}`;
+    boat.src = url;
     boat.style.left = `${x}%`;
     boat.style.top = `${y}%`;
     lake.appendChild(boat);
     boats.push(boat);
-    added += 1;
     if (hint) hint.textContent = "F: luces";
     announce(`Lancha añadida. ${boats.length} en el agua. Usa las flechas para moverla y F para las luces.`);
   };
@@ -76,6 +92,7 @@ export function initLake() {
       if (Math.abs(dx) < 8) return;
       dragging = true;
       suppressClick = true;
+      dragBoat.classList.add("is-dragging");
       lake.setPointerCapture?.(dragId);
     }
     const rect = lake.getBoundingClientRect();
@@ -85,6 +102,7 @@ export function initLake() {
 
   const endBoatDrag = (event) => {
     if (!dragBoat || event.pointerId !== dragId) return;
+    dragBoat.classList.remove("is-dragging");
     if (dragging) {
       announce("Lancha reubicada en el puerto.");
       window.setTimeout(() => {

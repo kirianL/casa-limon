@@ -1,4 +1,6 @@
 import { $, $$ } from "./helpers.js";
+import { onIdle, preload } from "./media.js";
+import { setScrollLocked } from "./scroll.js";
 
 const mark = (image, title, note) => `
   <div class="manual-mark"><img src="/assets/art/${image}.png" alt="" width="64" height="64"><strong>${title}</strong></div>
@@ -12,6 +14,7 @@ const DIALOGS = {
       <p>No tiene afiliación con boat.dev ni con ninguna empresa de infraestructura en la nube. Todo el pixel art fue generado para este proyecto.</p>
       <h3>Fuentes</h3>
       <p>Los tiempos, tarifas y rutas son estimaciones editoriales de 2026, inspiradas en mapas públicos de Costa Rica. No sustituyen horarios oficiales.</p>
+      <p>Los directorios curados de hospedajes y cocina provienen de fichas verificables (Google Maps, Guía Turística Cultural de Caribe del ICT, Visit Costa Rica, CATCCAS y cartas oficiales vigentes).</p>
       <p>La cartografía base del mapa de Limón proviene de OpenStreetMap (ODbL) y Natural Earth.</p>`,
   },
   aviso: {
@@ -96,6 +99,10 @@ export function initDialogs() {
   const body = $("[data-dialog-body]", dialog);
   let opener = null;
 
+  onIdle(() => {
+    preload(Array.from({ length: 8 }, (_, i) => `/assets/art/mark-0${i + 1}.png`));
+  });
+
   const open = (key, triggerEl = null) => {
     const entry = DIALOGS[key];
     if (!entry) return;
@@ -103,6 +110,7 @@ export function initDialogs() {
     else if (document.activeElement instanceof HTMLElement) opener = document.activeElement;
     title.textContent = entry.title;
     body.innerHTML = entry.body;
+    setScrollLocked(true);
     if (!dialog.open) dialog.showModal();
   };
 
@@ -228,6 +236,7 @@ export function initDialogs() {
     activeDrag = false;
     swiping = false;
     resetSheetDrag();
+    setScrollLocked(false);
     opener?.focus();
   });
 

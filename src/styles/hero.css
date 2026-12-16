@@ -5,7 +5,7 @@
   padding-bottom: calc(var(--sky) + var(--water) * var(--ch));
   position: relative;
   overflow: clip;
-  background: var(--wash);
+  background: var(--page);
 }
 
 .hero::before {
@@ -20,6 +20,11 @@
 .hero .a-hero-copy {
   z-index: 1;
   position: relative;
+}
+
+.a-hero-copy {
+  padding-top: 24px;
+  transition: opacity var(--fast);
 }
 
 .head {
@@ -265,6 +270,8 @@
   min-width: 0;
   user-select: text;
   -webkit-user-select: text;
+  display: flex;
+  align-items: center;
 }
 
 .a-cmd .ps {
@@ -356,7 +363,7 @@
 @container installer not (max-width: 20em) {
   .a-cmd .copy-word {
     text-align: left;
-    min-width: 6ch;
+    min-width: 7ch;
   }
 
   .a-cmd {
@@ -366,7 +373,7 @@
   .a-cmd .copy-action {
     border-left: 1px solid var(--leaf-4);
     justify-content: center;
-    min-width: calc(6ch + 56px);
+    min-width: calc(7ch + 56px);
     padding: 0 12px;
   }
 }
@@ -467,6 +474,7 @@
   color: var(--leaf-3);
   font: 400 10px/1.4 var(--font-pixel);
   letter-spacing: 0.02em;
+  text-shadow: 0 1px 0 var(--pine);
   display: flex;
 }
 
@@ -510,6 +518,20 @@
 }
 
 @media (max-width: 767px) {
+  .hero {
+    min-height: 100svh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    background: var(--ocean);
+    padding-bottom: clamp(232px, 60vw, 300px);
+  }
+
+  .hero::before {
+    inset: 0;
+  }
+
   .head {
     gap: 12px;
     padding: calc(16px + env(safe-area-inset-top, 0px)) 8px 16px;
@@ -575,8 +597,9 @@
     color: var(--tide);
   }
 
-  .hero:has(.menu-list:not([hidden])) .a-hero-copy {
-    visibility: hidden;
+  .hero.is-menu-open .a-hero-copy {
+    opacity: 0;
+    pointer-events: none;
   }
 
   .pitch h1 {
@@ -596,11 +619,13 @@
   }
 
   .hero-art {
-    height: clamp(220px, 70vw, 320px);
+    height: clamp(250px, 72vw, 380px);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 52px);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 52px);
   }
 
   .a-lake {
-    height: 220px;
+    height: clamp(210px, 56vw, 290px);
   }
 
   .lake-boat {
@@ -609,6 +634,7 @@
 
   .lake-hint {
     font-size: 10px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   }
 }
 

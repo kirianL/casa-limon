@@ -30,7 +30,7 @@ for (const file of art) if (!existsSync(join(root, "public/assets/art", file))) 
 for (const file of fonts) if (!existsSync(join(root, "public/assets/fonts", file))) problems.push(`missing font: ${file}`);
 for (const file of ["public/og.jpg", "public/favicon.svg"]) if (!existsSync(join(root, file))) problems.push(`missing: ${file}`);
 
-const textFiles = ["index.html", "README.md", "package.json", ...walk("src").filter((f) => /\.(css|js)$/.test(f)), ...walk("docs").filter((f) => /\.(md|txt)$/.test(f))];
+const textFiles = ["index.html", "README.md", "package.json", ...walk("src").filter((f) => /\.(css|js|json)$/.test(f)), ...walk("docs").filter((f) => /\.(md|txt)$/.test(f))];
 for (const file of textFiles) {
   const text = read(file);
   if (text.includes("\u00b7")) problems.push(`middle dot in ${file}`);

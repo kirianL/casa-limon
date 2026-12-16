@@ -1,4 +1,5 @@
-import { $, $$, reducedMotion } from "./helpers.js";
+import { $, $$ } from "./helpers.js";
+import { animateHeight, reconcileList } from "./height.js";
 import {
   CATEGORY_MAP,
   CATEGORY_LABELS,
@@ -25,6 +26,119 @@ function createExternalLink(url, label, placeName) {
   return link;
 }
 
+function buildStayRow(item, showCategory) {
+  const row = document.createElement("li");
+  row.className = "stay-row";
+
+  const main = document.createElement("div");
+  main.className = "stay-main";
+
+  const top = document.createElement("div");
+  top.className = "stay-top";
+
+  const name = document.createElement("span");
+  name.className = "stay-name";
+  name.textContent = item.name;
+
+  const metaParts = [];
+  const mappedCat = CATEGORY_MAP[item.category];
+  if (showCategory && CATEGORY_LABELS[mappedCat]) {
+    metaParts.push(CATEGORY_LABELS[mappedCat]);
+  }
+  if (item.location?.zone) {
+    metaParts.push(item.location.zone);
+  }
+  if (item.profile?.adults_only) {
+    metaParts.push("solo adultos");
+  }
+
+  const zone = document.createElement("span");
+  zone.className = "stay-zone";
+  zone.textContent = metaParts.join(", ");
+
+  top.append(name, zone);
+  main.appendChild(top);
+
+  if (item.profile?.summary_es) {
+    const summary = document.createElement("p");
+    summary.className = "stay-summary";
+    summary.textContent = item.profile.summary_es;
+    main.appendChild(summary);
+  }
+
+  const highlightsText = formatHighlights(item.profile?.highlights);
+  if (highlightsText) {
+    const highlights = document.createElement("p");
+    highlights.className = "stay-highlights";
+    highlights.textContent = highlightsText;
+    main.appendChild(highlights);
+  }
+
+  const breakdownText = formatBreakdown(item.pricing_usd?.breakdown);
+  if (breakdownText) {
+    const breakdown = document.createElement("p");
+    breakdown.className = "stay-breakdown";
+    breakdown.textContent = breakdownText;
+    main.appendChild(breakdown);
+  }
+
+  const side = document.createElement("div");
+  side.className = "stay-side";
+
+  const price = document.createElement("p");
+  price.className = "stay-price";
+  const strongPrice = document.createElement("strong");
+  strongPrice.textContent = formatUsdRange(item.pricing_usd.min, item.pricing_usd.max);
+  const unitSpan = document.createElement("span");
+  unitSpan.textContent = "USD / noche";
+  price.append(strongPrice, document.createTextNode(" "), unitSpan);
+  side.appendChild(price);
+
+  if (item.reputation?.google_rating) {
+    const rating = document.createElement("p");
+    rating.className = "stay-rating";
+    const score = Number(item.reputation.google_rating).toFixed(1);
+    const count = item.reputation.review_count_display || String(item.reputation.review_count_approx || "");
+    rating.setAttribute(
+      "aria-label",
+      `Calificación ${score} de 5 en Google Maps con ${count} reseñas`
+    );
+    rating.textContent = `${score} / 5 (${count})`;
+    side.appendChild(rating);
+  }
+
+  const links = document.createElement("div");
+  links.className = "stay-links";
+  const official = createExternalLink(item.links?.official_website, "Sitio oficial", item.name);
+  const maps = createExternalLink(item.links?.google_maps_url, "Google Maps", item.name);
+  if (official) links.appendChild(official);
+  if (maps) links.appendChild(maps);
+  side.appendChild(links);
+
+  row.append(main, side);
+  return row;
+}
+
+function updateStayRow(row, item, showCategory) {
+  const zoneEl = $(".stay-zone", row);
+  if (!zoneEl) return;
+  const metaParts = [];
+  const mappedCat = CATEGORY_MAP[item.category];
+  if (showCategory && CATEGORY_LABELS[mappedCat]) {
+    metaParts.push(CATEGORY_LABELS[mappedCat]);
+  }
+  if (item.location?.zone) {
+    metaParts.push(item.location.zone);
+  }
+  if (item.profile?.adults_only) {
+    metaParts.push("solo adultos");
+  }
+  const nextZone = metaParts.join(", ");
+  if (zoneEl.textContent !== nextZone) {
+    zoneEl.textContent = nextZone;
+  }
+}
+
 export function initStays() {
   const root = $("[data-stays]");
   if (!root) return null;
@@ -42,37 +156,29 @@ export function initStays() {
     familyOnly: false,
   };
 
-  let listAnim = null;
-
-  const animateList = () => {
-    if (!listEl || typeof listEl.animate !== "function") return;
-    listAnim?.cancel();
-    const reduce = reducedMotion();
-    listAnim = listEl.animate(
-      reduce
-        ? [{ opacity: 0.45 }, { opacity: 1 }]
-        : [
-            { opacity: 0, transform: "translateY(4px)" },
-            { opacity: 1, transform: "none" },
-          ],
-      {
-        duration: reduce ? 120 : 160,
-        easing: reduce ? "ease" : "cubic-bezier(0.23, 1, 0.32, 1)",
-      }
-    );
-  };
+  if (listEl) {
+    const initialDataset = getDatasetForPlace(state.place).dataset;
+    const idByName = new Map((initialDataset?.listings || []).map((item) => [item.name, item.id]));
+    [...listEl.children].forEach((row) => {
+      const name = $(".stay-name", row)?.textContent.trim();
+      const key = name ? idByName.get(name) : null;
+      if (key) row.dataset.key = key;
+    });
+  }
 
   const render = ({ animate = false } = {}) => {
     const { dataset, isFallback } = getDatasetForPlace(state.place);
     const destShort = dataset.dataset_metadata.destination.replace(" de Talamanca", "");
 
-    if (titleEl) {
-      titleEl.textContent = `Hospedajes en ${destShort}`;
+    const nextTitle = `Hospedajes en ${destShort}`;
+    if (titleEl && titleEl.textContent !== nextTitle) {
+      titleEl.textContent = nextTitle;
     }
-    if (leadEl) {
-      leadEl.textContent = isFallback
-        ? `Referencia curada en ${destShort} (USD por noche). Limón centro y Cahuita se sumarán pronto.`
-        : "Directorio curado en USD por noche. Rango orientativo; confirma la tarifa final en cada sitio oficial.";
+    const nextLead = isFallback
+      ? `Referencia curada en ${destShort} (USD por noche). Limón centro y Cahuita se sumarán pronto.`
+      : "Directorio curado en USD por noche. Rango orientativo; confirma la tarifa final en cada sitio oficial.";
+    if (leadEl && leadEl.textContent !== nextLead) {
+      leadEl.textContent = nextLead;
     }
 
     catButtons.forEach((button) => {
@@ -97,115 +203,36 @@ export function initStays() {
             ? " aptas para familias"
             : " aptos para familias"
         : "";
-      countEl.textContent = `${items.length} ${noun}${familySuffix} en ${destShort}, tarifas de referencia por noche en USD.`;
+      const nextCount = `${items.length} ${noun}${familySuffix} en ${destShort}, tarifas de referencia por noche en USD.`;
+      if (countEl.textContent !== nextCount) {
+        countEl.textContent = nextCount;
+      }
     }
 
-    const fragment = document.createDocumentFragment();
-    if (!items.length) {
-      const empty = document.createElement("li");
-      empty.className = "stay-empty";
-      empty.textContent = 'No hay opciones para ese filtro. Prueba en "Todos".';
-      fragment.appendChild(empty);
-      listEl.replaceChildren(fragment);
-      if (animate) animateList();
-      return;
+    const mutateList = () => {
+      if (!items.length) {
+        const empty = document.createElement("li");
+        empty.className = "stay-empty";
+        empty.dataset.key = "__empty__";
+        empty.textContent = 'No hay opciones para ese filtro. Prueba en "Todos".';
+        listEl.replaceChildren(empty);
+        return;
+      }
+
+      const showCategory = state.category === "all";
+      reconcileList(listEl, items, {
+        keyOf: (item) => item.id,
+        create: (item) => buildStayRow(item, showCategory),
+        update: (row, item) => updateStayRow(row, item, showCategory),
+        animate,
+      });
+    };
+
+    if (animate && !root.hidden) {
+      animateHeight(listEl, mutateList, { duration: 240 });
+    } else {
+      mutateList();
     }
-
-    items.forEach((item) => {
-      const row = document.createElement("li");
-      row.className = "stay-row";
-
-      const main = document.createElement("div");
-      main.className = "stay-main";
-
-      const top = document.createElement("div");
-      top.className = "stay-top";
-
-      const name = document.createElement("span");
-      name.className = "stay-name";
-      name.textContent = item.name;
-
-      const metaParts = [];
-      const mappedCat = CATEGORY_MAP[item.category];
-      if (state.category === "all" && CATEGORY_LABELS[mappedCat]) {
-        metaParts.push(CATEGORY_LABELS[mappedCat]);
-      }
-      if (item.location?.zone) {
-        metaParts.push(item.location.zone);
-      }
-      if (item.profile?.adults_only) {
-        metaParts.push("solo adultos");
-      }
-
-      const zone = document.createElement("span");
-      zone.className = "stay-zone";
-      zone.textContent = metaParts.join(", ");
-
-      top.append(name, zone);
-      main.appendChild(top);
-
-      if (item.profile?.summary_es) {
-        const summary = document.createElement("p");
-        summary.className = "stay-summary";
-        summary.textContent = item.profile.summary_es;
-        main.appendChild(summary);
-      }
-
-      const highlightsText = formatHighlights(item.profile?.highlights);
-      if (highlightsText) {
-        const highlights = document.createElement("p");
-        highlights.className = "stay-highlights";
-        highlights.textContent = highlightsText;
-        main.appendChild(highlights);
-      }
-
-      const breakdownText = formatBreakdown(item.pricing_usd?.breakdown);
-      if (breakdownText) {
-        const breakdown = document.createElement("p");
-        breakdown.className = "stay-breakdown";
-        breakdown.textContent = breakdownText;
-        main.appendChild(breakdown);
-      }
-
-      const side = document.createElement("div");
-      side.className = "stay-side";
-
-      const price = document.createElement("p");
-      price.className = "stay-price";
-      const strongPrice = document.createElement("strong");
-      strongPrice.textContent = formatUsdRange(item.pricing_usd.min, item.pricing_usd.max);
-      const unitSpan = document.createElement("span");
-      unitSpan.textContent = "USD / noche";
-      price.append(strongPrice, document.createTextNode(" "), unitSpan);
-      side.appendChild(price);
-
-      if (item.reputation?.google_rating) {
-        const rating = document.createElement("p");
-        rating.className = "stay-rating";
-        const score = Number(item.reputation.google_rating).toFixed(1);
-        const count = item.reputation.review_count_display || String(item.reputation.review_count_approx || "");
-        rating.setAttribute(
-          "aria-label",
-          `Calificación ${score} de 5 en Google Maps con ${count} reseñas`
-        );
-        rating.textContent = `${score} / 5 (${count})`;
-        side.appendChild(rating);
-      }
-
-      const links = document.createElement("div");
-      links.className = "stay-links";
-      const official = createExternalLink(item.links?.official_website, "Sitio oficial", item.name);
-      const maps = createExternalLink(item.links?.google_maps_url, "Google Maps", item.name);
-      if (official) links.appendChild(official);
-      if (maps) links.appendChild(maps);
-      side.appendChild(links);
-
-      row.append(main, side);
-      fragment.appendChild(row);
-    });
-
-    listEl.replaceChildren(fragment);
-    if (animate) animateList();
   };
 
   catButtons.forEach((button) => {

@@ -300,6 +300,7 @@ export function initRaceMap({ race, raceStart, dialogs } = {}) {
   let cachedBaseKey = "";
   let cachedProj = null;
   let cachedRoutes = new Map();
+  const baseCache = new Map();
   let lastDrawnRouteKey = "";
   let prevHoveredId = null;
   let prevSelectedId = state.selectedId;
@@ -804,7 +805,19 @@ export function initRaceMap({ race, raceStart, dialogs } = {}) {
     let baseRebuilt = false;
     if (nextBaseKey !== cachedBaseKey) {
       cachedBaseKey = nextBaseKey;
-      rebuildBase(bounds);
+      const hit = baseCache.get(nextBaseKey);
+      if (hit) {
+        basePixels.set(hit.basePixels);
+        cachedProj = hit.proj;
+        cachedRoutes = hit.routes;
+      } else {
+        rebuildBase(bounds);
+        baseCache.set(nextBaseKey, {
+          basePixels: new Uint8ClampedArray(basePixels),
+          proj: cachedProj,
+          routes: cachedRoutes,
+        });
+      }
       layoutPins(cachedProj, true);
       lastDrawnRouteKey = "";
       baseRebuilt = true;
@@ -963,5 +976,13 @@ export function initRaceMap({ race, raceStart, dialogs } = {}) {
   }
 
   renderFull({ originChanged: true });
-  return { render: () => renderFull() };
+  return {
+    render: () => renderFull(),
+    selectStop(stopId) {
+      if (!STOPS_BY_ID.has(stopId)) return;
+      state.selectedId = stopId;
+      state.hoveredId = null;
+      flushOverlay();
+    },
+  };
 }

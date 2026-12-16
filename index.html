@@ -5,14 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Casa Limón, guía de campo del Caribe costarricense</title>
   <meta name="description" content="Rutas, oficios, cocina y presupuesto real para recorrer Limón sin apuro. Una guía de campo ilustrada del Caribe costarricense.">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#164a2b">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07110b">
+  <meta name="theme-color" content="#164a2b">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/silkscreen-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="/assets/art/hero-desktop.png" media="(min-width: 1100px)">
+  <link rel="preload" as="image" href="/assets/art/hero-tablet.png" media="(min-width: 768px) and (max-width: 1099px)">
   <link rel="preload" as="image" href="/assets/art/hero-mobile.png" media="(max-width: 767px)">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CR">
@@ -34,9 +36,6 @@
         const saved = localStorage.getItem("casa-limon-theme");
         const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
         document.documentElement.dataset.theme = dark ? "dark" : "light";
-        document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
-          m.content = dark ? "#07110b" : "#164a2b";
-        });
       } catch {}
     })();
   </script>
@@ -128,7 +127,8 @@
 
   <main id="contenido">
 
-    <section id="features" class="features wrap" aria-label="La guía">
+    <section id="features" class="features" aria-label="La guía">
+      <div class="wrap">
       <div class="feature-grid">
         <article>
           <div class="heading">
@@ -136,8 +136,9 @@
             <p>Muelles, grúas y faros marcan el ritmo de Limón desde 1871. Conoce los oficios que despiertan la provincia.</p>
           </div>
           <button class="picture" type="button" aria-pressed="false" data-state="a" data-feature>
-            <span class="picture-window">
-              <img src="/assets/art/feature-1a.png" alt="Gráfica pixelada del muelle de Limón de noche, con grúa, contenedores y un faro apagado." width="390" height="216" data-src-a="/assets/art/feature-1a.png" data-src-b="/assets/art/feature-1b.png">
+            <span class="picture-window swap">
+              <img data-layer class="is-visible" src="/assets/art/feature-1a.png" alt="Gráfica pixelada del muelle de Limón de noche, con grúa, contenedores y un faro apagado." width="390" height="216" data-src-a="/assets/art/feature-1a.png" data-src-b="/assets/art/feature-1b.png">
+              <img data-layer src="/assets/art/feature-1b.png" alt="" aria-hidden="true" width="390" height="216">
             </span>
             <span class="picture-action">
               <span class="picture-state">4 oficios</span>
@@ -149,10 +150,12 @@
           <div class="heading">
             <h2>La olla lenta <br>de casa</h2>
             <p>Rice and beans de coco, patí de fruta y agua de sapo. La cocina limonense se cuenta en horas de fogón, no en minutos.</p>
+            <a class="feature-link with-icon" href="#directorio-comida" data-goto-food>Ver dónde comer <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
           <button class="picture" type="button" aria-pressed="false" data-state="a" data-feature>
-            <span class="picture-window">
-              <img src="/assets/art/feature-2a.png" alt="Gráfica pixelada de una cocina de madera junto al mar, con una olla humeando sobre el fogón." width="390" height="216" data-src-a="/assets/art/feature-2a.png" data-src-b="/assets/art/feature-2b.png">
+            <span class="picture-window swap">
+              <img data-layer class="is-visible" src="/assets/art/feature-2a.png" alt="Gráfica pixelada de una cocina de madera junto al mar, con una olla humeando sobre el fogón." width="390" height="216" data-src-a="/assets/art/feature-2a.png" data-src-b="/assets/art/feature-2b.png">
+              <img data-layer src="/assets/art/feature-2b.png" alt="" aria-hidden="true" width="390" height="216">
             </span>
             <span class="picture-action">
               <span class="picture-state">Olla lenta</span>
@@ -166,8 +169,9 @@
             <p>El ritmo llegó con los barcos y se quedó en las casas de madera. Suma las voces y deja que el porche suene.</p>
           </div>
           <button class="picture" type="button" aria-pressed="false" data-state="a" data-feature>
-            <span class="picture-window">
-              <img src="/assets/art/feature-3a.png" alt="Gráfica pixelada de un porche frente al mar, con una guitarra apoyada y la luna sobre el agua." width="390" height="216" data-src-a="/assets/art/feature-3a.png" data-src-b="/assets/art/feature-3b.png">
+            <span class="picture-window swap">
+              <img data-layer class="is-visible" src="/assets/art/feature-3a.png" alt="Gráfica pixelada de un porche frente al mar, con una guitarra apoyada y la luna sobre el agua." width="390" height="216" data-src-a="/assets/art/feature-3a.png" data-src-b="/assets/art/feature-3b.png">
+              <img data-layer src="/assets/art/feature-3b.png" alt="" aria-hidden="true" width="390" height="216">
             </span>
             <span class="picture-action">
               <span class="picture-state">Afina la guitarra</span>
@@ -175,6 +179,7 @@
             </span>
           </button>
         </article>
+      </div>
       </div>
     </section>
 
@@ -201,8 +206,9 @@
             </button>
           </div>
           <div class="demo-visual">
-            <div class="demo-picture">
-              <img class="demo-art" src="/assets/art/demo-1.png" alt="Gráfica pixelada de una buseta roja y blanca esperando en un camino de Cahuita, entre palmas y mar." width="732" height="228">
+            <div class="demo-picture swap">
+              <img data-layer class="demo-art is-visible" src="/assets/art/demo-1.png" alt="Gráfica pixelada de una buseta roja y blanca esperando en un camino de Cahuita, entre palmas y mar." width="732" height="228">
+              <img data-layer class="demo-art" src="/assets/art/demo-2.png" alt="" aria-hidden="true" width="732" height="228">
             </div>
             <div class="demo-state">
               <span role="status"><span class="lamp"></span><span data-demo-state>Listo para salir</span></span>
@@ -619,7 +625,15 @@
           </div>
         </div>
         </div>
-        <div class="stays" id="directorio-hospedajes" data-stays>
+        <div class="stays directory" data-directory>
+          <div class="field-index">
+            <div role="tablist" aria-label="Directorio de campo">
+              <button role="tab" id="field-tab-stays" aria-selected="true" aria-controls="directorio-hospedajes" tabindex="0">Hospedajes</button>
+              <button role="tab" id="field-tab-food" aria-selected="false" aria-controls="directorio-comida" tabindex="-1">Dónde comer</button>
+            </div>
+          </div>
+          <div class="field-panels" data-field-panels>
+        <div id="directorio-hospedajes" role="tabpanel" aria-labelledby="field-tab-stays" data-stays>
           <div class="stays-head">
             <div>
               <h3 data-stays-title>Hospedajes en Puerto Viejo</h3>
@@ -707,6 +721,53 @@
             </div>
           </details>
         </div>
+        <div id="directorio-comida" role="tabpanel" aria-labelledby="field-tab-food" data-food hidden>
+          <div class="stays-head">
+            <div>
+              <h3 data-food-title>Dónde comer en Limón centro</h3>
+              <p class="stays-lead" data-food-lead>Listado curado y verificado con fuentes del ICT, CATCCAS y cartas oficiales. Confirma horarios antes de salir.</p>
+              <div class="field-zones" role="group" aria-label="Zona gastronómica">
+                <span class="mono">Zona</span>
+                <button type="button" data-food-zone="limon" aria-pressed="true">Limón centro</button>
+                <button type="button" data-food-zone="cahuita" aria-pressed="false">Cahuita</button>
+                <button type="button" data-food-zone="puerto" aria-pressed="false">Puerto Viejo</button>
+                <button type="button" data-food-zone="all" aria-pressed="false">Todo el Caribe</button>
+                <a class="with-icon" href="#benchmark" data-food-map>Ver en el mapa <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-pin"/></svg></a>
+              </div>
+            </div>
+            <div class="stays-controls">
+              <div class="stays-tabs choices" role="group" aria-label="Filtrar cocina por tipo">
+                <button type="button" data-food-kind="all" aria-pressed="true">Todos</button>
+                <button type="button" data-food-kind="soda_caribena" aria-pressed="false">Soda</button>
+                <button type="button" data-food-kind="restaurante" aria-pressed="false">Restaurante</button>
+                <button type="button" data-food-kind="marisqueria" aria-pressed="false">Mariscos</button>
+                <button type="button" data-food-kind="cafe_panaderia" aria-pressed="false">Café y pan</button>
+              </div>
+              <label class="stays-family"><input type="checkbox" data-food-veg><span>Opciones vegetarianas</span></label>
+            </div>
+          </div>
+          <p class="stays-meta" data-food-count aria-live="polite">4 lugares verificados en Limón centro, verificación al 16 de diciembre de 2026.</p>
+          <ul class="stays-list" id="food-list" data-food-list></ul>
+          <button class="field-more" type="button" data-food-more aria-expanded="false" aria-controls="food-list" hidden>
+            <span class="food-more-label">Ver lugares más</span>
+            <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-plus"/></svg>
+          </button>
+          <details class="stays-details">
+            <summary>Fuentes oficiales y glosario <svg class="icon summary-icon" width="20" height="20" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <div class="stays-notes">
+              <p>Datos verificados al 16 de diciembre de 2026 en la Guía Turística Cultural de Caribe y Visit Costa Rica del ICT, el registro de afiliados de CATCCAS y sitios o cartas oficiales publicadas por cada local.</p>
+              <p>Solo se muestran montos exactos en colones cuando figuran en un menú oficial vigente. En el resto se indica rango orientativo; los horarios y disponibilidad cambian por temporada.</p>
+              <dl class="food-glossary">
+                <dt>Rondón</dt><dd>Sopa tradicional de pescado con leche de coco, yuca y plátano.</dd>
+                <dt>Patí</dt><dd>Empanada horneada rellena de carne especiada o de fruta.</dd>
+                <dt>Pan bon</dt><dd>Pan dulce oscuro de jengibre, frutas y especias caribeñas.</dd>
+                <dt>Agua de sapo</dt><dd>Refresco de tapa de dulce, jengibre machacado y limón.</dd>
+              </dl>
+            </div>
+          </details>
+        </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -775,7 +836,8 @@
 
   </main>
 
-  <footer class="a-foot wrap">
+  <footer class="a-foot">
+    <div class="wrap">
     <div class="a-foot-grid">
       <a class="foot-top" href="#inicio" aria-label="Casa Limón, inicio">
         <img class="a-foot-logo" src="/assets/art/logo-dark.png" alt="" width="48" height="48">
@@ -819,6 +881,7 @@
           </div>
         </div>
       </div>
+    </div>
     </div>
   </footer>
   <div class="a-status">
