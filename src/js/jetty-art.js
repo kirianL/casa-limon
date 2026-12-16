@@ -23,7 +23,76 @@ export const PAL = {
   woodLight: "#85532E",
   teal: "#3C8872",
   tealHi: "#5BA68F",
+  foam: "#EDF0E1",
+  surfHi: "#7ED6CD",
+  stoneHi: "#8B998E",
+  creamWall: "#D9D2BF",
+  rastaGreen: "#3B8354",
+  rastaGold: "#F5C438",
+  rastaRed: "#C92A2A",
+  beaconRed: "#E63935",
+  beaconDim: "#8F1D1D",
+  darkWood: "#382112",
 };
+
+const SEA_CREST_HI = [60, 136, 114];
+const SEA_LIGHT = [40, 108, 91];
+const SEA_MID = [26, 83, 70];
+const SEA_DEEP = [19, 66, 52];
+const SEA_ABYSS_HI = [16, 58, 34];
+const SEA_ABYSS = [10, 40, 23];
+
+export function sampleCaribbeanSea(gx, y, side) {
+  const swell =
+    Math.sin(gx * 0.048 + y * 0.19) * 3.4 +
+    Math.cos(gx * 0.125 - y * 0.48) * 2.2 +
+    Math.sin(gx * 0.27 + y * 1.12) * 1.1;
+  const streak =
+    Math.sin(gx * 0.11 + Math.floor(y / 2) * 2.35) *
+    Math.cos(gx * 0.041 - y * 0.72);
+  const effY = y + swell;
+
+  if (side === "left") {
+    if (effY < 118.5) {
+      if (y >= 98 && y < 111 && streak > 0.68) return SEA_LIGHT;
+      if (y >= 104 && streak < -0.76) return SEA_DEEP;
+      return SEA_MID;
+    }
+    if (effY < 136.5) {
+      if (streak > 0.72 && y < 131) return SEA_MID;
+      if (streak < -0.78 && y > 129) return SEA_ABYSS_HI;
+      return SEA_DEEP;
+    }
+    if (effY < 140.2) {
+      if (streak > 0.74) return SEA_DEEP;
+      return SEA_ABYSS_HI;
+    }
+    if (y < 142 && streak > 0.8) return SEA_ABYSS_HI;
+    return SEA_ABYSS;
+  }
+
+  if (effY < 112.5) {
+    if (y >= 70 && y < 106 && streak > 0.73) return SEA_CREST_HI;
+    if (y >= 76 && streak < -0.74) return SEA_MID;
+    return SEA_LIGHT;
+  }
+  if (effY < 122.5) {
+    if (streak > 0.68 && y < 119) return SEA_LIGHT;
+    if (streak < -0.74) return SEA_DEEP;
+    return SEA_MID;
+  }
+  if (effY < 138.5) {
+    if (streak > 0.72 && y < 133) return SEA_MID;
+    if (streak < -0.78 && y > 132) return SEA_ABYSS_HI;
+    return SEA_DEEP;
+  }
+  if (effY < 141.0) {
+    if (streak > 0.74) return SEA_DEEP;
+    return SEA_ABYSS_HI;
+  }
+  if (y < 142 && streak > 0.82) return SEA_ABYSS_HI;
+  return SEA_ABYSS;
+}
 
 export const LANDMARKS = [
   {
@@ -218,8 +287,8 @@ export function createCanvasPainter(ctx, minX = 0, maxX = JETTY_W, height = JETT
   };
 }
 
-// Builds a cached canvasW x 144 buffer extending open Caribbean sea & flat emerald sky cleanly
-// across ultrawide screens (where canvasW > 1152) with zero tiled islands or shore repetition.
+// Builds a cached canvasW x 144 buffer extending open Caribbean sea & flat emerald sky seamlessly
+// across ultrawide screens (where canvasW > 1152) using the continuous shared wave-field function.
 export function buildWideBackdrop(canvasW, img) {
   const c = document.createElement("canvas");
   c.width = canvasW;
@@ -231,35 +300,55 @@ export function buildWideBackdrop(canvasW, img) {
   const worldX = Math.max(0, Math.floor((canvasW - JETTY_W) / 2));
   const rightX = worldX + JETTY_W;
   const rightW = canvasW - rightX;
-  if (worldX > 0) {
-    // Extend left & right wings from exact 1px edge columns matching smooth zero-step open sea
-    cx.drawImage(img, 0, 0, 1, JETTY_H, 0, 0, worldX, JETTY_H);
-    if (rightW > 0) {
-      cx.drawImage(img, JETTY_W - 1, 0, 1, JETTY_H, rightX, 0, rightW, JETTY_H);
-    }
-  }
+
   cx.drawImage(img, worldX, 0);
 
   if (worldX > 0) {
-    // Paint subtle horizontal sea wavelets continuously across both edge boundaries
-    const paintSubtleRipples = (xStart, xEnd, minY, guardEndX) => {
-      if (xEnd <= xStart) return;
-      for (let y = minY; y < JETTY_H - 3; y += 2) {
-        for (let x = xStart; x < xEnd; x += 4) {
-          if (guardEndX !== null && x < guardEndX && y < 98) continue;
-          const v = Math.sin(x * 0.21 + y * 1.7) * Math.cos(x * 0.06 - y * 0.8);
-          if (v > 0.64) {
-            cx.fillStyle = "rgba(91, 166, 143, 0.14)";
-            cx.fillRect(x, y, 4, 1);
-          } else if (v < -0.68) {
-            cx.fillStyle = "rgba(10, 40, 23, 0.16)";
-            cx.fillRect(x, y, 3, 1);
+    const leftImg = cx.createImageData(worldX, JETTY_H);
+    const ld = leftImg.data;
+    for (let py = 0; py < JETTY_H; py++) {
+      const topAlpha = py < 5 ? Math.round((py / 5) * 255) : 255;
+      for (let px = 0; px < worldX; px++) {
+        const i = (py * worldX + px) * 4;
+        if (py < 96) {
+          ld[i] = 22;
+          ld[i + 1] = 74;
+          ld[i + 2] = 43;
+          ld[i + 3] = topAlpha;
+        } else {
+          const [r, g, b] = sampleCaribbeanSea(px - worldX, py, "left");
+          ld[i] = r;
+          ld[i + 1] = g;
+          ld[i + 2] = b;
+          ld[i + 3] = 255;
+        }
+      }
+    }
+    cx.putImageData(leftImg, 0, 0);
+
+    if (rightW > 0) {
+      const rightImg = cx.createImageData(rightW, JETTY_H);
+      const rd = rightImg.data;
+      for (let py = 0; py < JETTY_H; py++) {
+        const topAlpha = py < 5 ? Math.round((py / 5) * 255) : 255;
+        for (let px = 0; px < rightW; px++) {
+          const i = (py * rightW + px) * 4;
+          if (py < 68) {
+            rd[i] = 22;
+            rd[i + 1] = 74;
+            rd[i + 2] = 43;
+            rd[i + 3] = topAlpha;
+          } else {
+            const [r, g, b] = sampleCaribbeanSea(JETTY_W + px, py, "right");
+            rd[i] = r;
+            rd[i + 1] = g;
+            rd[i + 2] = b;
+            rd[i + 3] = 255;
           }
         }
       }
-    };
-    paintSubtleRipples(0, worldX + 10, 100, null);
-    paintSubtleRipples(Math.max(0, rightX - 14), canvasW, 72, rightX - 6);
+      cx.putImageData(rightImg, rightX, 0);
+    }
   }
   return c;
 }

@@ -209,10 +209,10 @@ export function initJetty() {
     render() {
       const step = Math.floor(state.waveT);
       const span = Math.max(JETTY_W, state.canvasW);
-      for (let i = 0; i < 16; i++) {
+      for (let i = 0; i < 12; i++) {
         const sx = -state.worldX + ((step * 17 + i * 71) % Math.max(120, span - 14));
-        const sy = HORIZON_Y + 7 + ((i * 7 + step) % 28);
-        painter.hline(sx, sx + 2, sy, i % 2 === 0 ? "tealHi" : "blue4");
+        const sy = HORIZON_Y + 5 + ((i * 7 + step) % 18);
+        painter.hline(sx, sx + 2, sy, sy < 118 ? "tealHi" : "teal");
       }
       for (const r of state.ripples) {
         const rad = Math.round(2 + r.age * 13);
@@ -225,6 +225,149 @@ export function initJetty() {
           painter.hline(r.x - Math.round(rad * 0.5), r.x + Math.round(rad * 0.5), ry + 2, "tealHi");
         }
       }
+    },
+  });
+
+  // Minimalist 1-3px living pixel micro-details anchored to exact coordinates of all 12 landmarks
+  const microDetailsSprite = Sprite({
+    x: 0,
+    y: 0,
+    t: 0,
+    context,
+    update(dt) {
+      if (!reducedQuery.matches) {
+        this.t += dt;
+      }
+    },
+    render() {
+      const t = this.t;
+      const lit = state.lit;
+      const pulse = Math.floor(t * 1.5);
+
+      // 1) Isla Uvita: reef foam breath + lone gliding frigatebird
+      const uvitaPhase = Math.floor(t * 0.8) % 3;
+      painter.hline(26 + uvitaPhase * 11, 27 + uvitaPhase * 11, 101, uvitaPhase === 1 ? "surfHi" : "tealHi");
+      const birdX = 14 + Math.floor((t * 3.5) % 62);
+      const wingUp = Math.floor(t * 1.8) % 2 === 0;
+      painter.set(birdX, 66, "creamWall");
+      painter.set(birdX - 1, wingUp ? 65 : 67, "stoneHi");
+      painter.set(birdX + 1, wingUp ? 65 : 67, "stoneHi");
+
+      // 2) Playa Bonita: gentle surf roll toward volcanic rocks + offshore mooring buoy
+      const bonitaPhase = (t * 0.55) % 1;
+      const waveX = Math.round(138 - bonitaPhase * 14);
+      painter.hline(waveX, waveX + 2, 103, bonitaPhase < 0.5 ? "surfHi" : "foam");
+      const buoyY = 109 + (Math.sin(t * 2.1) > 0.3 ? 1 : 0);
+      painter.set(103, buoyY, "coral");
+      if (lit && Math.sin(t * 2.4) > 0) painter.set(103, buoyY - 1, "sun");
+
+      // 3) Muelle Aleman: maritime red mast beacon, rising funnel wisp & harbor glint
+      painter.set(188, 66, Math.sin(t * 2.4) > 0.2 ? "beaconRed" : "beaconDim");
+      const funnelStep = Math.floor(t * 1.5) % 4;
+      if (funnelStep < 3) {
+        painter.set(207 + (funnelStep === 2 ? 1 : 0), 70 - funnelStep, funnelStep < 2 ? "blue2" : "stoneHi");
+      }
+      if (lit) {
+        const dockIdx = pulse % 2;
+        painter.set(dockIdx === 0 ? 186 : 220, 110, "mango");
+      }
+
+      // 4) Quiosco del Parque Vargas: palm moth/firefly + finial & arch shimmer when lit
+      const mothX = Math.round(296 + Math.sin(t * 0.9) * 4);
+      const mothY = Math.round(54 + Math.cos(t * 1.1) * 2);
+      painter.set(mothX, mothY, "sun");
+      if (lit) {
+        if (Math.sin(t * 1.8) > -0.1) painter.set(325, 42, "sun");
+        painter.set(320, 68, Math.sin(t * 2.2) > 0 ? "cream" : "sun");
+        if (pulse % 2 === 0) painter.set(340, 66, "cream");
+      }
+
+      // 5) Edificio de Correos: minimalist roof-ridge pigeon + balcony glint
+      const hop = Math.floor(t * 0.45) % 5;
+      const pigeonX = 422 + (hop === 2 ? 3 : hop === 3 ? 6 : 0);
+      const pigeonY = hop === 2 ? 33 : 34;
+      painter.set(pigeonX, pigeonY, "creamWall");
+      painter.set(pigeonX - 1, pigeonY, "stoneHi");
+      if (lit) {
+        const correosXs = [419, 436, 451];
+        const cx = correosXs[pulse % correosXs.length];
+        painter.set(cx, 55, "sun");
+      }
+
+      // 6) Edificio Black Star Line: veranda lantern shimmer along upper Victorian gallery
+      const bslXs = [513, 530, 563];
+      if (lit) {
+        for (let i = 0; i < bslXs.length; i++) {
+          if (Math.sin(t * 1.9 + i * 1.8) > -0.15) {
+            painter.set(bslXs[i], 58, i === 0 ? "cream" : "sun");
+          }
+        }
+      } else if (Math.sin(t * 1.4) > 0.25) {
+        painter.set(530, 58, "mango");
+      }
+
+      // 7) Estadio Juan Goban Quiros: red aviation tower beacons + lit floodlight bulbs & press box
+      const towerOn = Math.sin(t * 2.8) > 0.15;
+      painter.set(592, 8, towerOn ? "beaconRed" : "beaconDim");
+      painter.set(655, 8, towerOn ? "beaconRed" : "beaconDim");
+      if (lit) {
+        const stepL = Math.floor(t * 2.2) % 6;
+        painter.set(590 + (stepL % 5), 10 + (stepL % 3) * 2, "paper");
+        painter.set(651 + ((stepL + 2) % 6), 10 + ((stepL + 1) % 3) * 2, "paper");
+        if (Math.sin(t * 1.7) > 0) painter.set(625, 61, "cream");
+      }
+
+      // 8) Pollos Cyro's - Barrio Roosevelt: slow savory kitchen steam wisps above roofline + warm counter glow
+      const s1 = Math.floor(t * 1.6) % 5;
+      const s2 = Math.floor(t * 1.6 + 2.5) % 5;
+      if (s1 < 4) painter.set(710 + (s1 >= 2 ? 1 : 0), 48 - s1, s1 < 2 ? "creamWall" : "foam");
+      if (s2 < 4) painter.set(731 + (s2 >= 2 ? 1 : 0), 59 - s2, s2 < 2 ? "creamWall" : "foam");
+      if (lit) {
+        painter.set(713, 78, "cream");
+        if (Math.sin(t * 2.1) > -0.2) painter.set(726, 78, "sun");
+      }
+
+      // 9) Parque Nacional Cahuita: trailhead lantern pulse, white-faced capuchin micro-bob & surf breath
+      const lanternCol = lit ? (Math.sin(t * 2.3) > 0 ? "paper" : "sun") : Math.sin(t * 1.5) > 0 ? "sun" : "mango";
+      painter.set(754, 82, lanternCol);
+      const monkeyAlert = t % 3.5 < 0.7;
+      const mx = monkeyAlert ? 789 : 788;
+      const my = monkeyAlert ? 75 : 76;
+      painter.set(788, 76, "darkWood");
+      painter.set(mx, my, "foam");
+      const cahSurf = Math.floor(t * 0.7) % 3;
+      painter.hline(788 + cahSurf * 12, 789 + cahSurf * 12, 105, "surfHi");
+
+      // 10) Rotulo Welcome to WOLABA - Puerto Viejo: wind ripple on 3-stripe rasta flag + subtle spotlights
+      const flagCrest = Math.sin(t * 3.8) > 0;
+      painter.set(flagCrest ? 895 : 896, 58, flagCrest ? "blue4" : "rastaGreen");
+      painter.set(flagCrest ? 896 : 897, 60, flagCrest ? "sun" : "rastaGold");
+      painter.set(flagCrest ? 897 : 898, 62, flagCrest ? "coral" : "rastaRed");
+      if (lit) {
+        const spotXs = [914, 932, 950];
+        painter.set(spotXs[pulse % spotXs.length], 84, "paper");
+      }
+
+      // 11) Costa y barcaza de Puerto Viejo: barge waterline ripple + warm cabin porch glow
+      const bargeStep = Math.floor(t * 1.1) % 3;
+      painter.hline(996 + bargeStep * 14, 997 + bargeStep * 14, 115, bargeStep === 1 ? "surfHi" : "tealHi");
+      if (lit) {
+        const cabinXs = [991, 1024, 1031];
+        for (let i = 0; i < cabinXs.length; i++) {
+          if (Math.sin(t * 1.7 + i * 2.1) > -0.25) {
+            painter.set(cabinXs[i], 62 - (i > 0 ? 1 : 0), i === 0 ? "cream" : "sun");
+          }
+        }
+      }
+
+      // 12) Punta Uva, Manzanillo y barco Yicel: cove sparkle, Yicel bow surf breath & canopy firefly
+      const uvaPhase = Math.floor(t * 0.9) % 2;
+      painter.set(1068 + uvaPhase * 6, 102, "surfHi");
+      const yicelPhase = Math.floor(t * 0.8) % 2;
+      painter.hline(1098 + yicelPhase * 8, 1099 + yicelPhase * 8, 94, Math.sin(t * 1.6) > 0 ? "foam" : "surfHi");
+      const ffX = Math.round(1112 + Math.sin(t * 0.85) * 4);
+      const ffY = Math.round(62 + Math.cos(t * 1.15) * 2);
+      painter.set(ffX, ffY, "sun");
     },
   });
 
@@ -285,7 +428,7 @@ export function initJetty() {
     },
   });
 
-  const sprites = [starsSprite, firefliesSprite, wavesSprite, lanchaSprite, pelicansSprite];
+  const sprites = [starsSprite, firefliesSprite, wavesSprite, microDetailsSprite, lanchaSprite, pelicansSprite];
 
   const rebuildBackdrops = () => {
     if (state.duskImg) state.offBackdrop = buildWideBackdrop(state.canvasW, state.duskImg);

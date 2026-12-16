@@ -125,10 +125,64 @@ function isPureSky(r, g, b) {
   return Math.abs(r - OCEAN_RGB[0]) + Math.abs(g - OCEAN_RGB[1]) + Math.abs(b - OCEAN_RGB[2]) < 24;
 }
 
-function openSeaProfile(yOut) {
-  if (yOut < 103) return mixRgb([26, 83, 70], [19, 66, 52], (yOut - 96) / 7);
-  if (yOut < 115) return mixRgb([19, 66, 52], [16, 58, 34], (yOut - 103) / 12);
-  return mixRgb([16, 58, 34], [10, 40, 23], (yOut - 115) / 29);
+const SEA_CREST_HI = [60, 136, 114]; // #3C8872
+const SEA_LIGHT = [40, 108, 91];     // #286C5B
+const SEA_MID = [26, 83, 70];        // #1A5346
+const SEA_DEEP = [19, 66, 52];       // #134234
+const SEA_ABYSS_HI = [16, 58, 34];   // #103A22
+const SEA_ABYSS = [10, 40, 23];      // #0A2817
+
+function sampleCaribbeanSea(gx, y, side) {
+  const swell =
+    Math.sin(gx * 0.048 + y * 0.19) * 3.4 +
+    Math.cos(gx * 0.125 - y * 0.48) * 2.2 +
+    Math.sin(gx * 0.27 + y * 1.12) * 1.1;
+  const streak =
+    Math.sin(gx * 0.11 + Math.floor(y / 2) * 2.35) *
+    Math.cos(gx * 0.041 - y * 0.72);
+  const effY = y + swell;
+
+  if (side === "left") {
+    if (effY < 118.5) {
+      if (y >= 98 && y < 111 && streak > 0.68) return SEA_LIGHT;
+      if (y >= 104 && streak < -0.76) return SEA_DEEP;
+      return SEA_MID;
+    }
+    if (effY < 136.5) {
+      if (streak > 0.72 && y < 131) return SEA_MID;
+      if (streak < -0.78 && y > 129) return SEA_ABYSS_HI;
+      return SEA_DEEP;
+    }
+    if (effY < 140.2) {
+      if (streak > 0.74) return SEA_DEEP;
+      return SEA_ABYSS_HI;
+    }
+    if (y < 142 && streak > 0.8) return SEA_ABYSS_HI;
+    return SEA_ABYSS;
+  }
+
+  // side === "right"
+  if (effY < 112.5) {
+    if (y >= 70 && y < 106 && streak > 0.73) return SEA_CREST_HI;
+    if (y >= 76 && streak < -0.74) return SEA_MID;
+    return SEA_LIGHT;
+  }
+  if (effY < 122.5) {
+    if (streak > 0.68 && y < 119) return SEA_LIGHT;
+    if (streak < -0.74) return SEA_DEEP;
+    return SEA_MID;
+  }
+  if (effY < 138.5) {
+    if (streak > 0.72 && y < 133) return SEA_MID;
+    if (streak < -0.78 && y > 132) return SEA_ABYSS_HI;
+    return SEA_DEEP;
+  }
+  if (effY < 141.0) {
+    if (streak > 0.74) return SEA_DEEP;
+    return SEA_ABYSS_HI;
+  }
+  if (y < 142 && streak > 0.82) return SEA_ABYSS_HI;
+  return SEA_ABYSS;
 }
 
 async function extractHi(path, crop) {
@@ -622,58 +676,51 @@ async function buildPanorama(outPath, isLit) {
   // Real Estadio Juan Gobán flat corrugated zinc roof (removing Municipalidad background peaks)
   paintJuanGobanRoof(imgBuf, isLit);
 
-  // Harmonize bottom deep water rows (y = 128..143) gently toward unified Caribbean twilight sea
-  for (let y = 128; y < OUT_H; y++) {
-    const depthT = (y - 128) / 15;
-    const seaTarget = openSeaProfile(y);
+  // Harmonize bottom deep water rows (y = 135..143) gently toward unified Caribbean twilight sea
+  for (let y = 135; y < OUT_H; y++) {
+    const depthT = (y - 135) / 8;
+    const seaTarget = mixRgb(SEA_DEEP, SEA_ABYSS, depthT);
     for (let x = 0; x < OUT_W; x++) {
       const i = (y * OUT_W + x) * 4;
-      const mixed = mixRgb([imgBuf[i], imgBuf[i + 1], imgBuf[i + 2]], seaTarget, depthT * 0.42);
+      const mixed = mixRgb([imgBuf[i], imgBuf[i + 1], imgBuf[i + 2]], seaTarget, depthT * 0.36);
       imgBuf[i] = mixed[0];
       imgBuf[i + 1] = mixed[1];
       imgBuf[i + 2] = mixed[2];
     }
   }
 
-  // Smooth zero-step ocean-teal depth feathering on outermost left & right sea margins
-  // using pure ocean tones (#286C5B -> #1A5346 -> #134234 -> #0A2817) so nearestPalette never picks olive forest green.
-  const rightSeaCurve = (y) => {
-    if (y < 94) return [40, 108, 91];   // #286C5B upper distant horizon sea
-    if (y < 114) return [26, 83, 70];   // #1A5346 mid teal sea
-    if (y < 130) return [19, 66, 52];   // #134234 deep twilight teal
-    return [10, 40, 23];                // #0A2817 ocean bottom
-  };
+  // Smooth organic wave-field ocean feathering on outermost left & right sea margins
+  // sharing exact sampleCaribbeanSea(gx, y, side) with runtime buildWideBackdrop for zero ultrawide seams.
   for (let y = 68; y < OUT_H; y++) {
-    const target = rightSeaCurve(y);
-    for (let x = 1122; x < OUT_W; x++) {
+    const target = sampleCaribbeanSea(OUT_W - 1, y, "right");
+    const xStart = y < 80 ? 1140 : y < 99 ? 1124 : 1104;
+    for (let x = xStart; x < OUT_W; x++) {
       const i = (y * OUT_W + x) * 4;
       const r = imgBuf[i];
       const g = imgBuf[i + 1];
       const b = imgBuf[i + 2];
-      if (x < 1140 && y < 100 && (r > 52 || g > 116 || r > b + 6)) continue;
-      const t = cosBlend((x - 1122) / (OUT_W - 1 - 1122));
-      const blended = mixRgb([r, g, b], target, t);
+      if (x < 1142 && y < 100 && (r > 52 || g > 118 || r > b + 6)) continue;
+      const sample = sampleCaribbeanSea(x, y, "right");
+      const t = cosBlend((x - xStart) / (OUT_W - 1 - xStart));
+      const blended = mixRgb([r, g, b], sample || target, t);
       imgBuf[i] = blended[0];
       imgBuf[i + 1] = blended[1];
       imgBuf[i + 2] = blended[2];
     }
   }
 
-  const leftSeaCurve = (y) => {
-    if (y < 112) return [26, 83, 70];   // #1A5346 mid teal sea matching Isla Uvita bay
-    if (y < 128) return [19, 66, 52];   // #134234 deep twilight teal
-    return [10, 40, 23];                // #0A2817 ocean bottom
-  };
   for (let y = 96; y < OUT_H; y++) {
-    const target = leftSeaCurve(y);
-    for (let x = 0; x <= 16; x++) {
+    const xEnd = y < 103 ? 10 : 34;
+    for (let x = 0; x <= xEnd; x++) {
       const i = (y * OUT_W + x) * 4;
       const r = imgBuf[i];
       const g = imgBuf[i + 1];
       const b = imgBuf[i + 2];
-      if (x >= 6 && y < 101 && g > b + 12) continue;
-      const t = cosBlend(1 - x / 16);
-      const blended = mixRgb([r, g, b], target, t);
+      if (x >= 5 && y < 103 && (r > 50 || g > 114 || g > b + 12)) continue;
+      if (y >= 103 && (r > 64 || g > 130)) continue;
+      const sample = sampleCaribbeanSea(x, y, "left");
+      const t = cosBlend(1 - x / xEnd);
+      const blended = mixRgb([r, g, b], sample, t);
       imgBuf[i] = blended[0];
       imgBuf[i + 1] = blended[1];
       imgBuf[i + 2] = blended[2];
@@ -736,14 +783,23 @@ async function buildPanorama(outPath, isLit) {
         rgb = mixRgb(OCEAN_RGB, rgb, y / 14);
       }
 
-      // Suppress Bayer alternation on outermost 2px columns so stretched ultrawide wings stay completely band-free
-      const edgeSuppress = x <= 1 || x >= OUT_W - 2 ? 0 : 1;
-      const b = edgeSuppress * (BAYER4[y & 3][x & 3] / 16 - 0.5) * 4;
-      const [pr, pg, pb] = nearestPalette(
-        clampByte(rgb[0] + b),
-        clampByte(rgb[1] + b),
-        clampByte(rgb[2] + b)
-      );
+      const isOuterSea =
+        ((x <= 3 && y >= 96) || (x >= OUT_W - 4 && y >= 68)) &&
+        !isPureSky(rgb[0], rgb[1], rgb[2]);
+
+      let pr;
+      let pg;
+      let pb;
+      if (isOuterSea) {
+        [pr, pg, pb] = sampleCaribbeanSea(x, y, x <= 3 ? "left" : "right");
+      } else {
+        const b = (BAYER4[y & 3][x & 3] / 16 - 0.5) * 4;
+        [pr, pg, pb] = nearestPalette(
+          clampByte(rgb[0] + b),
+          clampByte(rgb[1] + b),
+          clampByte(rgb[2] + b)
+        );
+      }
 
       const alpha = y < 5 ? Math.round((y / 5) * 255) : 255;
       finalBuf[i] = pr;
