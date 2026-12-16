@@ -33,13 +33,14 @@ export function initJetty() {
   const canvasEl = $(".jetty-canvas", scene);
   if (!scene || !canvasEl) return;
 
-  const captionEl = $("[data-jetty-caption]", scene);
-  const lightsBtn = $('[data-jetty-toggle="lights"]', scene);
-  const tourBtn = $('[data-jetty-toggle="tour"]', scene);
-  const prevBtn = $('[data-jetty-pan="prev"]', scene);
-  const nextBtn = $('[data-jetty-pan="next"]', scene);
-  const toggleButtons = $$("[data-jetty-toggle]", scene);
-  const panButtons = $$("[data-jetty-pan]", scene);
+  const shell = scene.closest(".jetty-shell") || scene;
+  const captionEl = $("[data-jetty-caption]", shell);
+  const lightsBtn = $('[data-jetty-toggle="lights"]', shell);
+  const tourBtn = $('[data-jetty-toggle="tour"]', shell);
+  const prevBtn = $('[data-jetty-pan="prev"]', shell);
+  const nextBtn = $('[data-jetty-pan="next"]', shell);
+  const toggleButtons = $$("[data-jetty-toggle]", shell);
+  const panButtons = $$("[data-jetty-pan]", shell);
 
   const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
