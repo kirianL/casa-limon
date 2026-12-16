@@ -2,18 +2,6 @@ import { $, $$, copyText, initTabs } from "./helpers.js";
 import { isEn, t } from "./i18n.js";
 import { rollText } from "./text-roll.js";
 
-const HERO_NOTES = isEn
-  ? {
-      "tab-muelle": "note: 6:10 a.m. at the Limón pier, coffee and pan bon before the boats depart",
-      "tab-cocina": "note: coconut rice and beans on Saturdays, baked patí, and agua de sapo",
-      "tab-ritmo": "note: calypso on the porch at dusk, guitar, wooden cajón, and four steps",
-    }
-  : {
-      "tab-muelle": "anota: 6:10 a.m. en el muelle de Limón, café y pan bon antes de las lanchas",
-      "tab-cocina": "anota: rice and beans de coco los sábados, patí de fruta y agua de sapo",
-      "tab-ritmo": "anota: calipso en el porche al caer la tarde, guitarra, cajón y cuatro pasos",
-    };
-
 const CTA_ROUTES = isEn
   ? {
       "cta-tab-bus": "bus 36: Limón to Cahuita (MEPE), 40 min, ₡1.660",
@@ -55,7 +43,6 @@ function lockCommandHeight(install, notes) {
 }
 
 export function initInstall() {
-  const heroInstall = $("#tab-muelle")?.closest(".install");
   const ctaInstall = $("#cta-tab-bus")?.closest(".install");
   const live = $("#copy-live");
 
@@ -86,7 +73,6 @@ export function initInstall() {
     });
   };
 
-  wireTabs(heroInstall, HERO_NOTES);
   wireTabs(ctaInstall, CTA_ROUTES);
 
   $$("[data-copy]").forEach((button) => {

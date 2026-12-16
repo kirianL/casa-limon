@@ -18,6 +18,7 @@ const art = [
   ...Array.from({ length: 13 }, (_, i) => `racer-${String(i + 1).padStart(2, "0")}.png`),
   ...Array.from({ length: 8 }, (_, i) => `mark-${String(i + 1).padStart(2, "0")}.png`),
   "logo-light.png", "logo-dark.png", "seal.png",
+  "logo-muni-limon.png", "logo-wolaba.png", "logo-muni-talamanca.png",
   "lake-1.png", "lake-2.png", "lake-3.png",
 ];
 const fonts = [
