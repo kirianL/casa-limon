@@ -1,0 +1,459 @@
+/* "¿En bus?": schematic pixel bus map of the Caribbean corridor and its fare board. */
+
+.bus {
+  --bus-r32: var(--ocean);
+  --bus-coast: var(--leaf-5);
+  --bus-talamanca: var(--leaf-4);
+  --bus-ramal: var(--bar-grey);
+}
+
+.bus-head {
+  display: grid;
+  gap: 12px;
+  max-width: var(--container-text);
+  margin-bottom: 28px;
+}
+
+.bus-lead {
+  color: var(--low);
+  max-width: 62ch;
+}
+
+.bus-map-frame {
+  border: 1px solid var(--control-border);
+  background: var(--mist);
+}
+
+.bus-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--leaf-4) transparent;
+}
+
+.bus-scroll:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: -2px;
+}
+
+.bus-board {
+  position: relative;
+  min-width: 860px;
+  width: 100%;
+  aspect-ratio: 960 / 360;
+  background-color: var(--mist);
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  overflow: hidden;
+  contain: layout paint style;
+}
+
+.bus-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.bus-line {
+  fill: none;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.bus-line--r32 {
+  stroke: var(--bus-r32);
+  stroke-width: 6;
+}
+
+.bus-line--coast {
+  stroke: var(--bus-coast);
+  stroke-width: 6;
+}
+
+.bus-line--talamanca {
+  stroke: var(--bus-talamanca);
+  stroke-width: 4;
+  stroke-dasharray: 7 5;
+}
+
+.bus-line--ramal {
+  stroke: var(--bus-ramal);
+  stroke-width: 4;
+  stroke-dasharray: 3 5;
+}
+
+.bus-wave {
+  fill: none;
+  stroke: var(--leaf-4);
+  stroke-width: 2;
+  stroke-dasharray: 6 10;
+  opacity: 0.45;
+}
+
+.bus-wave.is-offset {
+  stroke-dasharray: 10 6;
+  opacity: 0.3;
+}
+
+.bus-sea-label {
+  fill: var(--low);
+  font: 400 10px var(--font-pixel);
+  letter-spacing: 0.1em;
+}
+
+.bus-compass path {
+  fill: var(--leaf-3);
+}
+
+.bus-compass text {
+  fill: var(--low);
+  font: 700 9px var(--font-pixel);
+}
+
+.bus-stop {
+  position: absolute;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  color: var(--deep);
+}
+
+.bus-stop-dot {
+  width: 10px;
+  height: 10px;
+  display: block;
+  background: var(--page);
+  border: 2px solid var(--deep);
+  transition:
+    transform var(--duration-quick) var(--ease-out),
+    background-color var(--duration-quick) var(--ease-out);
+}
+
+.bus-stop--hub .bus-stop-dot {
+  width: 12px;
+  height: 12px;
+}
+
+.bus-stop[aria-pressed="true"] .bus-stop-dot {
+  background: var(--sun);
+  transform: scale(1.3);
+  box-shadow:
+    0 0 0 2px var(--page),
+    0 0 0 3px var(--deep);
+}
+
+.bus-stop:active .bus-stop-dot {
+  transform: scale(0.85);
+}
+
+.bus-stop:focus-visible {
+  outline: none;
+}
+
+.bus-stop:focus-visible .bus-stop-dot {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+.bus-stop-label {
+  position: absolute;
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 2px 5px;
+  background: var(--page);
+  color: var(--deep);
+  font: 500 12px/1.1 var(--font-code);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.bus-stop[aria-pressed="true"] .bus-stop-label {
+  background: var(--deep);
+  color: var(--page);
+}
+
+.bus-stop[data-pos="top"] .bus-stop-label {
+  bottom: calc(50% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.bus-stop[data-pos="bottom"] .bus-stop-label {
+  top: calc(50% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.bus-stop[data-pos="left"] .bus-stop-label {
+  right: calc(50% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.bus-stop[data-pos="right"] .bus-stop-label {
+  left: calc(50% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.bus-glyph {
+  position: absolute;
+  z-index: 3;
+  width: 36px;
+  height: 22px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  color: var(--sun);
+}
+
+.bus-glyph svg {
+  width: 100%;
+  height: 100%;
+  animation: bus-bob 1.4s steps(2, end) infinite alternate;
+}
+
+.bus-glyph.is-moving {
+  animation: bus-pop var(--duration-panel) var(--ease-out);
+}
+
+@keyframes bus-bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes bus-pop {
+  from {
+    scale: 0.8;
+    opacity: 0.4;
+  }
+}
+
+.bus-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 12px;
+  font-size: var(--text-caption);
+  color: var(--low);
+}
+
+.bus-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bus-swatch {
+  width: 28px;
+  height: 6px;
+  display: inline-block;
+  background: var(--bus-r32);
+}
+
+.bus-swatch--coast {
+  background: var(--bus-coast);
+}
+
+.bus-swatch--talamanca {
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--bus-talamanca) 0 7px, transparent 7px 12px);
+}
+
+.bus-swatch--ramal {
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--bus-ramal) 0 3px, transparent 3px 8px);
+}
+
+.bus-deck {
+  display: grid;
+  gap: 28px;
+  margin-top: 28px;
+}
+
+.bus-panel {
+  border-top: 2px solid var(--deep);
+  padding-top: 12px;
+  min-width: 0;
+}
+
+.bus-kicker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--low);
+  font: 500 11px/1 var(--font-pixel);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bus-station {
+  font-size: var(--text-h3);
+  margin: 6px 0 2px;
+}
+
+.bus-count {
+  font: 500 var(--text-caption)/1.4 var(--font-code);
+  color: var(--accent-text);
+}
+
+.bus-board-list {
+  margin-top: 16px;
+}
+
+.bus-board-list.is-swapping .bus-group {
+  animation: bus-in var(--duration-quick) var(--ease-out) both;
+}
+
+.bus-board-list.is-swapping .bus-group:nth-child(2) {
+  animation-delay: 30ms;
+}
+
+.bus-board-list.is-swapping .bus-group:nth-child(3) {
+  animation-delay: 60ms;
+}
+
+@keyframes bus-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.bus-group + .bus-group {
+  margin-top: 20px;
+}
+
+.bus-terminal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  font: 500 var(--text-caption)/1.4 var(--font-text);
+  color: var(--deep);
+}
+
+.bus-terminal-icon {
+  color: var(--accent-text);
+  align-self: center;
+}
+
+.bus-terminal-detail {
+  color: var(--low);
+  font: 400 0.85em/1.4 var(--font-code);
+}
+
+.bus-fares {
+  border-top: 1px solid var(--line);
+  margin-top: 6px;
+}
+
+.bus-fare {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.bus-route {
+  min-width: 36px;
+  padding: 4px 5px;
+  text-align: center;
+  background: var(--deep);
+  color: var(--page);
+  font: 700 11px/1 var(--font-pixel);
+}
+
+.bus-fare-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.bus-dest {
+  font-weight: 500;
+}
+
+.bus-meta {
+  color: var(--low);
+  font: 400 12px/1.35 var(--font-code);
+}
+
+.bus-price {
+  color: var(--accent-text);
+  font: 500 var(--text-caption)/1.2 var(--font-code);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bus-notes {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  max-width: 68ch;
+  font-size: var(--text-caption);
+  color: var(--low);
+}
+
+.bus-notes strong {
+  color: var(--deep);
+}
+
+.bus-live {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.bus-clock {
+  font-family: var(--font-code);
+  font-variant-numeric: tabular-nums;
+  color: var(--deep);
+}
+
+.bus-clock time {
+  color: var(--accent-text);
+  font-weight: 500;
+}
+
+@media (min-width: 900px) {
+  .bus-deck {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 48px;
+  }
+}
+
+@media (max-width: 899px) {
+  .bus-scroll {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+}
+
+@media (max-width: 767px) {
+  .bus-board {
+    min-width: 800px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bus-glyph svg,
+  .bus-glyph.is-moving,
+  .bus-board-list.is-swapping .bus-group {
+    animation: none !important;
+  }
+}

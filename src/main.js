@@ -10,6 +10,7 @@ import { initSeason } from "./js/season.js";
 import { initRace } from "./js/race.js";
 import { initRaceStart } from "./js/race-start.js";
 import { initRaceMap } from "./js/race-map.js";
+import { initBusMap } from "./js/bus-map.js";
 import { initPricing } from "./js/pricing.js";
 import { initDialogs } from "./js/dialogs.js";
 import { initNotebook } from "./js/notebook.js";
@@ -40,6 +41,7 @@ let notebook = null;
 const syncNotebook = (root) => notebook?.syncButtons(root);
 
 const raceMap = initRaceMap({ race, raceStart, dialogs, onSyncNotebook: syncNotebook });
+initBusMap();
 const pricing = initPricing({
   onSelectMapStop: (id) => raceMap?.selectStop(id),
   onSyncNotebook: syncNotebook,
