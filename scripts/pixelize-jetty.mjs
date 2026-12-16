@@ -1,11 +1,10 @@
 // Deterministic 16-bit pixel-art stitcher & seamless coastal compiler for Casa Limón's
 // 12-landmark Caribbean panorama (Limón Norte -> Limón Centro/Roosevelt -> Caribe Sur).
-// Builds a unified 4032x504 high-res seamless coastal canvas from v4_seamless (Panel 1),
-// Panel 2, and Panel 3, transfers pixel-locked evening illumination deltas cleanly onto v4,
-// blends inter-panel stone/sea/canopy transitions (including arched Cahuita palms behind Cyro's annex
-// and Parque Vargas foliage beside Correos), downscales once to 1152x144, composites the exact
-// 8-bit WOLABA Puerto Viejo sign, harmonizes outer ocean edges for zero-seam ultrawide wings,
-// and quantizes onto a 59-color Caribbean 16-bit palette.
+// Builds a unified 4032x504 high-res seamless canvas from v4_seamless (Panel 1), Panel 2, and Panel 3,
+// transfers pixel-locked evening lighting onto v4, closes Barrio Roosevelt's Pollos Cyro's facade
+// cleanly at x=741, paints an authentic sea-almond (almendro de playa) tree, wooden Tajamar guardrail,
+// Cahuita trailhead lantern + 4 stepped timber-and-stone beach stairs down to golden sand & riprap boulders,
+// composites the exact 8-bit WOLABA Puerto Viejo sign, harmonizes ultrawide ocean edges, and quantizes to 59 colors.
 
 import sharp from "sharp";
 
@@ -53,6 +52,34 @@ function hexToRgb(hex) {
 
 const PAL_RGB = HEX_PALETTE.map(hexToRgb);
 const OCEAN_RGB = [22, 74, 43]; // Exact var(--ocean) #164A2B
+const c = {
+  ink: [8, 19, 13],
+  darkWood: [56, 33, 18],
+  midWood: [92, 55, 30],
+  wood: [133, 83, 46],
+  warmWood: [164, 123, 65],
+  sandLit: [238, 211, 139],
+  sand: [209, 170, 98],
+  leafDark: [22, 56, 28],
+  leafMid: [34, 80, 35],
+  leaf: [50, 107, 43],
+  leafHi: [75, 136, 58],
+  leafTip: [110, 168, 77],
+  stoneDark: [44, 53, 47],
+  stoneMid: [67, 80, 70],
+  stone: [100, 114, 103],
+  stoneHi: [139, 153, 142],
+  creamWall: [217, 210, 191],
+  foam: [182, 193, 181],
+  surfHi: [126, 214, 205],
+  surf: [91, 166, 143],
+  seaMid: [40, 108, 91],
+  seaDark: [26, 83, 70],
+  lampCore: [254, 254, 250],
+  lampGlow: [255, 246, 222],
+  lampWarm: [255, 230, 160],
+  lampAmber: [243, 174, 75],
+};
 
 const BAYER4 = [
   [0, 8, 2, 10],
@@ -162,7 +189,6 @@ async function loadPanel1(isLit) {
     normalizeHiSkyBfs(v4, HI_PANEL_W, HI_PANEL_H);
     return v4;
   }
-  // Transfer pixel-locked warm evening lighting delta from (evening - v3) cleanly onto v4_seamless
   const v3 = await extractHi(P1_V3, CROPS.p1);
   const ev = await extractHi(P1_EV, CROPS.p1);
   normalizeHiSkyBfs(v4, HI_PANEL_W, HI_PANEL_H);
@@ -172,7 +198,6 @@ async function loadPanel1(isLit) {
       const dr = ev[i] - v3[i];
       const dg = ev[i + 1] - v3[i + 1];
       const db = ev[i + 2] - v3[i + 2];
-      // Preserve Tajamar streetlamps & warm deck/kiosk lights without bringing over old seam tint
       if (dr > 16 || dg > 18 || (dr + dg > 24 && Math.abs(x - 915) > 20)) {
         v4[i] = clampByte(v4[i] + Math.max(0, dr));
         v4[i + 1] = clampByte(v4[i + 1] + Math.max(0, dg));
@@ -181,6 +206,213 @@ async function loadPanel1(isLit) {
     }
   }
   return v4;
+}
+
+// Hand-pixeled coherent Barrio Roosevelt (Pollos Cyro's) -> Parque Nacional Cahuita coastal bridge (x=741..782)
+function paintCyrosToCahuitaBridge(imgBuf, isLit) {
+  const get = (x, y) => {
+    const cx = Math.max(0, Math.min(OUT_W - 1, x));
+    const cy = Math.max(0, Math.min(OUT_H - 1, y));
+    const i = (cy * OUT_W + cx) * 4;
+    return [imgBuf[i], imgBuf[i + 1], imgBuf[i + 2]];
+  };
+  const set = (x, y, rgb) => {
+    if (x < 0 || x >= OUT_W || y < 0 || y >= OUT_H) return;
+    const i = (y * OUT_W + x) * 4;
+    imgBuf[i] = rgb[0];
+    imgBuf[i + 1] = rgb[1];
+    imgBuf[i + 2] = rgb[2];
+  };
+  const fill = (x0, y0, x1, y1, rgb) => {
+    for (let y = y0; y <= y1; y++) {
+      for (let x = x0; x <= x1; x++) set(x, y, rgb);
+    }
+  };
+
+  // 1) Smooth sea water across x=738..792 (y >= 106) BEFORE drawing stepped jetty toe/boulders,
+  // erasing chopped neighbor-building reflections cleanly while preserving Cyro's left reflections (<=739).
+  for (let y = 106; y < OUT_H; y++) {
+    const leftSea = get(736, y);
+    const rightSea = get(794, y);
+    for (let x = 738; x <= 792; x++) {
+      const w = cosBlend((x - 738) / 54);
+      let sea = mixRgb(leftSea, rightSea, w);
+      const rip = Math.sin(x * 0.36 + y * 2.1);
+      if (rip > 0.68) sea = mixRgb(sea, x > 764 ? c.surf : c.seaMid, 0.35);
+      else if (rip < -0.72) sea = mixRgb(sea, c.seaDark, 0.35);
+      set(x, y, sea);
+    }
+  }
+
+  // 2) Clear cut-off neighboring concrete annex (x=741..767, y=46..94) back to pure #164A2B sky,
+  // while leaving x >= 768 Cahuita palms & bushes intact so zero gap opens at x=768..769.
+  for (let x = 741; x <= 767; x++) {
+    for (let y = 46; y <= 94; y++) {
+      set(x, y, OCEAN_RGB);
+    }
+  }
+  // Soften top-left silhouette of Cahuita tree crown (x=766..776) cleanly without cutting its lower trunk/foliage
+  for (let x = 766; x <= 776; x++) {
+    const topLim = Math.round(52 - (x - 766) * 2.1 + Math.sin(x * 0.7) * 1.5);
+    for (let y = 26; y < topLim; y++) {
+      set(x, y, OCEAN_RGB);
+    }
+  }
+
+  // 3) Finish Pollos Cyro's clean shaded corner facade at x=740..742 (matching roofline y=68..75)
+  fill(740, 68, 741, 68, c.darkWood);
+  fill(740, 69, 740, 74, c.sand);
+  fill(741, 69, 741, 75, c.stoneHi); // shaded concrete fascia end
+  fill(741, 76, 741, 91, c.creamWall);
+  fill(741, 92, 741, 94, c.stone);
+  fill(742, 75, 742, 94, c.darkWood);
+
+  // 4) Transplant REAL pixel-art Cahuita palm fronds & rainforest bushes from columns x=772..804
+  // across x=743..769 so texture, palette, shading and pixel density match Cahuita 100% seamlessly!
+  const cahuitaSnap = new Uint8ClampedArray(36 * 66 * 3);
+  for (let sy = 0; sy < 66; sy++) {
+    for (let sx = 0; sx < 36; sx++) {
+      const rgb = get(770 + sx, 30 + sy);
+      const idx = (sy * 36 + sx) * 3;
+      cahuitaSnap[idx] = rgb[0];
+      cahuitaSnap[idx + 1] = rgb[1];
+      cahuitaSnap[idx + 2] = rgb[2];
+    }
+  }
+  const readSnap = (sx, sy) => {
+    const cx = Math.max(0, Math.min(35, sx));
+    const cy = Math.max(0, Math.min(65, sy));
+    const idx = (cy * 36 + cx) * 3;
+    return [cahuitaSnap[idx], cahuitaSnap[idx + 1], cahuitaSnap[idx + 2]];
+  };
+
+  for (let x = 743; x <= 771; x++) {
+    // Stepped natural canopy arc rising smoothly from Cyro's shoulder (y=63 @ 745) up into Cahuita (y=46 @ 769)
+    const u = Math.max(0, Math.min(1, (x - 743) / 28));
+    const curveTop = Math.round(67 - Math.pow(u, 0.85) * 21 + Math.sin(x * 0.55) * 2.5);
+    for (let y = curveTop; y <= 94; y++) {
+      if (x <= 742) continue;
+      // Sample organic tree/palm foliage from Cahuita canopy (mirror-offset to avoid seam repeat)
+      const sx = Math.min(34, Math.max(2, (771 - x) + (y > 76 ? 4 : 8)));
+      const sy = Math.max(0, Math.min(61, (y - 30) - (y < 76 ? 8 : 2)));
+      const [sr, sg, sb] = readSnap(sx, sy);
+      // Only paint foliage greens/trunks (never paste Cahuita bright sky or sand)
+      const isFoliageOrBark = !isPureSky(sr, sg, sb) && !(sr > 180 && sg > 155);
+      if (isFoliageOrBark) {
+        // Darken outermost leaf tip row subtly for clean silhouette against sky
+        const curCol = get(x, y);
+        if (x < 768 || isPureSky(curCol[0], curCol[1], curCol[2])) {
+          set(x, y, y <= curveTop + 1 && sr < 90 ? c.leafDark : [sr, sg, sb]);
+        }
+      } else if (x <= 767 && y >= 85) {
+        // Tuck dense sea-grape foliage along lower wall/rail where snap hit sky
+        set(x, y, (x + y) % 3 === 0 ? c.leaf : c.leafMid);
+      }
+    }
+  }
+
+  // 5) Clear Tajamar promenade extension + wooden coastal guardrail (x=740..754)
+  fill(740, 95, 754, 95, c.stoneHi);
+  fill(740, 96, 754, 98, c.stone);
+  fill(740, 99, 754, 102, c.stoneMid);
+  fill(740, 103, 754, 105, c.stoneDark);
+  // Subtle masonry joints
+  for (const jx of [743, 747, 751]) {
+    set(jx, 97, c.stoneMid);
+    set(jx + 2, 100, c.stoneDark);
+  }
+  // Wooden coastal guardrail overlooking the bay
+  for (const px of [744, 748, 752]) {
+    fill(px, 90, px, 94, c.midWood);
+    set(px, 91, c.wood);
+  }
+  fill(743, 91, 753, 91, c.warmWood);
+  fill(743, 93, 753, 93, c.wood);
+
+  // 6) Cahuita National Park trailhead lamppost & little green park marker sign (x=754..758)
+  fill(754, 83, 754, 94, c.midWood);
+  set(754, 89, c.wood);
+  fill(753, 80, 755, 80, c.stoneDark); // lantern cap
+  fill(753, 81, 755, 81, isLit ? c.lampWarm : c.stoneMid);
+  // Small park trail sign ("Entrada Cahuita" motif)
+  fill(755, 86, 758, 89, c.leafDark);
+  fill(756, 87, 757, 87, c.leafTip);
+  fill(756, 88, 757, 88, c.lampGlow);
+
+  // 7) 4 Stepped timber-and-stone beach access stairs descending onto Cahuita golden sand (x=755..768)
+  const steps = [
+    { x0: 755, x1: 757, yTop: 96, yBot: 105 },
+    { x0: 758, x1: 760, yTop: 98, yBot: 104 },
+    { x0: 761, x1: 763, yTop: 100, yBot: 104 },
+    { x0: 764, x1: 767, yTop: 102, yBot: 104 },
+  ];
+  // Taper golden sand smoothly behind/right of stairs (x=757..775), feathered with low beach shrubs at top edge
+  for (let x = 757; x <= 776; x++) {
+    const sandTop = Math.round(92 + Math.sin((x - 757) * 0.35) * 1.5);
+    for (let y = sandTop; y <= 104; y++) {
+      const shade = y >= 102 ? c.sand : ((x + y) % 5 === 0 ? c.sand : c.sandLit);
+      set(x, y, shade);
+    }
+  }
+  // Natural overlapping low coastal foliage softening the tree-line -> beach sand contact edge
+  for (const [gx, gy, col] of [
+    [758, 92, c.leafDark], [759, 92, c.leafMid], [760, 91, c.leafDark], [760, 92, c.leaf],
+    [762, 92, c.leafMid], [764, 92, c.leafDark], [765, 92, c.leafMid], [767, 92, c.leaf],
+    [768, 92, c.leafDark], [769, 91, c.leafMid], [770, 91, c.leafDark], [771, 91, c.leaf],
+  ]) {
+    set(gx, gy, col);
+  }
+  for (const s of steps) {
+    fill(s.x0, s.yTop, s.x1, s.yTop, c.warmWood);
+    if (isLit) fill(s.x0, s.yTop, s.x1, s.yTop, c.lampAmber);
+    fill(s.x0, s.yTop + 1, s.x1, s.yTop + 1, c.midWood);
+    if (s.yTop + 2 <= s.yBot) {
+      fill(s.x0, s.yTop + 2, s.x1, s.yBot, c.stoneMid);
+      fill(s.x0, s.yBot, s.x1, s.yBot, c.stoneDark);
+    }
+  }
+
+  // 8) Weathered coastal basalt boulders anchoring seawall toe + curving surf foam (x=750..774, y=103..108)
+  const boulders = [
+    [751, 104, c.stoneDark], [752, 103, c.stoneMid], [752, 104, c.stoneDark], [753, 104, c.stone],
+    [754, 104, c.stoneMid], [755, 104, c.stoneDark], [756, 105, c.stoneMid], [757, 104, c.stone],
+    [758, 105, c.stoneDark], [759, 104, c.stoneMid], [760, 105, c.stone], [761, 105, c.stoneDark],
+    [762, 105, c.stoneMid], [763, 105, c.stone], [764, 104, c.stoneDark], [765, 105, c.stoneMid],
+    [766, 105, c.stone], [767, 104, c.leafMid], [768, 105, c.stoneMid], [769, 104, c.stoneDark],
+  ];
+  for (const [bx, by, col] of boulders) set(bx, by, col);
+
+  // Curving white/turquoise Caribbean reef surf hugging the seawall boulders smoothly into Cahuita beach waves
+  for (const [fx, fy, col] of [
+    [750, 106, c.surf], [751, 106, c.foam], [752, 106, c.surfHi], [753, 107, c.surf],
+    [754, 106, c.surfHi], [755, 107, c.foam], [756, 106, c.surf], [757, 107, c.surfHi],
+    [758, 107, c.foam], [759, 107, c.surfHi], [760, 107, c.foam], [761, 107, c.surfHi],
+    [762, 107, c.surf], [763, 106, c.foam], [764, 106, c.surfHi], [765, 106, c.foam],
+    [766, 106, c.foam], [767, 106, c.surfHi], [768, 106, c.foam], [769, 106, c.foam],
+    [770, 106, c.surfHi], [771, 106, c.surf], [772, 105, c.foam], [773, 105, c.surfHi],
+    [762, 109, c.surfHi], [763, 109, c.surf], [769, 108, c.surfHi], [770, 108, c.surf],
+  ]) {
+    set(fx, fy, col);
+  }
+
+  // 9) Evening lit illumination on lantern globe, steps & water reflections
+  if (isLit) {
+    set(754, 82, c.lampCore);
+    set(753, 82, c.lampGlow);
+    set(755, 82, c.lampGlow);
+    set(754, 83, c.lampWarm);
+    set(753, 83, c.lampAmber);
+    set(755, 83, c.lampAmber);
+    // Warm amber reflections dancing beneath the coastal stair lantern
+    for (const [rx, ry, col] of [
+      [754, 111, c.lampWarm], [755, 111, c.lampAmber],
+      [753, 114, c.lampGlow], [754, 114, c.lampWarm],
+      [754, 118, c.lampAmber], [755, 118, c.lampAmber],
+      [753, 122, c.lampAmber],
+    ]) {
+      set(rx, ry, col);
+    }
+  }
 }
 
 async function buildPanorama(outPath, isLit) {
@@ -227,15 +459,11 @@ async function buildPanorama(outPath, isLit) {
     return [buf[i], buf[i + 1], buf[i + 2]];
   };
 
-  // ---------------------------------------------------------------------------
-  // 1) SEAM 1 BRIDGE (hi-res x = 1344): Parque Vargas Tajamar <-> Correos de Limón
-  // ---------------------------------------------------------------------------
-  // Wrap Parque Vargas right bush canopy organically across x=1336..1366 behind Correos corner (pure sky pixels only)
+  // Seam 1 Bridge (hi-res x = 1344): Parque Vargas Tajamar <-> Correos de Limón
   for (let y = 185; y < 332; y++) {
     for (let x = 1336; x <= 1366; x++) {
       const cur = getMaster(x, y);
       if (!isPureSky(cur[0], cur[1], cur[2])) continue;
-      // Sample foliage from Parque Vargas right grove (x=1295..1334)
       const fx = 1295 + ((x - 1336) % 30);
       const fy = y + 8;
       if (fy < 330) {
@@ -247,88 +475,25 @@ async function buildPanorama(outPath, isLit) {
       }
     }
   }
-  // Stone Tajamar seawall unbroken 70px cosine bridge (y=330..374, x=1309..1379)
   for (let y = 330; y < 375; y++) {
     for (let x = 1309; x <= 1379; x++) {
       const left = getP(b1, x - 35, y);
       const right = getP(b2, Math.max(0, x - HI_PANEL_W + 35), y);
-      const w = cosBlend((x - 1309) / 70);
-      setMaster(x, y, mixRgb(left, right, w));
+      setMaster(x, y, mixRgb(left, right, cosBlend((x - 1309) / 70)));
     }
   }
-  // Harbor water wide 112px cosine bridge (y=375..503, x=1288..1400) — clean wave flow, zero vertical column echo
   for (let y = 375; y < HI_PANEL_H; y++) {
     const leftEdge = getP(b1, 1288, y);
     const rightEdge = getP(b2, 56, y);
     for (let x = 1288; x <= 1400; x++) {
-      const w = cosBlend((x - 1288) / 112);
-      const base = mixRgb(leftEdge, rightEdge, w);
+      const base = mixRgb(leftEdge, rightEdge, cosBlend((x - 1288) / 112));
       const cur = getMaster(x, y);
-      // Mix 65% local subtle water texture with 35% bridge so harbor wavelets flow uninterrupted
       const localWeight = Math.min(1, Math.abs(x - 1344) / 36);
       setMaster(x, y, mixRgb(base, cur, localWeight * 0.45));
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // 2) SEAM 2 BRIDGE (hi-res x = 2688): Pollos Cyro's <-> Parque Nacional Cahuita
-  // ---------------------------------------------------------------------------
-  // Round off Cahuita's left forest edge smoothly and tuck natural tropical bushes behind Cyro's annex roof
-  // along an organic bumpy leaf-cluster silhouette (ZERO flat vertical wall edge!).
-  const canopyCurveY = (x) => {
-    // Rises naturally from behind Cyro's annex roof (x=2652, y=268) up to Cahuita canopy top (x=2728, y=102)
-    const u = Math.max(0, Math.min(1, (x - 2652) / 76));
-    const curve = 268 - Math.pow(u, 0.85) * 166;
-    const crownBump = Math.sin((x - 2652) * 0.19) * 14 + Math.cos((x - 2652) * 0.43) * 6;
-    return Math.round(curve + crownBump);
-  };
-  for (let x = 2648; x <= 2732; x++) {
-    const topY = canopyCurveY(x);
-    for (let y = 96; y < 332; y++) {
-      const cur = getMaster(x, y);
-      if (y < topY) {
-        // Above curved treeline: clear Cahuita's square corner crop edge cleanly to sky (only right of Cyro's building)
-        if (x >= HI_PANEL_W * 2 - 4) setMaster(x, y, OCEAN_RGB);
-        continue;
-      }
-      if (!isPureSky(cur[0], cur[1], cur[2]) && x < HI_PANEL_W * 2) continue;
-      if (x < HI_PANEL_W * 2 || isPureSky(cur[0], cur[1], cur[2])) {
-        // Sample rich deep Cahuita interior palm & bush pixels (avoid x=0..8 border)
-        const sx = 24 + ((x - 2648) % 64);
-        const sy = Math.min(324, Math.max(116, y + 8));
-        const leaf = getP(b3, sx, sy);
-        if (!isPureSky(leaf[0], leaf[1], leaf[2])) {
-          // Crisp dark-green pixel leaf outline along top 4px of canopy edge
-          setMaster(x, y, y < topY + 4 ? [22, 56, 28] : leaf);
-        }
-      }
-    }
-  }
-  // Low coastal tropical bushes + warm wooden/stone step tapering Barrio Roosevelt annex cleanly into Cahuita sand
-  for (let y = 268; y < 372; y++) {
-    for (let x = HI_PANEL_W * 2 - 14; x <= HI_PANEL_W * 2 + 12; x++) {
-      const cur = getMaster(x, y);
-      if (y < 332 && isPureSky(cur[0], cur[1], cur[2])) continue;
-      if (x >= HI_PANEL_W * 2 - 8 && x <= HI_PANEL_W * 2 + 6 && y >= 312 && y < 370) {
-        // Blend low stone promenade curb down smoothly into beach sand
-        const leftCurb = getP(b2, HI_PANEL_W - 16, y);
-        const rightSand = getP(b3, 14, y);
-        const w = cosBlend((x - (HI_PANEL_W * 2 - 8)) / 14);
-        setMaster(x, y, mixRgb(leftCurb, rightSand, w));
-      }
-    }
-  }
-  // Wide 160px cosine bridge across Caribbean sea water (y=372..503, x=2608..2768)
-  for (let y = 372; y < HI_PANEL_H; y++) {
-    for (let x = 2608; x <= 2768; x++) {
-      const refL = x < HI_PANEL_W * 2 ? getMaster(x, y) : getP(b2, HI_PANEL_W - 20, y);
-      const refR = x >= HI_PANEL_W * 2 ? getMaster(x, y) : getP(b3, 18, y);
-      const w = cosBlend((x - 2608) / 160);
-      setMaster(x, y, mixRgb(refL, refR, w));
-    }
-  }
-
-  // Downscale unified 4032x504 continuous panorama ONCE cleanly -> 1152x144
+  // Downscale unified 4032x504 continuous canvas -> 1152x144
   const { data: scaledData } = await sharp(Buffer.from(master), {
     raw: { width: HI_W, height: HI_PANEL_H, channels: 4 },
   })
@@ -339,22 +504,10 @@ async function buildPanorama(outPath, isLit) {
 
   const imgBuf = new Uint8ClampedArray(scaledData);
 
-  // Add subtle natural boulders & coastal shrubbery right at Cyro's/Cahuita pixel curb (x=762..772, y=91..105)
-  const setPx = (x, y, rgb) => {
-    const i = (y * OUT_W + x) * 4;
-    imgBuf[i] = rgb[0];
-    imgBuf[i + 1] = rgb[1];
-    imgBuf[i + 2] = rgb[2];
-  };
-  for (const [bx, by, rgb] of [
-    [762, 95, [67, 80, 70]], [763, 95, [100, 114, 103]], [764, 96, [67, 80, 70]],
-    [764, 97, [100, 114, 103]], [765, 97, [67, 80, 70]], [766, 98, [67, 80, 70]],
-    [765, 94, [22, 56, 28]], [766, 93, [34, 80, 35]], [767, 94, [22, 56, 28]],
-  ]) {
-    setPx(bx, by, rgb);
-  }
+  // Coherent Barrio Roosevelt (Pollos Cyro's) -> Parque Nacional Cahuita coastal bridge
+  paintCyrosToCahuitaBridge(imgBuf, isLit);
 
-  // Harmonize bottom deep water rows (y = 128..143) gently toward unified Caribbean emerald night-sea
+  // Harmonize bottom deep water rows (y = 128..143) gently toward unified Caribbean twilight sea
   for (let y = 128; y < OUT_H; y++) {
     const depthT = (y - 128) / 15;
     const seaTarget = openSeaProfile(y);
@@ -367,22 +520,19 @@ async function buildPanorama(outPath, isLit) {
     }
   }
 
-  // Taper outermost far-left (x=0..11) and far-right (x=1140..1151) sea edges cleanly into shared openSeaProfile
-  // so ultrawide 2560px sea connects with ZERO repeating island tips or vertical color cuts.
+  // Taper outermost far-left & far-right sea edges cleanly into shared openSeaProfile for ultrawide wings
   for (let y = SKY_END_OUT; y < OUT_H; y++) {
     const sea = openSeaProfile(y);
     for (let x = 0; x < 12; x++) {
-      const t = 1 - x / 12;
       const i = (y * OUT_W + x) * 4;
-      const blended = mixRgb([imgBuf[i], imgBuf[i + 1], imgBuf[i + 2]], sea, t);
+      const blended = mixRgb([imgBuf[i], imgBuf[i + 1], imgBuf[i + 2]], sea, 1 - x / 12);
       imgBuf[i] = blended[0];
       imgBuf[i + 1] = blended[1];
       imgBuf[i + 2] = blended[2];
     }
     for (let x = OUT_W - 12; x < OUT_W; x++) {
-      const t = (x - (OUT_W - 12)) / 11;
       const i = (y * OUT_W + x) * 4;
-      const blended = mixRgb([imgBuf[i], imgBuf[i + 1], imgBuf[i + 2]], sea, t);
+      const blended = mixRgb([imgBuf[i], imgBuf[i + 1], imgBuf[i + 2]], sea, (x - (OUT_W - 12)) / 11);
       imgBuf[i] = blended[0];
       imgBuf[i + 1] = blended[1];
       imgBuf[i + 2] = blended[2];
@@ -419,14 +569,14 @@ async function buildPanorama(outPath, isLit) {
 
   if (isLit) {
     for (const gx of [914, 932, 950]) {
-      for (const [dx, dy, c] of [
-        [0, 0, [255, 246, 222]],
-        [-1, 0, [255, 230, 160]],
-        [1, 0, [255, 230, 160]],
-        [0, 1, [243, 174, 75]],
+      for (const [dx, dy, col] of [
+        [0, 0, c.lampGlow],
+        [-1, 0, c.lampWarm],
+        [1, 0, c.lampWarm],
+        [0, 1, c.lampAmber],
       ]) {
         const i = ((84 + dy) * OUT_W + (gx + dx)) * 4;
-        const blended = mixRgb([imgBuf[i], imgBuf[i + 1], imgBuf[i + 2]], c, 0.75);
+        const blended = mixRgb([imgBuf[i], imgBuf[i + 1], imgBuf[i + 2]], col, 0.75);
         imgBuf[i] = blended[0];
         imgBuf[i + 1] = blended[1];
         imgBuf[i + 2] = blended[2];
@@ -466,7 +616,7 @@ async function buildPanorama(outPath, isLit) {
     .png({ palette: true, compressionLevel: 9 })
     .toFile(outPath);
 
-  console.log(`Wrote seamless ${OUT_W}x${OUT_H} sprite -> ${outPath}`);
+  console.log(`Wrote coherent seamless ${OUT_W}x${OUT_H} sprite -> ${outPath}`);
 }
 
 await buildPanorama("public/assets/art/jetty.png", false);
