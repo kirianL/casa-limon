@@ -212,25 +212,23 @@
 .hero-badges {
   width: min(100%, 30em);
   list-style: none;
-  margin: 0;
+  margin: 4px 0 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 28px;
 }
 
 .hero-badge {
-  height: 112px;
-  padding: 12px 14px;
-  background: rgb(16 58 34 / 0.78);
-  border: 1px solid var(--leaf-4);
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition:
-    transform var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out),
-    background-color var(--duration-fast) var(--ease-out);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  transition: transform var(--duration-fast) var(--ease-out);
 }
 
 .hero-badge img {
@@ -238,7 +236,8 @@
   max-width: 100%;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 1px 0 rgb(8 19 13 / 0.45));
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 0 rgb(8 19 13 / 0.48));
 }
 
 .hero-badge--shield img {
@@ -248,9 +247,9 @@
 }
 
 .hero-badge--wide img {
-  width: min(100%, 138px);
-  max-height: 64px;
-  height: auto;
+  height: 62px;
+  width: auto;
+  max-width: 150px;
 }
 
 .install {
@@ -684,12 +683,14 @@
   }
 
   .hero-badges {
-    gap: 8px;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 18px;
   }
 
   .hero-badge {
-    height: 88px;
-    padding: 10px 8px;
+    height: auto;
+    padding: 0;
   }
 
   .hero-badge--shield img {
@@ -697,8 +698,9 @@
   }
 
   .hero-badge--wide img {
-    width: min(100%, 96px);
-    max-height: 50px;
+    height: 48px;
+    width: auto;
+    max-width: 116px;
   }
 
   .hero-art {
@@ -815,8 +817,6 @@
 
 @media (hover: hover) and (pointer: fine) {
   .hero-badge:hover {
-    border-color: var(--cream);
-    background: var(--tide);
     transform: translateY(-2px);
   }
 

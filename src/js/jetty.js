@@ -7,6 +7,7 @@ import {
   JETTY_H,
   HORIZON_Y,
   LANDMARKS,
+  COAST_ZONES,
   PAL,
   createCanvasPainter,
   buildWideBackdrop,
@@ -34,9 +35,11 @@ export function initJetty() {
 
   const captionEl = $("[data-jetty-caption]", scene);
   const lightsBtn = $('[data-jetty-toggle="lights"]', scene);
-  const launchBtn = $('[data-jetty-toggle="launch"]', scene);
-  const pelicansBtn = $('[data-jetty-toggle="pelicans"]', scene);
+  const tourBtn = $('[data-jetty-toggle="tour"]', scene);
+  const prevBtn = $('[data-jetty-pan="prev"]', scene);
+  const nextBtn = $('[data-jetty-pan="next"]', scene);
   const toggleButtons = $$("[data-jetty-toggle]", scene);
+  const panButtons = $$("[data-jetty-pan]", scene);
 
   const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -47,9 +50,12 @@ export function initJetty() {
     canvasW: JETTY_W,
     worldX: 0,
     lit: false,
+    tourActive: false,
+    tourDir: -1, // -1 sweeps cameraPanX from +maxPan (left coast) toward -maxPan (right coast)
     pelicansBoost: false,
-    launchActive: false,
+    zoneIndex: 0,
     hoveredId: null,
+    selectedId: null,
     duskImg: null,
     litImg: null,
     offBackdrop: null,
@@ -60,17 +66,18 @@ export function initJetty() {
     pelicanPass: 0,
     cameraPanX: 0,
     targetPanX: 0,
-    panHoldTimer: 0,
+    panInitialized: false,
     ripples: [],
     lanchaTargetX: null,
     lanchaDir: -1,
+    suppressNextClick: false,
   };
 
   let painter = createCanvasPainter(context, 0, JETTY_W, JETTY_H);
 
   const defaultCaption = t(
-    "Puerto Limón y Puerto Viejo, toca un punto o el mar",
-    "Port of Limón & Puerto Viejo, tap a landmark or the sea"
+    "Limón Centro a Manzanillo - arrastra o toca un punto",
+    "Limón Centro to Manzanillo - drag or tap a landmark"
   );
 
   const setCaption = (msg) => {
@@ -81,8 +88,7 @@ export function initJetty() {
 
   const syncButtons = () => {
     lightsBtn?.setAttribute("aria-pressed", String(state.lit));
-    launchBtn?.setAttribute("aria-pressed", String(state.launchActive));
-    pelicansBtn?.setAttribute("aria-pressed", String(state.pelicansBoost));
+    tourBtn?.setAttribute("aria-pressed", String(state.tourActive));
     scene.classList.toggle("is-on", state.lit);
   };
 
@@ -99,36 +105,59 @@ export function initJetty() {
     return { scale, offsetX, offsetY, maxPan };
   };
 
-  const panToX = (targetCenterX) => {
+  const clampPan = (val) => {
     const { maxPan } = getPanBounds();
-    if (maxPan < 8) {
+    return Math.max(-maxPan, Math.min(maxPan, val));
+  };
+
+  const syncZoneIndexFromPan = (pan) => {
+    const viewCenterX = JETTY_W * 0.5 - pan;
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < COAST_ZONES.length; i++) {
+      const d = Math.abs(COAST_ZONES[i].centerX - viewCenterX);
+      if (d < bestDist) {
+        bestDist = d;
+        bestIdx = i;
+      }
+    }
+    state.zoneIndex = bestIdx;
+  };
+
+  const panToX = (targetCenterX, snapNow = false) => {
+    const { maxPan } = getPanBounds();
+    if (maxPan < 4) {
       state.targetPanX = 0;
+      if (snapNow || reducedQuery.matches) state.cameraPanX = 0;
       return;
     }
-    const desired = Math.max(-maxPan, Math.min(maxPan, JETTY_W * 0.5 - targetCenterX));
-    state.targetPanX = Math.round(desired);
-    state.panHoldTimer = 4.6;
-    if (reducedQuery.matches) {
-      state.cameraPanX = state.targetPanX;
+    const desired = clampPan(Math.round(JETTY_W * 0.5 - targetCenterX));
+    state.targetPanX = desired;
+    syncZoneIndexFromPan(desired);
+    if (snapNow || reducedQuery.matches) {
+      state.cameraPanX = desired;
     }
   };
 
   const stars = [
-    { x: 64, y: 15, phase: 0.2 },
-    { x: 148, y: 11, phase: 1.7 },
-    { x: 266, y: 13, phase: 2.9 },
-    { x: 388, y: 17, phase: 0.8 },
-    { x: 472, y: 12, phase: 3.4 },
-    { x: 556, y: 19, phase: 2.1 },
-    { x: 612, y: 15, phase: 4.0 },
+    { x: 52, y: 12, phase: 0.2 },
+    { x: 162, y: 16, phase: 1.7 },
+    { x: 288, y: 10, phase: 2.9 },
+    { x: 432, y: 15, phase: 0.8 },
+    { x: 544, y: 11, phase: 3.4 },
+    { x: 702, y: 16, phase: 2.1 },
+    { x: 836, y: 12, phase: 4.0 },
+    { x: 968, y: 18, phase: 1.1 },
+    { x: 1094, y: 13, phase: 2.6 },
   ];
 
   const fireflies = [
-    { bx: 205, by: 46, phase: 0.4, speed: 1.3 },
-    { bx: 218, by: 62, phase: 1.8, speed: 1.1 },
-    { bx: 244, by: 36, phase: 2.7, speed: 1.4 },
-    { bx: 274, by: 54, phase: 3.9, speed: 1.2 },
-    { bx: 292, by: 72, phase: 5.1, speed: 1.5 },
+    { bx: 284, by: 56, phase: 0.4, speed: 1.3 },
+    { bx: 356, by: 48, phase: 1.8, speed: 1.1 },
+    { bx: 788, by: 54, phase: 2.7, speed: 1.4 },
+    { bx: 842, by: 68, phase: 3.9, speed: 1.2 },
+    { bx: 1008, by: 60, phase: 5.1, speed: 1.5 },
+    { bx: 1102, by: 58, phase: 2.2, speed: 1.3 },
   ];
 
   // Kontra Sprites (all x: 0, y: 0 so Kontra GameObject.render never double-translates)
@@ -163,13 +192,6 @@ export function initJetty() {
         const bright = Math.sin(state.fireflyT * ff.speed + ff.phase) > 0;
         painter.set(fx, fy, bright ? "cream" : "sun");
       }
-      // Gentle twinkling amber shimmer below illuminated piers & Correos facade
-      const pInt = Math.floor(state.fireflyT);
-      for (let i = 0; i < 6; i++) {
-        const rx = 112 + i * 24 + ((pInt + i) % 3);
-        const ry = 117 + ((i + pInt) % 7);
-        painter.hline(rx, rx + 2, ry, i % 2 === 0 ? "sun" : "mango");
-      }
     },
   });
 
@@ -186,14 +208,15 @@ export function initJetty() {
     },
     render() {
       const step = Math.floor(state.waveT);
-      for (let i = 0; i < 10; i++) {
-        const sx = -state.worldX + ((step * 19 + i * 73) % Math.max(120, state.canvasW - 14));
-        const sy = HORIZON_Y + 5 + ((i * 7 + step) % 28);
+      const span = Math.max(JETTY_W, state.canvasW);
+      for (let i = 0; i < 16; i++) {
+        const sx = -state.worldX + ((step * 17 + i * 71) % Math.max(120, span - 14));
+        const sy = HORIZON_Y + 7 + ((i * 7 + step) % 28);
         painter.hline(sx, sx + 2, sy, i % 2 === 0 ? "tealHi" : "blue4");
       }
       for (const r of state.ripples) {
         const rad = Math.round(2 + r.age * 13);
-        const ry = Math.max(HORIZON_Y + 2, Math.round(r.y));
+        const ry = Math.max(HORIZON_Y + 3, Math.round(r.y));
         const col = r.age < 0.55 ? "cream" : "blue3";
         painter.hline(r.x - rad, r.x - rad + 2, ry, col);
         painter.hline(r.x + rad - 2, r.x + rad, ry, col);
@@ -208,8 +231,8 @@ export function initJetty() {
   const lanchaSprite = Sprite({
     x: 0,
     y: 0,
-    bx: 416,
-    by: 112,
+    bx: 176,
+    by: 124,
     t: 0,
     context,
     update(dt) {
@@ -219,13 +242,9 @@ export function initJetty() {
         if (Math.abs(diff) <= 1.2) {
           this.bx = state.lanchaTargetX;
           state.lanchaTargetX = null;
-          if (state.launchActive) {
-            state.launchActive = false;
-            syncButtons();
-          }
         } else {
           state.lanchaDir = diff >= 0 ? 1 : -1;
-          this.bx += Math.sign(diff) * Math.min(Math.abs(diff), dt * 32);
+          this.bx += Math.sign(diff) * Math.min(Math.abs(diff), dt * 42);
         }
       }
     },
@@ -241,20 +260,19 @@ export function initJetty() {
     t: 0,
     context,
     update(dt) {
-      const speed = state.pelicansBoost ? 2.8 : 1;
+      const speed = state.pelicansBoost ? 2.6 : 1;
       this.t += dt * speed;
       if (state.pelicansBoost && this.t > state.pelicanPass) {
         state.pelicansBoost = false;
-        syncButtons();
       }
     },
     render() {
-      const span = 180;
-      const base = 345 + ((this.t * 7.5) % span);
+      const span = 260;
+      const base = 76 + ((this.t * 8) % span);
       const birds = [
-        [base, 44, 0],
-        [base - 14, 48, 1],
-        [base - 26, 42, 0],
+        [base, 38, 0],
+        [base - 15, 42, 1],
+        [base + 660, 34, 0],
       ];
       for (const [bx, by, offset] of birds) {
         drawPelican(
@@ -278,6 +296,8 @@ export function initJetty() {
     context.clearRect(0, 0, state.canvasW, JETTY_H);
     const pan = Math.round(state.cameraPanX);
     if (pan !== 0) {
+      context.fillStyle = PAL.ocean;
+      context.fillRect(0, 0, state.canvasW, HORIZON_Y);
       context.fillStyle = PAL.tide;
       context.fillRect(0, HORIZON_Y, state.canvasW, JETTY_H - HORIZON_Y);
     }
@@ -289,8 +309,9 @@ export function initJetty() {
     }
     context.translate(state.worldX, 0);
     for (const sp of sprites) sp.render();
-    if (state.hoveredId) {
-      const lm = LANDMARKS.find((item) => item.id === state.hoveredId);
+    const boxId = state.hoveredId || state.selectedId;
+    if (boxId) {
+      const lm = LANDMARKS.find((item) => item.id === boxId);
       if (lm) drawHoverBrackets(painter, lm);
     }
     context.restore();
@@ -299,18 +320,29 @@ export function initJetty() {
   const syncCanvasWidth = () => {
     const rect = scene.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
-    const targetW = Math.min(1800, Math.max(JETTY_W, Math.ceil(rect.width / (rect.height / JETTY_H))));
-    if (targetW === state.canvasW && state.offBackdrop) return;
+    const targetW = Math.min(2048, Math.max(JETTY_W, Math.ceil(rect.width / (rect.height / JETTY_H))));
+    const resized = targetW !== state.canvasW || !state.offBackdrop;
     state.canvasW = targetW;
     state.worldX = Math.max(0, Math.floor((targetW - JETTY_W) / 2));
-    canvas.width = targetW;
-    canvas.height = JETTY_H;
-    context.imageSmoothingEnabled = false;
-    painter = createCanvasPainter(context, -state.worldX, targetW - state.worldX, JETTY_H);
-    rebuildBackdrops();
-    if (state.worldX > 0) {
+    if (resized) {
+      canvas.width = targetW;
+      canvas.height = JETTY_H;
+      context.imageSmoothingEnabled = false;
+      painter = createCanvasPainter(context, -state.worldX, targetW - state.worldX, JETTY_H);
+      rebuildBackdrops();
+    }
+    const { maxPan } = getPanBounds();
+    if (state.worldX > 0 || maxPan < 4) {
       state.cameraPanX = 0;
       state.targetPanX = 0;
+    } else if (!state.panInitialized) {
+      // Start at Limón Norte / Isla Uvita / Parque Vargas (left side) so scrolling sweeps naturally Limón -> Manzanillo
+      state.cameraPanX = maxPan;
+      state.targetPanX = maxPan;
+      state.panInitialized = true;
+    } else {
+      state.cameraPanX = clampPan(state.cameraPanX);
+      state.targetPanX = clampPan(state.targetPanX);
     }
     renderFrame();
   };
@@ -321,9 +353,24 @@ export function initJetty() {
     clearCanvas: false,
     context,
     update(dt) {
-      if (state.panHoldTimer > 0) {
-        state.panHoldTimer -= dt;
-        if (state.panHoldTimer <= 0) state.targetPanX = 0;
+      if (state.tourActive && !reducedQuery.matches) {
+        const { maxPan } = getPanBounds();
+        if (maxPan > 4) {
+          state.targetPanX += state.tourDir * dt * 26;
+          if (state.targetPanX <= -maxPan) {
+            state.targetPanX = -maxPan;
+            state.tourDir = 1;
+          } else if (state.targetPanX >= maxPan) {
+            state.targetPanX = maxPan;
+            state.tourDir = -1;
+          }
+          const prevZone = state.zoneIndex;
+          syncZoneIndexFromPan(state.targetPanX);
+          if (state.zoneIndex !== prevZone) {
+            const z = COAST_ZONES[state.zoneIndex];
+            setCaption(t(z.es, z.en));
+          }
+        }
       }
       if (Math.abs(state.targetPanX - state.cameraPanX) > 0.25) {
         state.cameraPanX += (state.targetPanX - state.cameraPanX) * Math.min(1, dt * 6);
@@ -337,98 +384,103 @@ export function initJetty() {
     },
   });
 
-  const sendLaunchTo = (vx, vy = 114) => {
+  const sendLaunchTo = (vx, vy = 124) => {
     const minBx = 16 - state.worldX;
     const maxBx = state.canvasW - state.worldX - 32;
     const clampedX = Math.max(minBx, Math.min(maxBx, Math.round(vx - 8)));
-    const clampedY = Math.max(HORIZON_Y + 4, Math.min(JETTY_H - 6, Math.round(vy)));
+    const clampedY = Math.max(HORIZON_Y + 5, Math.min(JETTY_H - 6, Math.round(vy)));
     state.ripples.push({ x: Math.round(vx), y: clampedY, age: reducedQuery.matches ? 0.25 : 0 });
-    state.launchActive = !reducedQuery.matches;
     if (reducedQuery.matches) {
       lanchaSprite.bx = clampedX;
       state.lanchaTargetX = null;
     } else {
       state.lanchaTargetX = clampedX;
     }
-    syncButtons();
   };
 
   const triggerPelicans = () => {
-    state.pelicansBoost = !state.pelicansBoost;
-    if (state.pelicansBoost) {
-      state.pelicanPass = pelicansSprite.t + 12;
-      if (reducedQuery.matches) {
-        pelicansSprite.t += 4;
-      }
+    state.pelicansBoost = true;
+    state.pelicanPass = pelicansSprite.t + 10;
+    if (reducedQuery.matches) {
+      pelicansSprite.t += 4;
     }
-    setCaption(
-      t("Isla Uvita (Quiribrí) - pelícanos en la bahía", "Isla Uvita (Quiribrí) - pelicans across the bay")
-    );
-    panToX(448);
-    syncButtons();
     renderFrame();
   };
 
-  const toggleLights = (captionEs, captionEn, panCenterX) => {
+  const toggleLights = (captionEs, captionEn, panCenterX = null) => {
     state.lit = !state.lit;
-    setCaption(t(captionEs, captionEn));
+    if (captionEs && captionEn) setCaption(t(captionEs, captionEn));
     if (panCenterX != null) panToX(panCenterX);
     syncButtons();
     renderFrame();
   };
 
-  const activateLandmark = (lmId) => {
-    if (lmId === "correos") {
-      toggleLights(
-        state.lit ? "Correos de Limón - luces apagadas" : "Correos de Limón - ventanas encendidas",
-        state.lit ? "Limón Post Office - lights off" : "Limón Post Office - evening glow",
-        144
-      );
-    } else if (lmId === "kiosco") {
-      toggleLights(
-        state.lit ? "Parque Vargas y Kiosco - tarde en calma" : "Parque Vargas y Kiosco - velada iluminada",
-        state.lit ? "Parque Vargas Kiosk - quiet dusk" : "Parque Vargas Kiosk - pavilion lit",
-        248
-      );
-    } else if (lmId === "muelle") {
-      toggleLights(
-        state.lit ? "Muelle y Catedral - faroles apagados" : "Muelle y Catedral - faroles encendidos",
-        state.lit ? "Limón Pier & Cathedral - lamps off" : "Limón Pier & Cathedral - pier lamps on",
-        356
-      );
-    } else if (lmId === "uvita") {
+  const activateLandmark = (lm) => {
+    state.tourActive = false;
+    state.selectedId = lm.id;
+    panToX(lm.x + lm.w * 0.5);
+    if (lm.action === "lights") {
+      toggleLights(lm.es, lm.en, null);
+    } else if (lm.action === "launch") {
+      sendLaunchTo(lm.x + lm.w * 0.5, 124);
+      setCaption(t(lm.es, lm.en));
+      syncButtons();
+      renderFrame();
+    } else if (lm.action === "pelicans") {
       triggerPelicans();
-    } else if (lmId === "puertoviejo") {
-      const nextX = lanchaSprite.bx > 450 ? 340 : 504;
-      sendLaunchTo(nextX, 114);
-      setCaption(
-        t(
-          "Puerto Viejo y la barcaza - lancha en la ensenada",
-          "Puerto Viejo & the barge - launch in the cove"
-        )
-      );
-      panToX(528);
+      setCaption(t(lm.es, lm.en));
+      syncButtons();
       renderFrame();
     }
   };
+
+  const stepZone = (delta) => {
+    state.tourActive = false;
+    const len = COAST_ZONES.length;
+    state.zoneIndex = (state.zoneIndex + delta + len) % len;
+    const zone = COAST_ZONES[state.zoneIndex];
+    state.selectedId = zone.landmarkId;
+    setCaption(t(zone.es, zone.en));
+    panToX(zone.centerX);
+    syncButtons();
+    renderFrame();
+  };
+
+  for (const btn of panButtons) {
+    btn.addEventListener("click", () => {
+      stepZone(btn.dataset.jettyPan === "prev" ? -1 : 1);
+    });
+  }
 
   for (const btn of toggleButtons) {
     btn.addEventListener("click", () => {
       const kind = btn.dataset.jettyToggle;
       if (kind === "lights") {
         toggleLights(
-          state.lit ? "Puerto Limón - atardecer tranquilo" : "Puerto Limón - iluminación nocturna",
-          state.lit ? "Puerto Limón - quiet twilight" : "Puerto Limón - evening lights on",
-          240
+          state.lit
+            ? "Limón a Manzanillo - luces apagadas"
+            : "Limón a Manzanillo - iluminación nocturna",
+          state.lit
+            ? "Limón to Manzanillo - lights off"
+            : "Limón to Manzanillo - evening lights on"
         );
-      } else if (kind === "launch") {
-        const nextX = lanchaSprite.bx > 360 ? 290 : 488;
-        sendLaunchTo(nextX, 112);
-        setCaption(t("Bahía de Limón - lancha costeando el muelle", "Limón Bay - panga cruising the bay"));
-        panToX(nextX);
+      } else if (kind === "tour") {
+        if (reducedQuery.matches) {
+          stepZone(1);
+          return;
+        }
+        state.tourActive = !state.tourActive;
+        if (state.tourActive) {
+          const { maxPan } = getPanBounds();
+          if (state.cameraPanX <= -maxPan + 4) state.tourDir = 1;
+          else if (state.cameraPanX >= maxPan - 4) state.tourDir = -1;
+          const z = COAST_ZONES[state.zoneIndex];
+          setCaption(t(z.es, z.en));
+        } else {
+          setCaption(defaultCaption);
+        }
+        syncButtons();
         renderFrame();
-      } else if (kind === "pelicans") {
-        triggerPelicans();
       }
     });
   }
@@ -442,7 +494,47 @@ export function initJetty() {
     return { vx, vy };
   };
 
+  // Smooth 1:1 horizontal drag across the 12 landmarks without blocking vertical page scroll
+  let drag = null;
+  canvas.addEventListener("pointerdown", (event) => {
+    if (event.button && event.button !== 0) return;
+    const { maxPan, scale } = getPanBounds();
+    drag = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      startPan: state.cameraPanX,
+      scale,
+      maxPan,
+      dragging: false,
+    };
+  });
+
   canvas.addEventListener("pointermove", (event) => {
+    if (drag && event.pointerId === drag.pointerId) {
+      const dx = event.clientX - drag.startX;
+      const dy = event.clientY - drag.startY;
+      if (!drag.dragging && drag.maxPan > 4 && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) {
+        drag.dragging = true;
+        state.tourActive = false;
+        syncButtons();
+        canvas.classList.add("is-dragging");
+        try {
+          canvas.setPointerCapture(event.pointerId);
+        } catch {
+          /* ignore synthetic events without active pointer */
+        }
+      }
+      if (drag.dragging) {
+        const nextPan = Math.max(-drag.maxPan, Math.min(drag.maxPan, drag.startPan + dx / drag.scale));
+        state.cameraPanX = nextPan;
+        state.targetPanX = nextPan;
+        syncZoneIndexFromPan(nextPan);
+        renderFrame();
+        return;
+      }
+    }
+
     if (event.pointerType !== "mouse") return;
     const pt = pointerToWorld(event);
     if (!pt) return;
@@ -455,6 +547,25 @@ export function initJetty() {
     }
   });
 
+  const endDrag = (event) => {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    if (drag.dragging) {
+      state.suppressNextClick = true;
+      canvas.classList.remove("is-dragging");
+      try {
+        if (canvas.hasPointerCapture(event.pointerId)) {
+          canvas.releasePointerCapture(event.pointerId);
+        }
+      } catch {
+        /* ignore */
+      }
+    }
+    drag = null;
+  };
+
+  canvas.addEventListener("pointerup", endDrag);
+  canvas.addEventListener("pointercancel", endDrag);
+
   canvas.addEventListener("pointerleave", () => {
     if (!state.hoveredId) return;
     state.hoveredId = null;
@@ -463,11 +574,15 @@ export function initJetty() {
   });
 
   canvas.addEventListener("click", (event) => {
+    if (state.suppressNextClick) {
+      state.suppressNextClick = false;
+      return;
+    }
     const pt = pointerToWorld(event);
     if (!pt) return;
     const lm = hitLandmark(pt.vx, pt.vy);
     if (lm) {
-      activateLandmark(lm.id);
+      activateLandmark(lm);
       return;
     }
     if (pt.vy >= HORIZON_Y - 2) {
@@ -477,9 +592,12 @@ export function initJetty() {
       return;
     }
     toggleLights(
-      state.lit ? "Puerto Limón - atardecer tranquilo" : "Puerto Limón - iluminación nocturna",
-      state.lit ? "Puerto Limón - quiet twilight" : "Puerto Limón - evening lights on",
-      null
+      state.lit
+        ? "Limón a Manzanillo - luces apagadas"
+        : "Limón a Manzanillo - iluminación nocturna",
+      state.lit
+        ? "Limón to Manzanillo - lights off"
+        : "Limón to Manzanillo - evening lights on"
     );
   });
 

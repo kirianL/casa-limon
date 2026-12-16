@@ -1,9 +1,9 @@
-// Shared 640x128 Puerto Limón & Puerto Viejo waterfront scene constants,
-// landmark hitboxes, ultrawide wing extension, and Kontra.js pixel sprites.
+// Shared 1152x144 Puerto Limón to Manzanillo coastal panorama constants,
+// 12-landmark hitboxes, 4 coastal zones, ultrawide wings, and Kontra.js pixel sprites.
 
-export const JETTY_W = 640;
-export const JETTY_H = 128;
-export const HORIZON_Y = 88;
+export const JETTY_W = 1152;
+export const JETTY_H = 144;
+export const HORIZON_Y = 106;
 
 export const PAL = {
   ocean: "#164A2B",
@@ -27,49 +27,155 @@ export const PAL = {
 
 export const LANDMARKS = [
   {
-    id: "correos",
-    x: 88,
-    y: 30,
-    w: 112,
-    h: 82,
-    es: "Edificio de Correos de Limón",
-    en: "Limón Historic Post Office",
+    id: "isla_uvita",
+    x: 6,
+    y: 78,
+    w: 80,
+    h: 32,
+    action: "pelicans",
+    es: "1/12 Isla Uvita (Quiribrí) - Limón Centro",
+    en: "1/12 Isla Uvita (Quiribrí) - Limón Centro",
   },
   {
-    id: "kiosco",
-    x: 204,
-    y: 16,
-    w: 90,
-    h: 94,
-    es: "Kiosco del Parque Vargas",
-    en: "Parque Vargas Kiosk",
-  },
-  {
-    id: "muelle",
-    x: 296,
-    y: 44,
-    w: 118,
-    h: 68,
-    es: "Muelle y Catedral de Limón",
-    en: "Limón Pier & Cathedral",
-  },
-  {
-    id: "uvita",
-    x: 416,
+    id: "playa_bonita",
+    x: 92,
     y: 60,
-    w: 64,
-    h: 34,
-    es: "Isla Uvita (Quiribrí)",
-    en: "Isla Uvita (Quiribrí)",
+    w: 66,
+    h: 48,
+    action: "launch",
+    es: "2/12 Playa Bonita - Entrada norte",
+    en: "2/12 Playa Bonita - North bay",
   },
   {
-    id: "puertoviejo",
-    x: 482,
-    y: 64,
+    id: "muelle_limon",
+    x: 160,
+    y: 66,
     w: 102,
-    h: 58,
-    es: "Puerto Viejo y la barcaza",
-    en: "Puerto Viejo & the barge",
+    h: 42,
+    action: "lights",
+    es: "3/12 Muelle Alemán - Puerto Limón",
+    en: "3/12 Historic Cruise Pier - Puerto Limón",
+  },
+  {
+    id: "parque_vargas",
+    x: 266,
+    y: 34,
+    w: 118,
+    h: 74,
+    action: "lights",
+    es: "4/12 Quiosco del Parque Vargas y Tajamar",
+    en: "4/12 Parque Vargas Kiosk & Tajamar",
+  },
+  {
+    id: "edificio_correos",
+    x: 388,
+    y: 34,
+    w: 94,
+    h: 72,
+    action: "lights",
+    es: "5/12 Edificio de Correos de Limón",
+    en: "5/12 Limón Historic Post Office",
+  },
+  {
+    id: "black_star_line",
+    x: 484,
+    y: 36,
+    w: 96,
+    h: 70,
+    action: "lights",
+    es: "6/12 Edificio Black Star Line - Limón Centro",
+    en: "6/12 Black Star Line Building - Limón Centro",
+  },
+  {
+    id: "estadio_juan_goban",
+    x: 582,
+    y: 8,
+    w: 92,
+    h: 98,
+    action: "lights",
+    es: "7/12 Estadio Juan Gobán Quirós",
+    en: "7/12 Estadio Juan Gobán Quirós",
+  },
+  {
+    id: "pollos_cyros_roosevelt",
+    x: 676,
+    y: 50,
+    w: 88,
+    h: 56,
+    action: "lights",
+    es: "8/12 Pollos Cyro's - Barrio Roosevelt",
+    en: "8/12 Pollos Cyro's - Barrio Roosevelt",
+  },
+  {
+    id: "parque_nacional_cahuita",
+    x: 770,
+    y: 28,
+    w: 92,
+    h: 80,
+    action: "launch",
+    es: "9/12 Parque Nacional Cahuita",
+    en: "9/12 Cahuita National Park",
+  },
+  {
+    id: "rotulo_wolaba",
+    x: 864,
+    y: 40,
+    w: 96,
+    h: 66,
+    action: "lights",
+    es: "10/12 Rótulo Welcome to WOLABA - Puerto Viejo",
+    en: "10/12 Welcome to WOLABA Sign - Puerto Viejo",
+  },
+  {
+    id: "puerto_viejo_costa",
+    x: 962,
+    y: 42,
+    w: 96,
+    h: 82,
+    action: "launch",
+    es: "11/12 Costa y barcaza de Puerto Viejo",
+    en: "11/12 Puerto Viejo Coast & Sunken Barge",
+  },
+  {
+    id: "punta_uva_y_manzanillo",
+    x: 1060,
+    y: 34,
+    w: 88,
+    h: 76,
+    action: "pelicans",
+    es: "12/12 Punta Uva, Manzanillo y barco Yicel",
+    en: "12/12 Punta Uva, Manzanillo & Yicel Wreck",
+  },
+];
+
+export const COAST_ZONES = [
+  {
+    id: "norte",
+    centerX: 205,
+    landmarkId: "parque_vargas",
+    es: "Limón Norte - Isla Uvita, Playa Bonita, Muelle y Parque Vargas",
+    en: "North Limón - Isla Uvita, Playa Bonita, Pier & Parque Vargas",
+  },
+  {
+    id: "centro",
+    centerX: 576,
+    landmarkId: "pollos_cyros_roosevelt",
+    es: "Limón Centro - Correos, Black Star Line, Juan Gobán y Pollos Cyro's",
+    en: "Limón Centro - Post Office, Black Star Line, Stadium & Pollos Cyro's",
+  },
+  {
+    id: "cahuita",
+    centerX: 865,
+    landmarkId: "rotulo_wolaba",
+    es: "Cahuita y Puerto Viejo - Parque Nacional y rótulo WOLABA",
+    en: "Cahuita & Puerto Viejo - National Park & WOLABA Sign",
+  },
+  {
+    id: "sur",
+    centerX: 1045,
+    landmarkId: "punta_uva_y_manzanillo",
+    es: "Caribe Sur - Costa de Puerto Viejo, Punta Uva, Manzanillo y Yicel",
+    en: "South Caribbean - Puerto Viejo Coast, Punta Uva, Manzanillo & Yicel",
   },
 ];
 
@@ -112,8 +218,8 @@ export function createCanvasPainter(ctx, minX = 0, maxX = JETTY_W, height = JETT
   };
 }
 
-// Builds a cached canvasW x 128 buffer extending open-bay strips from the photo-derived panorama
-// cleanly across ultrawide screens (> 1440px) with zero visible seam.
+// Builds a cached canvasW x 144 buffer extending open Caribbean sea & flat emerald sky cleanly
+// across ultrawide screens (where canvasW > 1152) with zero tiled islands or shore repetition.
 export function buildWideBackdrop(canvasW, img) {
   const c = document.createElement("canvas");
   c.width = canvasW;
@@ -124,32 +230,45 @@ export function buildWideBackdrop(canvasW, img) {
 
   const worldX = Math.max(0, Math.floor((canvasW - JETTY_W) / 2));
   if (worldX > 0) {
-    // Extend left and right wings with ping-pong mirrored open-bay tiles for zero seam
-    const leftBand = 48;
-    for (let step = 0, x = worldX - leftBand; x > -leftBand; step++, x -= leftBand) {
-      cx.save();
-      if (step % 2 === 0) {
-        cx.translate(x + leftBand, 0);
-        cx.scale(-1, 1);
-        cx.drawImage(img, 0, 0, leftBand, JETTY_H, 0, 0, leftBand, JETTY_H);
-      } else {
-        cx.drawImage(img, 0, 0, leftBand, JETTY_H, x, 0, leftBand, JETTY_H);
-      }
-      cx.restore();
+    // Open sky matching exact #164A2B (top fades transparently like the main sprite)
+    cx.fillStyle = PAL.ocean;
+    cx.fillRect(0, 5, canvasW, 91);
+
+    // Serene continuous Caribbean deep water gradient across entire ultrawide wing width
+    const mixHex = (a, b, t) => {
+      const u = Math.max(0, Math.min(1, t));
+      const pa = parseInt(a.slice(1), 16);
+      const pb = parseInt(b.slice(1), 16);
+      const r = Math.round(((pa >> 16) & 255) + (((pb >> 16) & 255) - ((pa >> 16) & 255)) * u);
+      const g = Math.round(((pa >> 8) & 255) + (((pb >> 8) & 255) - ((pa >> 8) & 255)) * u);
+      const bl = Math.round((pa & 255) + ((pb & 255) - (pa & 255)) * u);
+      return `rgb(${r},${g},${bl})`;
+    };
+
+    for (let y = 96; y < JETTY_H; y++) {
+      if (y < 103) cx.fillStyle = mixHex("#1A5346", "#134234", (y - 96) / 7);
+      else if (y < 115) cx.fillStyle = mixHex("#134234", "#103A22", (y - 103) / 12);
+      else cx.fillStyle = mixHex("#103A22", "#0A2817", (y - 115) / 29);
+      cx.fillRect(0, y, canvasW, 1);
     }
-    const rightStart = JETTY_W - 48;
-    const rightBand = 48;
-    for (let step = 0, x = worldX + JETTY_W; x < canvasW; step++, x += rightBand) {
-      cx.save();
-      if (step % 2 === 0) {
-        cx.translate(x + rightBand, 0);
-        cx.scale(-1, 1);
-        cx.drawImage(img, rightStart, 0, rightBand, JETTY_H, 0, 0, rightBand, JETTY_H);
-      } else {
-        cx.drawImage(img, rightStart, 0, rightBand, JETTY_H, x, 0, rightBand, JETTY_H);
+
+    // Subtle non-repeating horizontal sea wavelets outside the core coastline
+    const paintWingWavelets = (xStart, xEnd) => {
+      for (let y = 99; y < JETTY_H - 4; y += 2) {
+        for (let x = xStart; x < xEnd; x += 3) {
+          const v = Math.sin(x * 0.17 + y * 1.9) * Math.cos(x * 0.05 - y * 0.7);
+          if (v > 0.62) {
+            cx.fillStyle = "#286C5B";
+            cx.fillRect(x, y, 4, 1);
+          } else if (v < -0.66) {
+            cx.fillStyle = "#08130D";
+            cx.fillRect(x, y, 3, 1);
+          }
+        }
       }
-      cx.restore();
-    }
+    };
+    paintWingWavelets(0, worldX);
+    paintWingWavelets(worldX + JETTY_W, canvasW);
   }
   cx.drawImage(img, worldX, 0);
   return c;
@@ -158,27 +277,23 @@ export function buildWideBackdrop(canvasW, img) {
 export function drawLancha(px, x, waterY, dir = 1, wake = false) {
   const bx = Math.round(x);
   const by = Math.round(waterY);
-  // Wooden Caribbean coastal panga
   px.hline(bx + 1, bx + 15, by, "blue2");
   px.hline(bx, bx + 16, by + 1, "coral");
   px.hline(bx + 1, bx + 15, by + 2, "coralDark");
   px.hline(bx + 2, bx + 14, by + 3, "navy");
   if (dir >= 0) px.vline(bx + 16, by - 1, by + 1, "paper");
   else px.vline(bx, by - 1, by + 1, "paper");
-  // Sun canopy over midship
   px.vline(bx + 5, by - 5, by - 1, "woodLight");
   px.vline(bx + 11, by - 5, by - 1, "woodLight");
   px.rect(bx + 4, by - 6, 9, 2, "cream");
   px.hline(bx + 4, bx + 12, by - 5, "blue3");
   px.set(dir >= 0 ? bx + 12 : bx + 4, by - 6, "mango");
-  // Stern wake foam when navigating
   if (wake) {
     const tail = dir >= 0 ? bx - 2 : bx + 18;
     const step = dir >= 0 ? -1 : 1;
     px.hline(tail, tail + step * 4, by + 1, "cream");
     px.hline(tail + step * 5, tail + step * 10, by + 2, "tealHi");
   }
-  // Subtle hull shadow on water
   px.hline(bx + 3, bx + 13, by + 4, "tide");
 }
 

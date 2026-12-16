@@ -90,10 +90,14 @@
 
 .jetty-canvas {
   z-index: 1;
-  cursor: pointer;
-  touch-action: manipulation;
+  cursor: grab;
+  touch-action: pan-y;
   opacity: 0;
   transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.jetty-canvas.is-dragging {
+  cursor: grabbing;
 }
 
 .a-flot.has-canvas .jetty-canvas {
@@ -152,6 +156,11 @@
     color var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out),
     transform var(--duration-fast) var(--ease-out);
+}
+
+.jetty-btn.jetty-nav {
+  padding: 8px 9px;
+  min-width: 32px;
 }
 
 .jetty-btn:active {
@@ -214,13 +223,6 @@
 
   .a-jetty {
     height: clamp(224px, 20vw, 288px);
-  }
-}
-
-@media (min-width: 1441px) {
-  .jetty-art {
-    object-fit: contain;
-    object-position: center bottom;
   }
 }
 
