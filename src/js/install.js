@@ -1,17 +1,30 @@
 import { $, $$, copyText, initTabs } from "./helpers.js";
+import { isEn, t } from "./i18n.js";
 import { rollText } from "./text-roll.js";
 
-const HERO_NOTES = {
-  "tab-muelle": "anota: 6:10 a.m. en el muelle de Limón, café y pan bon antes de las lanchas",
-  "tab-cocina": "anota: rice and beans de coco los sábados, patí de fruta y agua de sapo",
-  "tab-ritmo": "anota: calipso en el porche al caer la tarde, guitarra, cajón y cuatro pasos",
-};
+const HERO_NOTES = isEn
+  ? {
+      "tab-muelle": "note: 6:10 a.m. at the Limón pier, coffee and pan bon before the boats depart",
+      "tab-cocina": "note: coconut rice and beans on Saturdays, baked patí, and agua de sapo",
+      "tab-ritmo": "note: calypso on the porch at dusk, guitar, wooden cajón, and four steps",
+    }
+  : {
+      "tab-muelle": "anota: 6:10 a.m. en el muelle de Limón, café y pan bon antes de las lanchas",
+      "tab-cocina": "anota: rice and beans de coco los sábados, patí de fruta y agua de sapo",
+      "tab-ritmo": "anota: calipso en el porche al caer la tarde, guitarra, cajón y cuatro pasos",
+    };
 
-const CTA_ROUTES = {
-  "cta-tab-bus": "buseta 36: Muelle de Limón a Cahuita, 40 min, ₡1.200",
-  "cta-tab-auto": "ruta 36: Limón a Cahuita por la costa, 40 min, 34 km",
-  "cta-tab-bici": "bici: Limón a Moín por la ciclovía del tren, 20 min, 7 km",
-};
+const CTA_ROUTES = isEn
+  ? {
+      "cta-tab-bus": "bus 36: Limón to Cahuita (MEPE), 40 min, ₡1.660",
+      "cta-tab-auto": "route 36: Limón to Cahuita coastal drive, 40 min, 34 km",
+      "cta-tab-bici": "bike: Limón to Moín along the rail path, 20 min, 7 km",
+    }
+  : {
+      "cta-tab-bus": "buseta 36: Limón a Cahuita (MEPE), 40 min, ₡1.660",
+      "cta-tab-auto": "ruta 36: Limón a Cahuita por la costa, 40 min, 34 km",
+      "cta-tab-bici": "bici: Limón a Moín por la ciclovía del tren, 20 min, 7 km",
+    };
 
 function lockCommandHeight(install, notes) {
   const code = $(".a-cmd code", install);
@@ -67,7 +80,7 @@ export function initInstall() {
         command.dataset.copy = text;
         command.dataset.copied = "false";
       }
-      if (word) rollText(word, "Copiar", { duration: 220, stagger: 16 });
+      if (word) rollText(word, t("Copiar", "Copy"), { duration: 220, stagger: 16 });
       const panel = command?.closest("[role='tabpanel']");
       panel?.setAttribute("aria-labelledby", tab.id);
     });
@@ -83,15 +96,15 @@ export function initInstall() {
       const word = $(".copy-word", button);
       const ok = await copyText(text);
       button.dataset.copied = ok ? "true" : "false";
-      if (word) rollText(word, ok ? "Copiado" : "Sin copia", { duration: 220, stagger: 16 });
+      if (word) rollText(word, ok ? t("Copiado", "Copied") : t("Sin copia", "No copy"), { duration: 220, stagger: 16 });
       if (live) {
         live.textContent = ok
-          ? "Copiado al portapapeles."
-          : "No se pudo copiar. Selecciona el texto y cópialo a mano.";
+          ? t("Copiado al portapapeles.", "Copied to clipboard.")
+          : t("No se pudo copiar. Selecciona el texto y cópialo a mano.", "Could not copy. Select and copy manually.");
       }
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
-        if (word) rollText(word, "Copiar", { duration: 220, stagger: 16 });
+        if (word) rollText(word, t("Copiar", "Copy"), { duration: 220, stagger: 16 });
         button.dataset.copied = "false";
       }, 2200);
     });

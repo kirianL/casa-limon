@@ -1,10 +1,13 @@
 import { $, $$ } from "./helpers.js";
+import { isEn, t } from "./i18n.js";
 import { animateHeight, reconcileList } from "./height.js";
 import {
   CATEGORY_MAP,
   CATEGORY_LABELS,
   CATEGORY_PLURALS,
+  STAY_PLACE_LABELS,
   getDatasetForPlace,
+  getStayCopy,
   filterListings,
   formatUsdRange,
   formatBreakdown,
@@ -21,14 +24,30 @@ function createExternalLink(url, label, placeName) {
 
   const sr = document.createElement("span");
   sr.className = "sr";
-  sr.textContent = ` de ${placeName}`;
+  sr.textContent = isEn ? ` for ${placeName}` : ` de ${placeName}`;
   link.appendChild(sr);
   return link;
 }
 
-function buildStayRow(item, showCategory) {
+function createNotebookButton(item, destShort) {
+  const button = document.createElement("button");
+  button.className = "text-button";
+  button.type = "button";
+  button.dataset.notebookToggle = "";
+  button.dataset.nbKind = "stays";
+  button.dataset.nbId = item.id;
+  button.dataset.nbLabel = item.name;
+  button.dataset.nbDetail = `${destShort}, ${formatUsdRange(item.pricing_usd.min, item.pricing_usd.max)} ${t("USD/noche", "USD/night")}`;
+  button.setAttribute("aria-pressed", "false");
+  button.textContent = t("Anotar", "Save");
+  return button;
+}
+
+function buildStayRow(item, showCategory, destShort) {
   const row = document.createElement("li");
   row.className = "stay-row";
+
+  const copy = getStayCopy(item);
 
   const main = document.createElement("div");
   main.className = "stay-main";
@@ -49,7 +68,7 @@ function buildStayRow(item, showCategory) {
     metaParts.push(item.location.zone);
   }
   if (item.profile?.adults_only) {
-    metaParts.push("solo adultos");
+    metaParts.push(t("solo adultos", "adults only"));
   }
 
   const zone = document.createElement("span");
@@ -59,14 +78,14 @@ function buildStayRow(item, showCategory) {
   top.append(name, zone);
   main.appendChild(top);
 
-  if (item.profile?.summary_es) {
+  if (copy.summary) {
     const summary = document.createElement("p");
     summary.className = "stay-summary";
-    summary.textContent = item.profile.summary_es;
+    summary.textContent = copy.summary;
     main.appendChild(summary);
   }
 
-  const highlightsText = formatHighlights(item.profile?.highlights);
+  const highlightsText = formatHighlights(copy.highlights);
   if (highlightsText) {
     const highlights = document.createElement("p");
     highlights.className = "stay-highlights";
@@ -90,7 +109,7 @@ function buildStayRow(item, showCategory) {
   const strongPrice = document.createElement("strong");
   strongPrice.textContent = formatUsdRange(item.pricing_usd.min, item.pricing_usd.max);
   const unitSpan = document.createElement("span");
-  unitSpan.textContent = "USD / noche";
+  unitSpan.textContent = t("USD / noche", "USD / night");
   price.append(strongPrice, document.createTextNode(" "), unitSpan);
   side.appendChild(price);
 
@@ -101,7 +120,10 @@ function buildStayRow(item, showCategory) {
     const count = item.reputation.review_count_display || String(item.reputation.review_count_approx || "");
     rating.setAttribute(
       "aria-label",
-      `Calificación ${score} de 5 en Google Maps con ${count} reseñas`
+      t(
+        `Calificación ${score} de 5 en Google Maps con ${count} reseñas`,
+        `Rated ${score} out of 5 on Google Maps across ${count} reviews`
+      )
     );
     rating.textContent = `${score} / 5 (${count})`;
     side.appendChild(rating);
@@ -109,10 +131,12 @@ function buildStayRow(item, showCategory) {
 
   const links = document.createElement("div");
   links.className = "stay-links";
-  const official = createExternalLink(item.links?.official_website, "Sitio oficial", item.name);
+  const official = createExternalLink(item.links?.official_website, t("Sitio oficial", "Official site"), item.name);
   const maps = createExternalLink(item.links?.google_maps_url, "Google Maps", item.name);
+  const noteBtn = createNotebookButton(item, destShort);
   if (official) links.appendChild(official);
   if (maps) links.appendChild(maps);
+  links.appendChild(noteBtn);
   side.appendChild(links);
 
   row.append(main, side);
@@ -131,7 +155,7 @@ function updateStayRow(row, item, showCategory) {
     metaParts.push(item.location.zone);
   }
   if (item.profile?.adults_only) {
-    metaParts.push("solo adultos");
+    metaParts.push(t("solo adultos", "adults only"));
   }
   const nextZone = metaParts.join(", ");
   if (zoneEl.textContent !== nextZone) {
@@ -139,7 +163,7 @@ function updateStayRow(row, item, showCategory) {
   }
 }
 
-export function initStays() {
+export function initStays({ onSyncNotebook } = {}) {
   const root = $("[data-stays]");
   if (!root) return null;
 
@@ -147,6 +171,7 @@ export function initStays() {
   const leadEl = $("[data-stays-lead]", root);
   const countEl = $("[data-stays-count]", root);
   const listEl = $("[data-stays-list]", root);
+  const zoneButtons = $$("[data-stays-zone]", root);
   const catButtons = $$("[data-stays-cat]", root);
   const familyCheckbox = $("[data-stays-family]", root);
 
@@ -167,19 +192,26 @@ export function initStays() {
   }
 
   const render = ({ animate = false } = {}) => {
-    const { dataset, isFallback } = getDatasetForPlace(state.place);
-    const destShort = dataset.dataset_metadata.destination.replace(" de Talamanca", "");
+    const { dataset, destinationKey } = getDatasetForPlace(state.place);
+    const destShort = isEn
+      ? STAY_PLACE_LABELS[destinationKey] || "Limón town"
+      : dataset.dataset_metadata.destination.replace(" de Talamanca", "");
 
-    const nextTitle = `Hospedajes en ${destShort}`;
+    const nextTitle = t(`Hospedajes en ${destShort}`, `Stays in ${destShort}`);
     if (titleEl && titleEl.textContent !== nextTitle) {
       titleEl.textContent = nextTitle;
     }
-    const nextLead = isFallback
-      ? `Referencia curada en ${destShort} (USD por noche). Limón centro y Cahuita se sumarán pronto.`
-      : "Directorio curado en USD por noche. Rango orientativo; confirma la tarifa final en cada sitio oficial.";
+    const nextLead = t(
+      "Directorio curado en USD por noche para Limón centro, Cahuita y Puerto Viejo. Rango orientativo; confirma la tarifa final en cada sitio oficial.",
+      "Curated USD nightly directory for Limón town, Cahuita, and Puerto Viejo. Indicative ranges; confirm final rates on each official site."
+    );
     if (leadEl && leadEl.textContent !== nextLead) {
       leadEl.textContent = nextLead;
     }
+
+    zoneButtons.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.staysZone === destinationKey));
+    });
 
     catButtons.forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.staysCat === state.category));
@@ -195,15 +227,20 @@ export function initStays() {
       const noun = items.length === 1 ? one : many;
       const feminine = state.category === "cabana" || state.category === "casa";
       const familySuffix = state.familyOnly
-        ? items.length === 1
-          ? feminine
-            ? " apta para familias"
-            : " apto para familias"
-          : feminine
-            ? " aptas para familias"
-            : " aptos para familias"
+        ? isEn
+          ? " suitable for families"
+          : items.length === 1
+            ? feminine
+              ? " apta para familias"
+              : " apto para familias"
+            : feminine
+              ? " aptas para familias"
+              : " aptos para familias"
         : "";
-      const nextCount = `${items.length} ${noun}${familySuffix} en ${destShort}, tarifas de referencia por noche en USD.`;
+      const nextCount = t(
+        `${items.length} ${noun}${familySuffix} en ${destShort}, tarifas de referencia por noche en USD.`,
+        `${items.length} ${noun}${familySuffix} in ${destShort}, reference nightly rates in USD.`
+      );
       if (countEl.textContent !== nextCount) {
         countEl.textContent = nextCount;
       }
@@ -214,7 +251,16 @@ export function initStays() {
         const empty = document.createElement("li");
         empty.className = "stay-empty";
         empty.dataset.key = "__empty__";
-        empty.textContent = 'No hay opciones para ese filtro. Prueba en "Todos".';
+        empty.textContent =
+          destinationKey === "limon" && state.category === "hostal"
+            ? t(
+                'En Limón centro predominan hoteles urbanos y cabinas; prueba en "Todos" o cambia a Cahuita o Puerto Viejo para ver hostales.',
+                'Downtown Limón mostly has urban hotels and cabinas; try "All" or switch to Cahuita or Puerto Viejo for hostels.'
+              )
+            : t(
+                'No hay opciones para ese filtro. Prueba en "Todos".',
+                'No matches for that filter. Try switching to "All".'
+              );
         listEl.replaceChildren(empty);
         return;
       }
@@ -222,10 +268,11 @@ export function initStays() {
       const showCategory = state.category === "all";
       reconcileList(listEl, items, {
         keyOf: (item) => item.id,
-        create: (item) => buildStayRow(item, showCategory),
+        create: (item) => buildStayRow(item, showCategory, destShort),
         update: (row, item) => updateStayRow(row, item, showCategory),
         animate,
       });
+      onSyncNotebook?.(listEl);
     };
 
     if (animate && !root.hidden) {
@@ -234,6 +281,15 @@ export function initStays() {
       mutateList();
     }
   };
+
+  zoneButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const nextPlace = button.dataset.staysZone || "limon";
+      if (nextPlace === state.place) return;
+      state.place = nextPlace;
+      render({ animate: true });
+    });
+  });
 
   catButtons.forEach((button) => {
     button.addEventListener("click", () => {

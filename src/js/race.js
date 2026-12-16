@@ -1,4 +1,5 @@
 import { $, $$, reducedMotion } from "./helpers.js";
+import { t } from "./i18n.js";
 import { rollText } from "./text-roll.js";
 import { STOPS, formatCompactTime } from "./race-routes.js";
 
@@ -43,13 +44,13 @@ export function initRace() {
   let started = false;
   let raf = 0;
   let last = 0;
-  let lastToggleLabel = "Ver carrera";
+  let lastToggleLabel = t("Ver carrera", "Watch race");
   let lastToggleState = "idle";
   let lastPlaying = false;
   let lastClock = "";
   let lastScrubMax = "";
   let lastScrubVal = "";
-  let lastTrackLabel = trackOrigin?.textContent.trim() || "Desde Limón centro";
+  let lastTrackLabel = trackOrigin?.textContent.trim() || t("Desde Limón centro", "From Limón town");
   let prevHighlightId = null;
   let prevSelectedId = $(".lanes li.is-selected", section)?.dataset.stop || null;
   let inView = false;
@@ -130,10 +131,10 @@ export function initRace() {
       lanesList.classList.toggle("is-playing", playing);
       lastPlaying = playing;
     }
-    if (playing) setToggle("Pausar", "i-pause", "playing");
-    else if (finished) setToggle("Ver de nuevo", "i-replay", "finished");
-    else if (elapsed > 0) setToggle("Reanudar", "i-play", "paused");
-    else setToggle("Ver carrera", "i-play", "idle");
+    if (playing) setToggle(t("Pausar", "Pause"), "i-pause", "playing");
+    else if (finished) setToggle(t("Ver de nuevo", "Watch again"), "i-replay", "finished");
+    else if (elapsed > 0) setToggle(t("Reanudar", "Resume"), "i-play", "paused");
+    else setToggle(t("Ver carrera", "Watch race"), "i-play", "idle");
   };
 
   const tick = (now) => {
@@ -232,7 +233,7 @@ export function initRace() {
 
           const sr = document.createElement("span");
           sr.className = "sr";
-          sr.textContent = "Salida";
+          sr.textContent = t("Salida", "Origin");
 
           lane.rankEl.replaceChildren(svg, sr);
         } else {

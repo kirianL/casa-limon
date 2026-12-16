@@ -1,0 +1,250 @@
+{
+  "stays": {
+    "hotel-acon": {
+      "summary": "Traditional downtown hotel near the municipal market and bus terminals, listed on Visit Costa Rica.",
+      "highlights": ["Central downtown location", "Air conditioning", "Budget rate"]
+    },
+    "hotel-la-cueva-limon": {
+      "summary": "Boutique-style stay next to Playa Piuta featuring outdoor pools, coastal access, and private parking.",
+      "highlights": ["Official direct website", "Outdoor pools", "Near Playa Piuta"]
+    },
+    "roca-mar-playa-bonita": {
+      "summary": "Independent cabinas and private rooms near Playa Bonita with shared kitchen options.",
+      "highlights": ["Near Playa Bonita", "Shared kitchen", "Budget rate"]
+    },
+    "hotel-playa-westfalia": {
+      "summary": "Beachfront property at Playa Westfalia south of town with pool, coastal garden, and breakfast included.",
+      "highlights": ["Beachfront", "Pool", "Breakfast included"]
+    },
+    "park-hotel-limon": {
+      "summary": "Classic seafront hotel in historic downtown Puerto Limón, walkable to Parque Vargas and the pier.",
+      "highlights": ["Caribbean Sea views", "Historic center", "Breakfast included"]
+    },
+    "hotel-playa-bonita": {
+      "summary": "Oceanfront hotel with 52 rooms, coastal pool, and Restaurante Cocorí along the Portete road.",
+      "highlights": ["Official direct website", "Oceanfront pool", "Breakfast included"]
+    },
+    "maribu-caribe": {
+      "summary": "Visit Costa Rica listed hilltop hotel overlooking Portete with bungalows, pool, and ocean views.",
+      "highlights": ["Visit Costa Rica listing", "Pool with ocean view", "Tropical gardens"]
+    },
+    "hotel-puerto-limon": {
+      "summary": "Renovated urban hotel in downtown Limón offering family rooms, Law 7600 accessible rooms, and an on-site restaurant.",
+      "highlights": ["Official hpl.cr site", "Law 7600 accessibility", "Air conditioning"]
+    },
+    "secret-garden-cahuita": {
+      "summary": "Garden-set hostel with shared bunks plus private and family rooms a short walk from Playa Negra.",
+      "highlights": ["Budget dorm beds", "Family rooms", "Quiet garden"]
+    },
+    "hakuna-matata-cahuita": {
+      "summary": "Simple backpacker hostel in central Cahuita tailored for short stays on a tight budget.",
+      "highlights": ["Budget rate", "Near town & bus stop", "Social atmosphere"]
+    },
+    "casa-mamre-cahuita": {
+      "summary": "Quiet, affordable guesthouse known for spotless private rooms and welcoming family hosting.",
+      "highlights": ["Clean private rooms", "Budget tier", "Peaceful setting"]
+    },
+    "playa-negra-guesthouse": {
+      "summary": "Guesthouse and private bungalows next to Playa Negra with gardens and direct seasonal rates.",
+      "highlights": ["Official direct website", "Next to Playa Negra", "Spacious bungalows"]
+    },
+    "cabinas-cahuita": {
+      "summary": "Practical cabinas across from the bus stop and steps away from Cahuita National Park's main entrance.",
+      "highlights": ["Steps from National Park", "Shared kitchen", "Pool"]
+    },
+    "cabinas-algebra": {
+      "summary": "Family-friendly cabinas surrounded by trees within walking distance of Playa Negra, with kitchen and calm grounds.",
+      "highlights": ["Active official site", "Pet friendly", "Wooded grounds"]
+    },
+    "suizo-loco-lodge": {
+      "summary": "Bungalows and double rooms tucked inside tropical gardens with breakfast included and pool.",
+      "highlights": ["Breakfast included", "Pool and garden", "Family friendly"]
+    },
+    "atlantida-lodge": {
+      "summary": "Established lodge near Playa Negra surrounded by gardens offering standard rooms, deluxe units, and suites with breakfast.",
+      "highlights": ["Active official site", "Breakfast included", "Near Playa Negra"]
+    },
+    "ciudad-perdida-ecolodge": {
+      "summary": "Eco-style bungalows and rooms close to town and the national park entrance, with breakfast included.",
+      "highlights": ["Near park entrance", "Breakfast included", "Tropical architecture"]
+    },
+    "el-encanto-cahuita": {
+      "summary": "Boutique hotel set in tropical gardens toward Playa Negra with pool, standard rooms, and spacious bungalows.",
+      "highlights": ["Official direct website", "Pool", "Breakfast included"]
+    },
+    "pagalu-hostel": {
+      "summary": "Central, practical hostel praised for cleanliness, air conditioning, and immediate access to markets and sodas.",
+      "highlights": ["Central location", "Air conditioning", "Large shared kitchen", "Secure lockers"]
+    },
+    "la-ruka-hostel": {
+      "summary": "Balanced mix of social energy and rest just south of town toward Cocles, with deck and bike rentals.",
+      "highlights": ["Strong Wi-Fi", "Covered common decks", "Yoga sessions", "Budget bike rental"]
+    },
+    "el-clan-hostel": {
+      "summary": "Lively, social hostel in the heart of town just steps from the beach, eateries, and nightlife.",
+      "highlights": ["Dining-district center", "Social traveler vibe"]
+    },
+    "rocking-js-beach-front-hostel": {
+      "summary": "Iconic beachfront hostel known for mosaic art architecture, hammock sleeping options, bar-restaurant, and bohemian spirit.",
+      "highlights": ["Direct beach access", "On-site restaurant & bar", "Formats from hammocks to private studios"]
+    },
+    "club-dub-hostel": {
+      "summary": "Intimate stay centered on beach and surf culture at Playa Cocles, away from town noise.",
+      "highlights": ["Close to Playa Cocles surf", "Small relaxed scale"]
+    },
+    "cabinas-talamanca": {
+      "summary": "Traditional straightforward cabinas offering basic privacy and walkable access at a modest price.",
+      "highlights": ["Affordable privacy", "Walkable to town & beach"]
+    },
+    "caribe-town-bungalows-and-suites": {
+      "summary": "Rustic cabinas with boutique touches set in lush gardens frequented by sloths, toucans, and howler monkeys.",
+      "highlights": ["Saltwater pool", "Terrace with hammocks", "Wildlife watching", "Near Playa Cocles"]
+    },
+    "finca-chica": {
+      "summary": "Private jungle-bordered bungalows equipped with kitchenette and Wi-Fi for independent stays.",
+      "highlights": ["Equipped kitchenette", "Quiet jungle setting", "Near Playa Cocles"]
+    },
+    "bungalows-punta-uva": {
+      "summary": "Spacious Caribbean bungalows in Punta Uva with pool, jacuzzis, and full kitchen near calm swimming coves.",
+      "highlights": ["2-to-3 bedroom bungalows available", "Pool and jacuzzis", "Close to Playa Punta Uva"]
+    },
+    "villas-al-caribe-sur": {
+      "summary": "Top-rated villas at Playa Negra featuring equipped kitchens, quiet grounds, and attentive local hosting.",
+      "highlights": ["Equipped kitchen", "Quiet Playa Negra area", "Minutes by bike to town"]
+    },
+    "villas-pina": {
+      "summary": "Adults-oriented retreat with standout cleanliness marks, warm timber design, and garden-ringed pool.",
+      "highlights": ["Garden-surrounded pool", "Top cleanliness reputation", "Quiet & private"]
+    },
+    "puerto-viejo-club-villas-and-pool": {
+      "summary": "Roomy villas with green lawns, gated parking, and swimming pool near Playa Negra's volcanic sand.",
+      "highlights": ["Spacious villas", "Pool", "Gated parking", "Near Playa Negra"]
+    },
+    "villas-serenidad": {
+      "summary": "Independent villas designed for rest and privacy in natural surroundings with easy access to town.",
+      "highlights": ["Independent units", "Quiet natural setting", "Strong value"]
+    },
+    "villas-kandulu": {
+      "summary": "Modern curated villas blending contemporary lines cleanly into surrounding tropical rainforest.",
+      "highlights": ["Modern architecture", "High guest ratings", "Private leafy grounds"]
+    },
+    "hotel-banana-azul": {
+      "summary": "Signature adults-only hotel with direct access to Playa Negra, oceanfront dining, and rooms to villas.",
+      "highlights": ["Beach club at Playa Negra", "On-site restaurant", "Longstanding reputation"]
+    },
+    "la-prometida-hotel": {
+      "summary": "Intimate boutique stay holding a 5.0 Google Maps rating, praised for hospitality, fresh breakfasts, and beach proximity.",
+      "highlights": ["5.0 Google Maps rating", "Fresh breakfasts", "Short walk to beach"]
+    },
+    "umami-hotel": {
+      "summary": "Adults-only boutique hotel near town with minimalist pool design, spa services, and refined dining.",
+      "highlights": ["Pool and spa", "Minimalist aesthetic", "Walkable to town"]
+    },
+    "conga-boutique-hotel": {
+      "summary": "Well-reviewed boutique stay offering an outdoor pool, private gardens, and quick access to Playa Cocles.",
+      "highlights": ["Outdoor pool", "Private gardens", "4.9 Google Maps rating"]
+    },
+    "olinca-boutique-hotel": {
+      "summary": "Central boutique hotel providing a private pool and garden oasis praised for comfort and upkeep.",
+      "highlights": ["Private pool oasis", "Steps to center & Playa Negra", "High cleanliness marks"]
+    }
+  },
+  "food": {
+    "soda-el-patty": {
+      "summary": "Downtown Limón Caribbean soda led by Elma Frederick Steward, famous for home-baked patties and rice and beans.",
+      "highlights": ["Afro-Caribbean kitchen", "House-baked patí", "Breakfast & lunch"],
+      "hours": null,
+      "dishes": ["Patí (beef patty)", "Rice and beans", "Bochinche casado"]
+    },
+    "restaurante-kalisi": {
+      "summary": "Caribbean kitchen and bakery recommended by ICT and Visit Costa Rica for pickled mackerel, oxtail, and coconut rice and beans.",
+      "highlights": ["Recommended by ICT", "Vegetarian options", "Coffee & baked goods"],
+      "hours": null,
+      "dishes": ["Pickled mackerel", "Stewed oxtail", "Rice and beans"]
+    },
+    "red-snapper-mirador": {
+      "summary": "Hilltop ocean-view restaurant in Santa Eduviges listed on Visit Costa Rica for whole red snapper and bay seafood.",
+      "highlights": ["Official Visit Costa Rica listing", "Panoramic bay view", "Vegetarian options"],
+      "hours": null,
+      "dishes": ["Whole red snapper", "Seafood ceviche", "Fresh catch"]
+    },
+    "restaurante-cocori": {
+      "summary": "Oceanfront restaurant at Playa Bonita serving Costa Rican plates, seafood, and Caribbean classics for over twenty years.",
+      "highlights": ["Oceanfront", "Breakfast, lunch & dinner", "Active official site"],
+      "hours": null,
+      "dishes": ["Rice and beans", "Seafood soup", "Fresh fish"]
+    },
+    "soda-kawe": {
+      "summary": "Family soda next to Cahuita National Park's main gate with wood-fired plates and fresh fruit smoothies.",
+      "highlights": ["Wood-fired cooking", "Vegetarian & vegan options", "Steps from park gate"],
+      "hours": "Opens 5:30 a.m.",
+      "dishes": ["Casado", "Coconut rice and beans", "Gallo pinto"]
+    },
+    "sobre-las-olas": {
+      "summary": "Seaside dining along the road to Playa Negra pairing fresh Caribbean catch with handmade pasta and Italian craft.",
+      "highlights": ["Oceanfront", "Vegan options", "Garden & hammocks"],
+      "hours": null,
+      "dishes": ["Red snapper carpaccio", "Shrimp pasta", "Mahi-mahi in coconut sauce"]
+    },
+    "reggae-bar-cahuita": {
+      "summary": "Casual beachfront bar-eatery on Playa Negra with simple grilled plates and afternoon live music.",
+      "highlights": ["Right on Playa Negra", "Simple grill menu", "Live music"],
+      "hours": null,
+      "dishes": ["Fresh fish", "Grilled chicken", "Burgers"]
+    },
+    "cahuitas-taste": {
+      "summary": "Afro-Caribbean kitchen in Barrio El Cacao featuring a garden, open stove, and cooking classes led by chef Doria Sequeira Sellers.",
+      "highlights": ["Published official menu", "Vegan options", "Cooking classes"],
+      "hours": "Mon–Sat, 12:00 to 20:00",
+      "dishes": ["Seafood rice and beans", "Caribbean curry sauce", "Rasta pasta"]
+    },
+    "lidias-place": {
+      "summary": "Traditional Puerto Viejo soda run by Lidia Palmer and family, dedicated to coconut rice and beans and slow Caribbean sauces.",
+      "highlights": ["Local family classic", "Vegetarian & vegan options", "Homemade Caribbean sauce"],
+      "hours": "Closed Mondays",
+      "dishes": ["Chicken in Caribbean sauce", "Patacones", "Red snapper"]
+    },
+    "bread-and-chocolate": {
+      "summary": "Puerto Viejo bakery and cafe known for hearty breakfasts, morning-baked pastries, and local bean-to-bar chocolate.",
+      "highlights": ["In-house bakery", "Local cacao chocolate", "Vegan options"],
+      "hours": "Tue–Sat 6:30 to 18:30, Sun to 14:30",
+      "dishes": ["House-baked bagels", "Caribbean pancakes", "Bean-to-bar chocolate"]
+    },
+    "restaurante-tamara": {
+      "summary": "Caribbean dining room operating since 1981 on the main street, CATCCAS member, with published menu pricing and rondón stew.",
+      "highlights": ["CATCCAS member", "Official menu with prices", "Vegan options"],
+      "hours": null,
+      "dishes": ["Rondón coconut stew", "Chicken in Caribbean sauce", "Shrimp ceviche"]
+    },
+    "koki-beach": {
+      "summary": "Oceanfront CATCCAS member pairing Caribbean seafood with Latin culinary craft and dedicated plant-based choices.",
+      "highlights": ["CATCCAS member", "Oceanfront", "Vegan & gluten-free options"],
+      "hours": "Closed Mondays",
+      "dishes": ["Garlic lobster", "Grilled octopus", "Vegetarian tacos"]
+    },
+    "chile-rojo": {
+      "summary": "Seafront deck serving Thai fusion curries and fresh sushi along Puerto Viejo's main avenue, with published online menu.",
+      "highlights": ["Published official menu", "Vegan options", "Oceanfront terrace"],
+      "hours": null,
+      "dishes": ["Thai red curry", "Pad Thai", "Fresh sushi"]
+    },
+    "soda-shekina": {
+      "summary": "Family soda tucked one block off the main road, offering homestyle Caribbean plates, coconut curry, and vegetarian meals.",
+      "highlights": ["Homestyle Caribbean", "Vegetarian options", "Quiet porch terrace"],
+      "hours": null,
+      "dishes": ["Shrimp coconut curry", "Red snapper", "Rice and beans"]
+    },
+    "stashus-con-fusion": {
+      "summary": "Second-floor kitchen crossing Caribbean ingredients with Asian curries, public priced menu, and Saturday live music.",
+      "highlights": ["Official priced menu", "Vegetarian & vegan options", "Occasional live music"],
+      "hours": null,
+      "dishes": ["Caribbean Pad Thai", "Butter chicken", "Guava green curry"]
+    },
+    "de-gustibus-bakery": {
+      "summary": "Italian morning bakery and espresso counter in central Puerto Viejo serving pastries, breakfasts, and light lunches.",
+      "highlights": ["Artisan bakery", "Breakfast & lunch", "Gluten-free options"],
+      "hours": "Closed Wednesdays",
+      "dishes": ["Huevos rancheros", "Baked croissants", "Artisan loaves"]
+    }
+  }
+}

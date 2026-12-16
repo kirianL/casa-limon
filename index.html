@@ -8,6 +8,9 @@
   <meta name="theme-color" content="#164a2b">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="es" href="https://casa-limon-rosy.vercel.app/es">
+  <link rel="alternate" hreflang="en" href="https://casa-limon-rosy.vercel.app/en">
+  <link rel="alternate" hreflang="x-default" href="https://casa-limon-rosy.vercel.app/">
   <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -73,6 +76,7 @@
         <a class="guide-link" href="#features">La guía</a>
         <a class="desktop" href="#benchmark">Rutas</a>
         <a class="desktop" href="#pricing">Itinerario</a>
+        <a class="lang-switch" href="/en" hreflang="en" lang="en" aria-label="Switch to English" data-lang-switch="en">EN</a>
         <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Activar modo oscuro">
           <svg class="icon icon-sun" width="24" height="24" aria-hidden="true"><use href="#i-sun"/></svg>
           <svg class="icon icon-moon" width="24" height="24" aria-hidden="true"><use href="#i-moon"/></svg>
@@ -87,6 +91,7 @@
         <a href="#benchmark">Rutas</a>
         <a href="#pricing">Itinerario</a>
         <a class="small-docs" href="#features">La guía</a>
+        <a href="/en" hreflang="en" lang="en" data-lang-switch="en">English (EN)</a>
         <a class="btn" href="#pricing">Arma tu viaje <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
@@ -218,7 +223,7 @@
         </div>
         <div class="demo-info">
           <div class="demo-docs">
-            <span>Cahuita, 40 min, ₡1.200 por trayecto</span>
+            <span>Cahuita, 40 min, ₡1.660 por trayecto (MEPE Ruta 36)</span>
           </div>
           <div class="demo-references">
             <a href="#benchmark">Rutas</a>
@@ -227,6 +232,450 @@
             <a class="with-icon" href="#instalar">Arma tu viaje <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="season section" id="temporada" aria-labelledby="temporada-title">
+      <div class="wrap">
+        <div class="season-head">
+          <h2 id="temporada-title">Cuándo ir al Caribe</h2>
+          <p>En Limón no existe estación seca absoluta: las dos ventanas con menos lluvia según el IMN caen en febrero-marzo y septiembre-octubre, cuando el Pacífico está en su pico húmedo. Mira cómo está la playa hoy y elige un mes para comparar lluvias y tortugas del SINAC.</p>
+        </div>
+
+        <div class="beach-now" data-beach-now data-level="bueno">
+          <div class="beach-now-head">
+            <span class="beach-live"><span class="beach-live-pip" aria-hidden="true"></span> Clima ahora para ir a la playa</span>
+            <div class="beach-now-controls">
+              <div class="beach-zones" role="group" aria-label="Zona de playa">
+                <button type="button" data-weather-zone="limon" aria-pressed="true">Limón centro</button>
+                <button type="button" data-weather-zone="cahuita" aria-pressed="false">Cahuita</button>
+                <button type="button" data-weather-zone="puerto" aria-pressed="false">Puerto Viejo</button>
+              </div>
+              <button class="text-button beach-refresh" type="button" data-weather-refresh>
+                <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-replay"/></svg>
+                <span>Actualizar</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="beach-now-body">
+            <div class="beach-verdict-wrap">
+              <div class="beach-icon-box" data-weather-icon data-icon="partly" aria-hidden="true">
+                <svg class="px-svg px-sun" data-icon-kind="sun" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges"><g class="px-rays-a"><rect class="s-ray" x="7" y="1" width="2" height="2"/><rect class="s-ray" x="7" y="13" width="2" height="2"/><rect class="s-ray" x="1" y="7" width="2" height="2"/><rect class="s-ray" x="13" y="7" width="2" height="2"/></g><g class="px-rays-b"><rect class="s-ray" x="3" y="3" width="2" height="2"/><rect class="s-ray" x="11" y="3" width="2" height="2"/><rect class="s-ray" x="3" y="11" width="2" height="2"/><rect class="s-ray" x="11" y="11" width="2" height="2"/></g><g class="px-core"><rect class="s-rim" x="6" y="4" width="4" height="1"/><rect class="s-rim" x="5" y="5" width="6" height="1"/><rect class="s-rim" x="4" y="6" width="8" height="4"/><rect class="s-rim" x="5" y="10" width="6" height="1"/><rect class="s-rim" x="6" y="11" width="4" height="1"/><rect class="s-fill" x="6" y="5" width="4" height="1"/><rect class="s-fill" x="5" y="6" width="6" height="4"/><rect class="s-fill" x="6" y="10" width="4" height="1"/><rect class="s-hi" x="6" y="6" width="2" height="1"/><rect class="s-hi" x="6" y="7" width="1" height="1"/></g></svg>
+                <svg class="px-svg px-partly" data-icon-kind="partly" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges"><g class="px-sun-peek"><rect class="s-ray" x="11" y="1" width="1" height="1"/><rect class="s-ray" x="14" y="4" width="1" height="1"/><rect class="s-ray" x="8" y="2" width="1" height="1"/><rect class="s-rim" x="10" y="2" width="3" height="1"/><rect class="s-rim" x="9" y="3" width="5" height="3"/><rect class="s-rim" x="10" y="6" width="3" height="1"/><rect class="s-fill" x="10" y="3" width="3" height="3"/><rect class="s-hi" x="10" y="3" width="1" height="2"/></g><g class="px-cloud"><rect class="c-shd" x="5" y="6" width="4" height="1"/><rect class="c-shd" x="3" y="7" width="8" height="1"/><rect class="c-shd" x="1" y="8" width="12" height="5"/><rect class="c-shd" x="2" y="13" width="10" height="1"/><rect class="c-mid" x="5" y="7" width="4" height="1"/><rect class="c-mid" x="3" y="8" width="8" height="1"/><rect class="c-mid" x="2" y="9" width="10" height="3"/><rect class="c-hi" x="5" y="7" width="3" height="1"/><rect class="c-hi" x="4" y="8" width="3" height="1"/><rect class="c-hi" x="2" y="9" width="2" height="1"/></g></svg>
+                <svg class="px-svg px-wave-alert" data-icon-kind="wave" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges"><rect class="w-deep" x="1" y="11" width="14" height="3"/><rect class="w-deep" x="2" y="9" width="10" height="2"/><rect class="w-deep" x="5" y="7" width="5" height="2"/><rect class="w-mid" x="2" y="11" width="12" height="2"/><rect class="w-mid" x="4" y="8" width="5" height="3"/><rect class="w-foam" x="5" y="6" width="5" height="1"/><rect class="w-foam" x="4" y="7" width="3" height="1"/><rect class="w-foam" x="9" y="7" width="2" height="2"/><rect class="w-foam" x="2" y="10" width="2" height="1"/><rect class="w-foam" x="11" y="10" width="3" height="1"/><g class="px-warn-pip"><rect class="w-warn" x="11" y="1" width="4" height="6"/><rect class="w-mark" x="12" y="2" width="2" height="2"/><rect class="w-mark" x="12" y="5" width="2" height="1"/></g></svg>
+                <svg class="px-svg px-shower" data-icon-kind="shower" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges"><g class="px-cloud"><rect class="c-shd" x="6" y="2" width="4" height="1"/><rect class="c-shd" x="4" y="3" width="8" height="1"/><rect class="c-shd" x="2" y="4" width="12" height="2"/><rect class="c-shd" x="1" y="6" width="14" height="3"/><rect class="c-shd" x="2" y="9" width="12" height="1"/><rect class="c-mid" x="6" y="3" width="4" height="1"/><rect class="c-mid" x="4" y="4" width="8" height="1"/><rect class="c-mid" x="3" y="5" width="10" height="1"/><rect class="c-mid" x="2" y="6" width="12" height="2"/><rect class="c-mid" x="3" y="8" width="10" height="1"/><rect class="c-hi" x="6" y="3" width="3" height="1"/><rect class="c-hi" x="5" y="4" width="4" height="1"/><rect class="c-hi" x="3" y="5" width="3" height="1"/><rect class="c-hi" x="2" y="6" width="3" height="1"/></g><g class="px-drops-a"><rect class="c-drop" x="4" y="11" width="1" height="2"/><rect class="c-drop" x="10" y="11" width="1" height="2"/></g><g class="px-drops-b"><rect class="c-drop" x="7" y="13" width="1" height="2"/><rect class="c-drop" x="12" y="13" width="1" height="2"/></g></svg>
+                <svg class="px-svg px-storm" data-icon-kind="storm" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges"><g class="px-cloud"><rect class="c-dark" x="5" y="1" width="5" height="1"/><rect class="c-dark" x="3" y="2" width="9" height="1"/><rect class="c-dark" x="2" y="3" width="12" height="2"/><rect class="c-dark" x="1" y="5" width="14" height="3"/><rect class="c-dark" x="2" y="8" width="12" height="1"/><rect class="c-mid" x="5" y="2" width="5" height="1"/><rect class="c-mid" x="4" y="3" width="8" height="1"/><rect class="c-mid" x="2" y="4" width="12" height="3"/><rect class="c-hi" x="5" y="2" width="4" height="1"/><rect class="c-hi" x="4" y="3" width="4" height="1"/><rect class="c-hi" x="3" y="4" width="2" height="1"/></g><g class="px-spark"><rect class="c-bolt" x="8" y="8" width="2" height="1"/><rect class="c-bolt" x="7" y="9" width="2" height="1"/><rect class="c-bolt" x="8" y="10" width="2" height="1"/><rect class="c-bolt" x="7" y="11" width="1" height="2"/></g><g class="px-drops-a"><rect class="c-drop" x="3" y="10" width="1" height="2"/><rect class="c-drop" x="2" y="12" width="1" height="2"/><rect class="c-drop" x="12" y="10" width="1" height="2"/><rect class="c-drop" x="11" y="12" width="1" height="2"/></g><g class="px-drops-b"><rect class="c-drop" x="5" y="12" width="1" height="2"/><rect class="c-drop" x="4" y="14" width="1" height="1"/><rect class="c-drop" x="10" y="13" width="1" height="2"/></g></svg>
+                <svg class="px-svg px-night" data-icon-kind="night" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges"><rect class="n-sky" x="1" y="1" width="14" height="10"/><rect class="n-sea" x="1" y="11" width="14" height="4"/><rect class="n-moon" x="4" y="2" width="3" height="1"/><rect class="n-moon" x="3" y="3" width="2" height="3"/><rect class="n-moon" x="4" y="6" width="3" height="1"/><g class="px-stars"><rect class="n-star" x="10" y="2" width="1" height="1"/><rect class="n-star" x="13" y="4" width="1" height="1"/><rect class="n-star" x="9" y="6" width="1" height="1"/></g><rect class="n-wave" x="3" y="12" width="3" height="1"/><rect class="n-wave" x="10" y="13" width="4" height="1"/><rect class="n-moon" x="4" y="14" width="2" height="1"/></svg>
+              </div>
+              <div class="beach-verdict-copy" aria-live="polite">
+                <h3 class="beach-verdict" data-weather-verdict>Consultando clima en Limón...</h3>
+                <div class="beach-gauge-row">
+                  <div class="beach-gauge" role="meter" aria-label="Índice para playa" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" data-weather-meter data-score="0" data-level="bueno"><i></i><i></i><i></i><i></i><i></i></div>
+                  <span class="beach-score" data-weather-score>--/5</span>
+                  <span class="beach-time" data-weather-time>Playa Bonita y Piuta</span>
+                </div>
+                <p class="beach-advice" data-weather-advice>Cargando temperatura, lluvia y altura de ola en tiempo real.</p>
+              </div>
+            </div>
+
+            <dl class="beach-metrics">
+              <div class="beach-metric"><dt>Temperatura</dt><dd data-weather-temp>--</dd></div>
+              <div class="beach-metric"><dt>Lluvia</dt><dd data-weather-rain>--</dd></div>
+              <div class="beach-metric"><dt>Oleaje</dt><dd data-weather-wave>--</dd></div>
+              <div class="beach-metric"><dt>Viento y UV</dt><dd data-weather-wind>--</dd></div>
+            </dl>
+          </div>
+
+          <div class="beach-now-foot">Datos en vivo de Open-Meteo (pronóstico y modelo marino). Confirma bandera o resaca local antes de nadar.</div>
+        </div>
+
+        <div class="season-grid" role="tablist" aria-label="Calendario de lluvia IMN y anidación SINAC">
+          <button class="season-cell" type="button" role="tab" id="season-tab-0" data-month="0" data-rain="media" data-turtle="none" aria-controls="season-panel" aria-selected="false" tabindex="-1">
+            <span class="season-month">ENE</span>
+            <svg class="px-svg px-weather px-shower" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
+              <g class="px-cloud">
+                <rect class="c-shd" x="6" y="2" width="4" height="1"/><rect class="c-shd" x="4" y="3" width="8" height="1"/><rect class="c-shd" x="2" y="4" width="12" height="2"/><rect class="c-shd" x="1" y="6" width="14" height="3"/><rect class="c-shd" x="2" y="9" width="12" height="1"/>
+                <rect class="c-mid" x="6" y="3" width="4" height="1"/><rect class="c-mid" x="4" y="4" width="8" height="1"/><rect class="c-mid" x="3" y="5" width="10" height="1"/><rect class="c-mid" x="2" y="6" width="12" height="2"/><rect class="c-mid" x="3" y="8" width="10" height="1"/>
+                <rect class="c-hi" x="6" y="3" width="3" height="1"/><rect class="c-hi" x="5" y="4" width="4" height="1"/><rect class="c-hi" x="3" y="5" width="3" height="1"/><rect class="c-hi" x="2" y="6" width="3" height="1"/>
+              </g>
+              <g class="px-drops-a"><rect class="c-drop" x="4" y="11" width="1" height="2"/><rect class="c-drop" x="10" y="11" width="1" height="2"/></g>
+              <g class="px-drops-b"><rect class="c-drop" x="7" y="13" width="1" height="2"/><rect class="c-drop" x="12" y="13" width="1" height="2"/></g>
+            </svg>
+            <span class="season-foot">
+              <span class="season-meter" aria-hidden="true"><i></i><i></i><i></i></span>
+            </span>
+            <span class="sr">Enero: lluvia moderada según el IMN</span>
+          </button>
+
+          <button class="season-cell" type="button" role="tab" id="season-tab-1" data-month="1" data-rain="baja" data-turtle="none" aria-controls="season-panel" aria-selected="false" tabindex="-1">
+            <span class="season-month">FEB</span>
+            <svg class="px-svg px-weather px-sun" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
+              <g class="px-rays-a"><rect class="s-ray" x="7" y="1" width="2" height="2"/><rect class="s-ray" x="7" y="13" width="2" height="2"/><rect class="s-ray" x="1" y="7" width="2" height="2"/><rect class="s-ray" x="13" y="7" width="2" height="2"/></g>
+              <g class="px-rays-b"><rect class="s-ray" x="3" y="3" width="2" height="2"/><rect class="s-ray" x="11" y="3" width="2" height="2"/><rect class="s-ray" x="3" y="11" width="2" height="2"/><rect class="s-ray" x="11" y="11" width="2" height="2"/></g>
+              <g class="px-core">
+                <rect class="s-rim" x="6" y="4" width="4" height="1"/><rect class="s-rim" x="5" y="5" width="6" height="1"/><rect class="s-rim" x="4" y="6" width="8" height="4"/><rect class="s-rim" x="5" y="10" width="6" height="1"/><rect class="s-rim" x="6" y="11" width="4" height="1"/>
+                <rect class="s-fill" x="6" y="5" width="4" height="1"/><rect class="s-fill" x="5" y="6" width="6" height="4"/><rect class="s-fill" x="6" y="10" width="4" height="1"/>
+                <rect class="s-hi" x="6" y="6" width="2" height="1"/><rect class="s-hi" x="6" y="7" width="1" height="1"/>
+              </g>
+            </svg>
+            <span class="season-foot">
+              <span class="season-meter" aria-hidden="true"><i></i><i></i><i></i></span>
+            </span>
+            <span class="sr">Febrero: menos lluvia (ventana IMN)</span>
+          </button>
+
+          <button class="season-cell" type="button" role="tab" id="season-tab-2" data-month="2" data-rain="baja" data-turtle="baula" aria-controls="season-panel" aria-selected="false" tabindex="-1">
+            <span class="season-month">MAR</span>
+            <svg class="px-svg px-weather px-sun" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
+              <g class="px-rays-a"><rect class="s-ray" x="7" y="1" width="2" height="2"/><rect class="s-ray" x="7" y="13" width="2" height="2"/><rect class="s-ray" x="1" y="7" width="2" height="2"/><rect class="s-ray" x="13" y="7" width="2" height="2"/></g>
+              <g class="px-rays-b"><rect class="s-ray" x="3" y="3" width="2" height="2"/><rect class="s-ray" x="11" y="3" width="2" height="2"/><rect class="s-ray" x="3" y="11" width="2" height="2"/><rect class="s-ray" x="11" y="11" width="2" height="2"/></g>
+              <g class="px-core">
+                <rect class="s-rim" x="6" y="4" width="4" height="1"/><rect class="s-rim" x="5" y="5" width="6" height="1"/><rect class="s-rim" x="4" y="6" width="8" height="4"/><rect class="s-rim" x="5" y="10" width="6" height="1"/><rect class="s-rim" x="6" y="11" width="4" height="1"/>
+                <rect class="s-fill" x="6" y="5" width="4" height="1"/><rect class="s-fill" x="5" y="6" width="6" height="4"/><rect class="s-fill" x="6" y="10" width="4" height="1"/>
+                <rect class="s-hi" x="6" y="6" width="2" height="1"/><rect class="s-hi" x="6" y="7" width="1" height="1"/>
+              </g>
+            </svg>
+            <span class="season-foot">
+              <span class="season-meter" aria-hidden="true"><i></i><i></i><i></i></span>
+              <svg class="px-svg px-wildlife px-turtle" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true">
+                <g class="px-flippers"><rect class="t-skin" x="2" y="4" width="2" height="2"/><rect class="t-skin" x="1" y="5" width="2" height="2"/><rect class="t-skin" x="3" y="6" width="2" height="1"/><rect class="t-skin" x="12" y="4" width="2" height="2"/><rect class="t-skin" x="13" y="5" width="2" height="2"/><rect class="t-skin" x="11" y="6" width="2" height="1"/><rect class="t-skin" x="3" y="11" width="2" height="2"/><rect class="t-skin" x="2" y="12" width="2" height="2"/><rect class="t-skin" x="11" y="11" width="2" height="2"/><rect class="t-skin" x="12" y="12" width="2" height="2"/></g>
+                <rect class="t-skin" x="7" y="1" width="2" height="3"/><rect class="t-skin" x="6" y="2" width="4" height="1"/><rect class="t-eye" x="6" y="2" width="1" height="1"/><rect class="t-eye" x="9" y="2" width="1" height="1"/><rect class="t-skin" x="7" y="12" width="2" height="2"/>
+                <rect class="t-rim" x="5" y="4" width="6" height="1"/><rect class="t-rim" x="4" y="5" width="8" height="6"/><rect class="t-rim" x="5" y="11" width="6" height="1"/>
+                <rect class="t-shell" x="5" y="5" width="6" height="6"/><rect class="t-ridge" x="7" y="5" width="2" height="6"/><rect class="t-ridge" x="6" y="6" width="1" height="1"/><rect class="t-ridge" x="9" y="6" width="1" height="1"/><rect class="t-ridge" x="6" y="9" width="1" height="1"/><rect class="t-ridge" x="9" y="9" width="1" height="1"/>
+              </svg>
+            </span>
+            <span class="sr">Marzo: menos lluvia y desove de tortuga baula</span>
+          </button>
+
+          <button class="season-cell" type="button" role="tab" id="season-tab-3" data-month="3" data-rain="media" data-turtle="baula" aria-controls="season-panel" aria-selected="false" tabindex="-1">
+            <span class="season-month">ABR</span>
+            <svg class="px-svg px-weather px-shower" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
+              <g class="px-cloud">
+                <rect class="c-shd" x="6" y="2" width="4" height="1"/><rect class="c-shd" x="4" y="3" width="8" height="1"/><rect class="c-shd" x="2" y="4" width="12" height="2"/><rect class="c-shd" x="1" y="6" width="14" height="3"/><rect class="c-shd" x="2" y="9" width="12" height="1"/>
+                <rect class="c-mid" x="6" y="3" width="4" height="1"/><rect class="c-mid" x="4" y="4" width="8" height="1"/><rect class="c-mid" x="3" y="5" width="10" height="1"/><rect class="c-mid" x="2" y="6" width="12" height="2"/><rect class="c-mid" x="3" y="8" width="10" height="1"/>
+                <rect class="c-hi" x="6" y="3" width="3" height="1"/><rect class="c-hi" x="5" y="4" width="4" height="1"/><rect class="c-hi" x="3" y="5" width="3" height="1"/><rect class="c-hi" x="2" y="6" width="3" height="1"/>
+              </g>
+              <g class="px-drops-a"><rect class="c-drop" x="4" y="11" width="1" height="2"/><rect class="c-drop" x="10" y="11" width="1" height="2"/></g>
+              <g class="px-drops-b"><rect class="c-drop" x="7" y="13" width="1" height="2"/><rect class="c-drop" x="12" y="13" width="1" height="2"/></g>
+            </svg>
+            <span class="season-foot">
+              <span class="season-meter" aria-hidden="true"><i></i><i></i><i></i></span>
+              <svg class="px-svg px-wildlife px-turtle" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true">
+                <g class="px-flippers"><rect class="t-skin" x="2" y="4" width="2" height="2"/><rect class="t-skin" x="1" y="5" width="2" height="2"/><rect class="t-skin" x="3" y="6" width="2" height="1"/><rect class="t-skin" x="12" y="4" width="2" height="2"/><rect class="t-skin" x="13" y="5" width="2" height="2"/><rect class="t-skin" x="11" y="6" width="2" height="1"/><rect class="t-skin" x="3" y="11" width="2" height="2"/><rect class="t-skin" x="2" y="12" width="2" height="2"/><rect class="t-skin" x="11" y="11" width="2" height="2"/><rect class="t-skin" x="12" y="12" width="2" height="2"/></g>
+                <rect class="t-skin" x="7" y="1" width="2" height="3"/><rect class="t-skin" x="6" y="2" width="4" height="1"/><rect class="t-eye" x="6" y="2" width="1" height="1"/><rect class="t-eye" x="9" y="2" width="1" height="1"/><rect class="t-skin" x="7" y="12" width="2" height="2"/>
+                <rect class="t-rim" x="5" y="4" width="6" height="1"/><rect class="t-rim" x="4" y="5" width="8" height="6"/><rect class="t-rim" x="5" y="11" width="6" height="1"/>
+                <rect class="t-shell" x="5" y="5" width="6" height="6"/><rect class="t-ridge" x="7" y="5" width="2" height="6"/><rect class="t-ridge" x="6" y="6" width="1" height="1"/><rect class="t-ridge" x="9" y="6" width="1" height="1"/><rect class="t-ridge" x="6" y="9" width="1" height="1"/><rect class="t-ridge" x="9" y="9" width="1" height="1"/>
+              </svg>
+            </span>
+            <span class="sr">Abril: lluvia moderada y desove de tortuga baula</span>
+          </button>
+
+          <button class="season-cell" type="button" role="tab" id="season-tab-4" data-month="4" data-rain="media" data-turtle="baula" aria-controls="season-panel" aria-selected="false" tabindex="-1">
+            <span class="season-month">MAY</span>
+            <svg class="px-svg px-weather px-shower" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
+              <g class="px-cloud">
+                <rect class="c-shd" x="6" y="2" width="4" height="1"/><rect class="c-shd" x="4" y="3" width="8" height="1"/><rect class="c-shd" x="2" y="4" width="12" height="2"/><rect class="c-shd" x="1" y="6" width="14" height="3"/><rect class="c-shd" x="2" y="9" width="12" height="1"/>
+                <rect class="c-mid" x="6" y="3" width="4" height="1"/><rect class="c-mid" x="4" y="4" width="8" height="1"/><rect class="c-mid" x="3" y="5" width="10" height="1"/><rect class="c-mid" x="2" y="6" width="12" height="2"/><rect class="c-mid" x="3" y="8" width="10" height="1"/>
+                <rect class="c-hi" x="6" y="3" width="3" height="1"/><rect class="c-hi" x="5" y="4" width="4" height="1"/><rect class="c-hi" x="3" y="5" width="3" height="1"/><rect class="c-hi" x="2" y="6" width="3" height="1"/>
+              </g>
+              <g class="px-drops-a"><rect class="c-drop" x="4" y="11" width="1" height="2"/><rect class="c-drop" x="10" y="11" width="1" height="2"/></g>
+              <g class="px-drops-b"><rect class="c-drop" x="7" y="13" width="1" height="2"/><rect class="c-drop" x="12" y="13" width="1" height="2"/></g>
+            </svg>
+            <span class="season-foot">
+              <span class="season-meter" aria-hidden="true"><i></i><i></i><i></i></span>
+              <svg class="px-svg px-wildlife px-turtle" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true">
+                <g class="px-flippers"><rect class="t-skin" x="2" y="4" width="2" height="2"/><rect class="t-skin" x="1" y="5" width="2" height="2"/><rect class="t-skin" x="3" y="6" width="2" height="1"/><rect class="t-skin" x="12" y="4" width="2" height="2"/><rect class="t-skin" x="13" y="5" width="2" height="2"/><rect class="t-skin" x="11" y="6" width="2" height="1"/><rect class="t-skin" x="3" y="11" width="2" height="2"/><rect class="t-skin" x="2" y="12" width="2" height="2"/><rect class="t-skin" x="11" y="11" width="2" height="2"/><rect class="t-skin" x="12" y="12" width="2" height="2"/></g>
+                <rect class="t-skin" x="7" y="1" width="2" height="3"/><rect class="t-skin" x="6" y="2" width="4" height="1"/><rect class="t-eye" x="6" y="2" width="1" height="1"/><rect class="t-eye" x="9" y="2" width="1" height="1"/><rect class="t-skin" x="7" y="12" width="2" height="2"/>
+                <rect class="t-rim" x="5" y="4" width="6" height="1"/><rect class="t-rim" x="4" y="5" width="8" height="6"/><rect class="t-rim" x="5" y="11" width="6" height="1"/>
+                <rect class="t-shell" x="5" y="5" width="6" height="6"/><rect class="t-ridge" x="7" y="5" width="2" height="6"/><rect class="t-ridge" x="6" y="6" width="1" height="1"/><rect class="t-ridge" x="9" y="6" width="1" height="1"/><rect class="t-ridge" x="6" y="9" width="1" height="1"/><rect class="t-ridge" x="9" y="9" width="1" height="1"/>
+              </svg>
+            </span>
+            <span class="sr">Mayo: lluvia moderada y desove de tortuga baula</span>
+          </button>
+
+          <button class="season-cell" type="button" role="tab" id="season-tab-5" data-month="5" data-rain="media" data-turtle="baula" aria-controls="season-panel" aria-selected="false" tabindex="-1">
+            <span class="season-month">JUN</span>
+            <svg class="px-svg px-weather px-shower" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
+              <g class="px-cloud">
+                <rect class="c-shd" x="6" y="2" width="4" height="1"/><rect class="c-shd" x="4" y="3" width="8" height="1"/><rect class="c-shd" x="2" y="4" width="12" height="2"/><rect class="c-shd" x="1" y="6" width="14" height="3"/><rect class="c-shd" x="2" y="9" width="12" height="1"/>
+                <rect class="c-mid" x="6" y="3" width="4" height="1"/><rect class="c-mid" x="4" y="4" width="8" height="1"/><rect class="c-mid" x="3" y="5" width="10" height="1"/><rect class="c-mid" x="2" y="6" width="12" height="2"/><rect class="c-mid" x="3" y="8" width="10" height="1"/>
+                <rect class="c-hi" x="6" y="3" width="3" height="1"/><rect class="c-hi" x="5" y="4" width="4" height="1"/><rect class="c-hi" x="3" y="5" width="3" height="1"/><rect class="c-hi" x="2" y="6" width="3" height="1"/>
+              </g>
+              <g class="px-drops-a"><rect class="c-drop" x="4" y="11" width="1" height="2"/><rect class="c-drop" x="10" y="11" width="1" height="2"/></g>
+              <g class="px-drops-b"><rect class="c-drop" x="7" y="13" width="1" height="2"/><rect class="c-drop" x="12" y="13" width="1" height="2"/></g>
+            </svg>
+            <span class="season-foot">
+              <span class="season-meter" aria-hidden="true"><i></i><i></i><i></i></span>
+              <svg class="px-svg px-wildlife px-turtle" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true">
+                <g class="px-flippers"><rect class="t-skin" x="2" y="4" width="2" height="2"/><rect class="t-skin" x="1" y="5" width="2" height="2"/><rect class="t-skin" x="3" y="6" width="2" height="1"/><rect class="t-skin" x="12" y="4" width="2" height="2"/><rect class="t-skin" x="13" y="5" width="2" height="2"/><rect class="t-skin" x="11" y="6" width="2" height="1"/><rect class="t-skin" x="3" y="11" width="2" height="2"/><rect class="t-skin" x="2" y="12" width="2" height="2"/><rect class="t-skin" x="11" y="11" width="2" height="2"/><rect class="t-skin" x="12" y="12" width="2" height="2"/></g>
+                <rect class="t-skin" x="7" y="1" width="2" height="3"/><rect class="t-skin" x="6" y="2" width="4" height="1"/><rect class="t-eye" x="6" y="2" width="1" height="1"/><rect class="t-eye" x="9" y="2" width="1" height="1"/><rect class="t-skin" x="7" y="12" width="2" height="2"/>
+                <rect class="t-rim" x="5" y="4" width="6" height="1"/><rect class="t-rim" x="4" y="5" width="8" height="6"/><rect class="t-rim" x="5" y="11" width="6" height="1"/>
+                <rect class="t-shell" x="5" y="5" width="6" height="6"/><rect class="t-ridge" x="7" y="5" width="2" height="6"/><rect class="t-ridge" x="6" y="6" width="1" height="1"/><rect class="t-ridge" x="9" y="6" width="1" height="1"/><rect class="t-ridge" x="6" y="9" width="1" height="1"/><rect class="t-ridge" x="9" y="9" width="1" height="1"/>
+              </svg>
+            </span>
+            <span class="sr">Junio: lluvia moderada y desove de tortuga baula</span>
+          </button>
+
+          <button class="season-cell" type="button" role="tab" id="season-tab-6" data-month="6" data-rain="alta" data-turtle="verde" aria-controls="season-panel" aria-selected="false" tabindex="-1">
+            <span class="season-month">JUL</span>
+            <svg class="px-svg px-weather px-storm" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
+              <g class="px-cloud">
+                <rect class="c-dark" x="5" y="1" width="5" height="1"/><rect class="c-dark" x="3" y="2" width="9" height="1"/><rect class="c-dark" x="2" y="3" width="12" height="2"/><rect class="c-dark" x="1" y="5" width="14" height="3"/><rect class="c-dark" x="2" y="8" width="12" height="1"/>
+                <rect class="c-mid" x="5" y="2" width="5" height="1"/><rect class="c-mid" x="4" y="3" width="8" height="1"/><rect class="c-mid" x="2" y="4" width="12" height="3"/>
+                <rect class="c-hi" x="5" y="2" width="4" height="1"/><rect class="c-hi" x="4" y="3" width="4" height="1"/><rect class="c-hi" x="3" y="4" width="2" height="1"/>
+              </g>
+              <g class="px-spark"><rect class="c-bolt" x="8" y="8" width="2" height="1"/><rect class="c-bolt" x="7" y="9" width="2" height="1"/><rect class="c-bolt" x="8" y="10" width="2" height="1"/><rect class="c-bolt" x="7" y="11" width="1" height="2"/></g>
+              <g class="px-drops-a"><rect class="c-drop" x="3" y="10" width="1" height="2"/><rect class="c-drop" x="2" y="12" width="1" height="2"/><rect class="c-drop" x="12" y="10" width="1" height="2"/><rect class="c-drop" x="11" y="12" width="1" height="2"/></g>
+              <g class="px-drops-b"><rect class="c-drop" x="5" y="12" width="1" height="2"/><rect class="c-drop" x="4" y="14" width="1" height="1"/><rect class="c-drop" x="10" y="13" width="1" height="2"/></g>
+            </svg>
+            <span class="season-foot">
+              <span class="season-meter" aria-hidden="true"><i></i><i></i><i></i></span>
+              <svg class="px-svg px-wildlife px-turtle" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true">
+                <g class="px-flippers"><rect class="t-skin" x="2" y="4" width="2" height="2"/><rect class="t-skin" x="1" y="5" width="2" height="2"/><rect class="t-skin" x="3" y="6" width="2" height="1"/><rect class="t-skin" x="12" y="4" width="2" height="2"/><rect class="t-skin" x="13" y="5" width="2" height="2"/><rect class="t-skin" x="11" y="6" width="2" height="1"/><rect class="t-skin" x="3" y="11" width="2" height="2"/><rect class="t-skin" x="2" y="12" width="2" height="2"/><rect class="t-skin" x="11" y="11" width="2" height="2"/><rect class="t-skin" x="12" y="12" width="2" height="2"/></g>
+                <rect class="t-skin" x="7" y="1" width="2" height="3"/><rect class="t-skin" x="6" y="2" width="4" height="1"/><rect class="t-eye" x="6" y="2" width="1" height="1"/><rect class="t-eye" x="9" y="2" width="1" height="1"/><rect class="t-skin" x="7" y="12" width="2" height="2"/>
+                <rect class="t-rim" x="5" y="4" width="6" height="1"/><rect class="t-rim" x="4" y="5" width="8" height="6"/><rect class="t-rim" x="5" y="11" width="6" height="1"/>
+                <rect class="t-shell" x="5" y="5" width="6" height="6"/><rect class="t-ridge" x="7" y="5" width="2" height="6"/><rect class="t-ridge" x="6" y="6" width="1" height="1"/><rect class="t-ridge" x="9" y="6" width="1" height="1"/><rect class="t-ridge" x="6" y="9" width="1" height="1"/><rect class="t-ridge" x="9" y="9" width="1" height="1"/>
+              </svg>
+            </span>
+            <span class="sr">Julio: lluvia alta y desove de tortuga verde</span>
+          </button>
+
+          <button class="season-cell" type="button" role="tab" id="season-tab-7" data-month="7" data-rain="media" data-turtle="verde" aria-controls="season-panel" aria-selected="false" tabindex="-1">
+            <span class="season-month">AGO</span>
+            <svg class="px-svg px-weather px-shower" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
+              <g class="px-cloud">
+                <rect class="c-shd" x="6" y="2" width="4" height="1"/><rect class="c-shd" x="4" y="3" width="8" height="1"/><rect class="c-shd" x="2" y="4" width="12" height="2"/><rect class="c-shd" x="1" y="6" width="14" height="3"/><rect class="c-shd" x="2" y="9" width="12" height="1"/>
+                <rect class="c-mid" x="6" y="3" width="4" height="1"/><rect class="c-mid" x="4" y="4" width="8" height="1"/><rect class="c-mid" x="3" y="5" width="10" height="1"/><rect class="c-mid" x="2" y="6" width="12" height="2"/><rect class="c-mid" x="3" y="8" width="10" height="1"/>
+                <rect class="c-hi" x="6" y="3" width="3" height="1"/><rect class="c-hi" x="5" y="4" width="4" height="1"/><rect class="c-hi" x="3" y="5" width="3" height="1"/><rect class="c-hi" x="2" y="6" width="3" height="1"/>
+              </g>
+              <g class="px-drops-a"><rect class="c-drop" x="4" y="11" width="1" height="2"/><rect class="c-drop" x="10" y="11" width="1" height="2"/></g>
+              <g class="px-drops-b"><rect class="c-drop" x="7" y="13" width="1" height="2"/><rect class="c-drop" x="12" y="13" width="1" height="2"/></g>
+            </svg>
+            <span class="season-foot">
+              <span class="season-meter" aria-hidden="true"><i></i><i></i><i></i></span>
+              <svg class="px-svg px-wildlife px-turtle" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true">
+                <g class="px-flippers"><rect class="t-skin" x="2" y="4" width="2" height="2"/><rect class="t-skin" x="1" y="5" width="2" height="2"/><rect class="t-skin" x="3" y="6" width="2" height="1"/><rect class="t-skin" x="12" y="4" width="2" height="2"/><rect class="t-skin" x="13" y="5" width="2" height="2"/><rect class="t-skin" x="11" y="6" width="2" height="1"/><rect class="t-skin" x="3" y="11" width="2" height="2"/><rect class="t-skin" x="2" y="12" width="2" height="2"/><rect class="t-skin" x="11" y="11" width="2" height="2"/><rect class="t-skin" x="12" y="12" width="2" height="2"/></g>
+                <rect class="t-skin" x="7" y="1" width="2" height="3"/><rect class="t-skin" x="6" y="2" width="4" height="1"/><rect class="t-eye" x="6" y="2" width="1" height="1"/><rect class="t-eye" x="9" y="2" width="1" height="1"/><rect class="t-skin" x="7" y="12" width="2" height="2"/>
+                <rect class="t-rim" x="5" y="4" width="6" height="1"/><rect class="t-rim" x="4" y="5" width="8" height="6"/><rect class="t-rim" x="5" y="11" width="6" height="1"/>
+                <rect class="t-shell" x="5" y="5" width="6" height="6"/><rect class="t-ridge" x="7" y="5" width="2" height="6"/><rect class="t-ridge" x="6" y="6" width="1" height="1"/><rect class="t-ridge" x="9" y="6" width="1" height="1"/><rect class="t-ridge" x="6" y="9" width="1" height="1"/><rect class="t-ridge" x="9" y="9" width="1" height="1"/>
+              </svg>
+            </span>
+            <span class="sr">Agosto: pico de desove de tortuga verde</span>
+          </button>
+
+          <button class="season-cell" type="button" role="tab" id="season-tab-8" data-month="8" data-rain="baja" data-turtle="verde" aria-controls="season-panel" aria-selected="true" tabindex="0">
+            <span class="season-month">SEP</span>
+            <svg class="px-svg px-weather px-sun" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
+              <g class="px-rays-a"><rect class="s-ray" x="7" y="1" width="2" height="2"/><rect class="s-ray" x="7" y="13" width="2" height="2"/><rect class="s-ray" x="1" y="7" width="2" height="2"/><rect class="s-ray" x="13" y="7" width="2" height="2"/></g>
+              <g class="px-rays-b"><rect class="s-ray" x="3" y="3" width="2" height="2"/><rect class="s-ray" x="11" y="3" width="2" height="2"/><rect class="s-ray" x="3" y="11" width="2" height="2"/><rect class="s-ray" x="11" y="11" width="2" height="2"/></g>
+              <g class="px-core">
+                <rect class="s-rim" x="6" y="4" width="4" height="1"/><rect class="s-rim" x="5" y="5" width="6" height="1"/><rect class="s-rim" x="4" y="6" width="8" height="4"/><rect class="s-rim" x="5" y="10" width="6" height="1"/><rect class="s-rim" x="6" y="11" width="4" height="1"/>
+                <rect class="s-fill" x="6" y="5" width="4" height="1"/><rect class="s-fill" x="5" y="6" width="6" height="4"/><rect class="s-fill" x="6" y="10" width="4" height="1"/>
+                <rect class="s-hi" x="6" y="6" width="2" height="1"/><rect class="s-hi" x="6" y="7" width="1" height="1"/>
+              </g>
+            </svg>
+            <span class="season-foot">
+              <span class="season-meter" aria-hidden="true"><i></i><i></i><i></i></span>
+              <svg class="px-svg px-wildlife px-turtle" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true">
+                <g class="px-flippers"><rect class="t-skin" x="2" y="4" width="2" height="2"/><rect class="t-skin" x="1" y="5" width="2" height="2"/><rect class="t-skin" x="3" y="6" width="2" height="1"/><rect class="t-skin" x="12" y="4" width="2" height="2"/><rect class="t-skin" x="13" y="5" width="2" height="2"/><rect class="t-skin" x="11" y="6" width="2" height="1"/><rect class="t-skin" x="3" y="11" width="2" height="2"/><rect class="t-skin" x="2" y="12" width="2" height="2"/><rect class="t-skin" x="11" y="11" width="2" height="2"/><rect class="t-skin" x="12" y="12" width="2" height="2"/></g>
+                <rect class="t-skin" x="7" y="1" width="2" height="3"/><rect class="t-skin" x="6" y="2" width="4" height="1"/><rect class="t-eye" x="6" y="2" width="1" height="1"/><rect class="t-eye" x="9" y="2" width="1" height="1"/><rect class="t-skin" x="7" y="12" width="2" height="2"/>
+                <rect class="t-rim" x="5" y="4" width="6" height="1"/><rect class="t-rim" x="4" y="5" width="8" height="6"/><rect class="t-rim" x="5" y="11" width="6" height="1"/>
+                <rect class="t-shell" x="5" y="5" width="6" height="6"/><rect class="t-ridge" x="7" y="5" width="2" height="6"/><rect class="t-ridge" x="6" y="6" width="1" height="1"/><rect class="t-ridge" x="9" y="6" width="1" height="1"/><rect class="t-ridge" x="6" y="9" width="1" height="1"/><rect class="t-ridge" x="9" y="9" width="1" height="1"/>
+              </svg>
+            </span>
+            <span class="sr">Septiembre: menos lluvia y pico de tortuga verde</span>
+          </button>
+
+          <button class="season-cell" type="button" role="tab" id="season-tab-9" data-month="9" data-rain="baja" data-turtle="verde" aria-controls="season-panel" aria-selected="false" tabindex="-1">
+            <span class="season-month">OCT</span>
+            <svg class="px-svg px-weather px-sun" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
+              <g class="px-rays-a"><rect class="s-ray" x="7" y="1" width="2" height="2"/><rect class="s-ray" x="7" y="13" width="2" height="2"/><rect class="s-ray" x="1" y="7" width="2" height="2"/><rect class="s-ray" x="13" y="7" width="2" height="2"/></g>
+              <g class="px-rays-b"><rect class="s-ray" x="3" y="3" width="2" height="2"/><rect class="s-ray" x="11" y="3" width="2" height="2"/><rect class="s-ray" x="3" y="11" width="2" height="2"/><rect class="s-ray" x="11" y="11" width="2" height="2"/></g>
+              <g class="px-core">
+                <rect class="s-rim" x="6" y="4" width="4" height="1"/><rect class="s-rim" x="5" y="5" width="6" height="1"/><rect class="s-rim" x="4" y="6" width="8" height="4"/><rect class="s-rim" x="5" y="10" width="6" height="1"/><rect class="s-rim" x="6" y="11" width="4" height="1"/>
+                <rect class="s-fill" x="6" y="5" width="4" height="1"/><rect class="s-fill" x="5" y="6" width="6" height="4"/><rect class="s-fill" x="6" y="10" width="4" height="1"/>
+                <rect class="s-hi" x="6" y="6" width="2" height="1"/><rect class="s-hi" x="6" y="7" width="1" height="1"/>
+              </g>
+            </svg>
+            <span class="season-foot">
+              <span class="season-meter" aria-hidden="true"><i></i><i></i><i></i></span>
+              <svg class="px-svg px-wildlife px-turtle" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true">
+                <g class="px-flippers"><rect class="t-skin" x="2" y="4" width="2" height="2"/><rect class="t-skin" x="1" y="5" width="2" height="2"/><rect class="t-skin" x="3" y="6" width="2" height="1"/><rect class="t-skin" x="12" y="4" width="2" height="2"/><rect class="t-skin" x="13" y="5" width="2" height="2"/><rect class="t-skin" x="11" y="6" width="2" height="1"/><rect class="t-skin" x="3" y="11" width="2" height="2"/><rect class="t-skin" x="2" y="12" width="2" height="2"/><rect class="t-skin" x="11" y="11" width="2" height="2"/><rect class="t-skin" x="12" y="12" width="2" height="2"/></g>
+                <rect class="t-skin" x="7" y="1" width="2" height="3"/><rect class="t-skin" x="6" y="2" width="4" height="1"/><rect class="t-eye" x="6" y="2" width="1" height="1"/><rect class="t-eye" x="9" y="2" width="1" height="1"/><rect class="t-skin" x="7" y="12" width="2" height="2"/>
+                <rect class="t-rim" x="5" y="4" width="6" height="1"/><rect class="t-rim" x="4" y="5" width="8" height="6"/><rect class="t-rim" x="5" y="11" width="6" height="1"/>
+                <rect class="t-shell" x="5" y="5" width="6" height="6"/><rect class="t-ridge" x="7" y="5" width="2" height="6"/><rect class="t-ridge" x="6" y="6" width="1" height="1"/><rect class="t-ridge" x="9" y="6" width="1" height="1"/><rect class="t-ridge" x="6" y="9" width="1" height="1"/><rect class="t-ridge" x="9" y="9" width="1" height="1"/>
+              </svg>
+            </span>
+            <span class="sr">Octubre: menos lluvia y cierre de tortuga verde</span>
+          </button>
+
+          <button class="season-cell" type="button" role="tab" id="season-tab-10" data-month="10" data-rain="alta" data-turtle="nacimientos" aria-controls="season-panel" aria-selected="false" tabindex="-1">
+            <span class="season-month">NOV</span>
+            <svg class="px-svg px-weather px-storm" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
+              <g class="px-cloud">
+                <rect class="c-dark" x="5" y="1" width="5" height="1"/><rect class="c-dark" x="3" y="2" width="9" height="1"/><rect class="c-dark" x="2" y="3" width="12" height="2"/><rect class="c-dark" x="1" y="5" width="14" height="3"/><rect class="c-dark" x="2" y="8" width="12" height="1"/>
+                <rect class="c-mid" x="5" y="2" width="5" height="1"/><rect class="c-mid" x="4" y="3" width="8" height="1"/><rect class="c-mid" x="2" y="4" width="12" height="3"/>
+                <rect class="c-hi" x="5" y="2" width="4" height="1"/><rect class="c-hi" x="4" y="3" width="4" height="1"/><rect class="c-hi" x="3" y="4" width="2" height="1"/>
+              </g>
+              <g class="px-spark"><rect class="c-bolt" x="8" y="8" width="2" height="1"/><rect class="c-bolt" x="7" y="9" width="2" height="1"/><rect class="c-bolt" x="8" y="10" width="2" height="1"/><rect class="c-bolt" x="7" y="11" width="1" height="2"/></g>
+              <g class="px-drops-a"><rect class="c-drop" x="3" y="10" width="1" height="2"/><rect class="c-drop" x="2" y="12" width="1" height="2"/><rect class="c-drop" x="12" y="10" width="1" height="2"/><rect class="c-drop" x="11" y="12" width="1" height="2"/></g>
+              <g class="px-drops-b"><rect class="c-drop" x="5" y="12" width="1" height="2"/><rect class="c-drop" x="4" y="14" width="1" height="1"/><rect class="c-drop" x="10" y="13" width="1" height="2"/></g>
+            </svg>
+            <span class="season-foot">
+              <span class="season-meter" aria-hidden="true"><i></i><i></i><i></i></span>
+              <svg class="px-svg px-wildlife px-hatchling" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true">
+                <g class="px-wave"><rect class="h-sea" x="0" y="0" width="16" height="3"/><rect class="h-foam" x="0" y="3" width="4" height="1"/><rect class="h-foam" x="5" y="3" width="5" height="1"/><rect class="h-foam" x="11" y="3" width="5" height="1"/></g>
+                <g class="px-hatch"><rect class="t-skin" x="7" y="6" width="2" height="1"/><rect class="t-skin" x="4" y="7" width="2" height="2"/><rect class="t-skin" x="10" y="7" width="2" height="2"/><rect class="t-skin" x="5" y="11" width="1" height="1"/><rect class="t-skin" x="10" y="11" width="1" height="1"/><rect class="t-rim" x="6" y="7" width="4" height="4"/><rect class="t-shell" x="7" y="8" width="2" height="2"/></g>
+                <rect class="h-track" x="5" y="13" width="1" height="1"/><rect class="h-track" x="10" y="13" width="1" height="1"/><rect class="h-track" x="6" y="15" width="1" height="1"/><rect class="h-track" x="9" y="15" width="1" height="1"/>
+              </svg>
+            </span>
+            <span class="sr">Noviembre: lluvia alta y eclosiones de tortuga verde</span>
+          </button>
+
+          <button class="season-cell" type="button" role="tab" id="season-tab-11" data-month="11" data-rain="alta" data-turtle="nacimientos" aria-controls="season-panel" aria-selected="false" tabindex="-1">
+            <span class="season-month">DIC</span>
+            <svg class="px-svg px-weather px-storm" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges" aria-hidden="true">
+              <g class="px-cloud">
+                <rect class="c-dark" x="5" y="1" width="5" height="1"/><rect class="c-dark" x="3" y="2" width="9" height="1"/><rect class="c-dark" x="2" y="3" width="12" height="2"/><rect class="c-dark" x="1" y="5" width="14" height="3"/><rect class="c-dark" x="2" y="8" width="12" height="1"/>
+                <rect class="c-mid" x="5" y="2" width="5" height="1"/><rect class="c-mid" x="4" y="3" width="8" height="1"/><rect class="c-mid" x="2" y="4" width="12" height="3"/>
+                <rect class="c-hi" x="5" y="2" width="4" height="1"/><rect class="c-hi" x="4" y="3" width="4" height="1"/><rect class="c-hi" x="3" y="4" width="2" height="1"/>
+              </g>
+              <g class="px-spark"><rect class="c-bolt" x="8" y="8" width="2" height="1"/><rect class="c-bolt" x="7" y="9" width="2" height="1"/><rect class="c-bolt" x="8" y="10" width="2" height="1"/><rect class="c-bolt" x="7" y="11" width="1" height="2"/></g>
+              <g class="px-drops-a"><rect class="c-drop" x="3" y="10" width="1" height="2"/><rect class="c-drop" x="2" y="12" width="1" height="2"/><rect class="c-drop" x="12" y="10" width="1" height="2"/><rect class="c-drop" x="11" y="12" width="1" height="2"/></g>
+              <g class="px-drops-b"><rect class="c-drop" x="5" y="12" width="1" height="2"/><rect class="c-drop" x="4" y="14" width="1" height="1"/><rect class="c-drop" x="10" y="13" width="1" height="2"/></g>
+            </svg>
+            <span class="season-foot">
+              <span class="season-meter" aria-hidden="true"><i></i><i></i><i></i></span>
+              <svg class="px-svg px-wildlife px-hatchling" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges" aria-hidden="true">
+                <g class="px-wave"><rect class="h-sea" x="0" y="0" width="16" height="3"/><rect class="h-foam" x="0" y="3" width="4" height="1"/><rect class="h-foam" x="5" y="3" width="5" height="1"/><rect class="h-foam" x="11" y="3" width="5" height="1"/></g>
+                <g class="px-hatch"><rect class="t-skin" x="7" y="6" width="2" height="1"/><rect class="t-skin" x="4" y="7" width="2" height="2"/><rect class="t-skin" x="10" y="7" width="2" height="2"/><rect class="t-skin" x="5" y="11" width="1" height="1"/><rect class="t-skin" x="10" y="11" width="1" height="1"/><rect class="t-rim" x="6" y="7" width="4" height="4"/><rect class="t-shell" x="7" y="8" width="2" height="2"/></g>
+                <rect class="h-track" x="5" y="13" width="1" height="1"/><rect class="h-track" x="10" y="13" width="1" height="1"/><rect class="h-track" x="6" y="15" width="1" height="1"/><rect class="h-track" x="9" y="15" width="1" height="1"/>
+              </svg>
+            </span>
+            <span class="sr">Diciembre: lluvia fuerte y últimos nacimientos de tortuga verde</span>
+          </button>
+        </div>
+
+        <div class="season-panel" id="season-panel" role="tabpanel" aria-labelledby="season-tab-8" aria-live="polite">
+          <div class="season-stage">
+            <svg class="season-scene" id="season-scene" viewBox="0 0 48 24" width="144" height="72" shape-rendering="crispEdges" data-rain="baja" data-turtle="verde" role="img" aria-label="Escena pixelada de septiembre en el Caribe: menos lluvia y tortuga verde en la playa">
+              <rect class="sc-sky" x="0" y="0" width="48" height="11"/>
+              <rect class="sc-sky-low" x="0" y="7" width="48" height="4"/>
+              <rect class="sc-horizon" x="0" y="10" width="48" height="1"/>
+              <rect class="sc-sea" x="0" y="11" width="48" height="6"/>
+              <rect class="sc-sea-deep" x="0" y="11" width="48" height="2"/>
+              <g class="scene-waves">
+                <rect class="sc-wave" x="14" y="13" width="4" height="1"/><rect class="sc-wave" x="26" y="14" width="3" height="1"/><rect class="sc-wave" x="38" y="13" width="4" height="1"/><rect class="sc-wave" x="19" y="15" width="5" height="1"/>
+              </g>
+              <g class="scene-coast">
+                <rect class="sc-cape" x="0" y="11" width="12" height="3"/><rect class="sc-cape" x="0" y="10" width="8" height="1"/><rect class="sc-cape-hi" x="1" y="9" width="5" height="1"/>
+                <rect class="sc-trunk" x="5" y="12" width="2" height="2"/><rect class="sc-trunk" x="6" y="10" width="2" height="2"/><rect class="sc-trunk" x="7" y="8" width="2" height="2"/><rect class="sc-trunk" x="8" y="7" width="1" height="1"/>
+                <rect class="sc-frond" x="4" y="5" width="4" height="1"/><rect class="sc-frond" x="3" y="6" width="3" height="1"/><rect class="sc-frond" x="8" y="5" width="5" height="1"/><rect class="sc-frond" x="11" y="6" width="3" height="1"/><rect class="sc-frond" x="7" y="4" width="3" height="1"/><rect class="sc-nut" x="7" y="7" width="1" height="1"/><rect class="sc-nut" x="9" y="7" width="1" height="1"/>
+              </g>
+              <g class="scene-beach">
+                <rect class="sc-wet" x="0" y="17" width="48" height="2"/>
+                <rect class="sc-foam" x="2" y="16" width="6" height="1"/><rect class="sc-foam" x="10" y="16" width="8" height="1"/><rect class="sc-foam" x="21" y="16" width="7" height="1"/><rect class="sc-foam" x="31" y="16" width="8" height="1"/><rect class="sc-foam" x="41" y="16" width="6" height="1"/>
+                <rect class="sc-sand" x="0" y="19" width="48" height="5"/>
+                <rect class="sc-sand-hi" x="0" y="19" width="48" height="1"/>
+                <rect class="sc-sand-dot" x="4" y="21" width="1" height="1"/><rect class="sc-sand-dot" x="14" y="22" width="1" height="1"/><rect class="sc-sand-dot" x="43" y="21" width="1" height="1"/>
+              </g>
+              <g class="scene-baja">
+                <rect class="s-ray" x="39" y="1" width="2" height="1"/><rect class="s-ray" x="39" y="8" width="2" height="1"/><rect class="s-ray" x="35" y="4" width="1" height="2"/><rect class="s-ray" x="44" y="4" width="1" height="2"/>
+                <rect class="s-rim" x="38" y="2" width="4" height="1"/><rect class="s-rim" x="37" y="3" width="6" height="4"/><rect class="s-rim" x="38" y="7" width="4" height="1"/>
+                <rect class="s-fill" x="38" y="3" width="4" height="4"/><rect class="s-hi" x="38" y="3" width="2" height="2"/>
+                <rect class="sc-glint" x="37" y="12" width="5" height="1"/><rect class="sc-glint" x="38" y="14" width="3" height="1"/>
+              </g>
+              <g class="scene-media">
+                <rect class="s-fill" x="39" y="2" width="3" height="3"/><rect class="s-hi" x="40" y="2" width="1" height="1"/>
+                <rect class="c-shd" x="26" y="3" width="8" height="1"/><rect class="c-shd" x="23" y="4" width="15" height="3"/><rect class="c-shd" x="25" y="7" width="12" height="1"/>
+                <rect class="c-mid" x="26" y="4" width="9" height="1"/><rect class="c-mid" x="24" y="5" width="13" height="2"/>
+                <rect class="c-hi" x="27" y="4" width="5" height="1"/><rect class="c-hi" x="25" y="5" width="4" height="1"/>
+                <g class="scene-drops-a"><rect class="c-drop" x="25" y="9" width="1" height="2"/><rect class="c-drop" x="31" y="10" width="1" height="2"/><rect class="c-drop" x="36" y="9" width="1" height="2"/></g>
+                <g class="scene-drops-b"><rect class="c-drop" x="28" y="12" width="1" height="2"/><rect class="c-drop" x="34" y="12" width="1" height="2"/></g>
+              </g>
+              <g class="scene-alta">
+                <rect class="c-dark" x="20" y="1" width="16" height="1"/><rect class="c-dark" x="17" y="2" width="27" height="3"/><rect class="c-dark" x="16" y="5" width="29" height="3"/><rect class="c-dark" x="19" y="8" width="24" height="1"/>
+                <rect class="c-mid" x="20" y="2" width="16" height="2"/><rect class="c-mid" x="18" y="4" width="25" height="3"/>
+                <rect class="c-hi" x="21" y="2" width="7" height="1"/><rect class="c-hi" x="32" y="3" width="6" height="1"/>
+                <rect class="c-bolt" x="31" y="8" width="2" height="1"/><rect class="c-bolt" x="30" y="9" width="2" height="1"/><rect class="c-bolt" x="31" y="10" width="1" height="2"/>
+                <g class="scene-drops-a"><rect class="c-drop" x="19" y="10" width="1" height="2"/><rect class="c-drop" x="25" y="11" width="1" height="2"/><rect class="c-drop" x="35" y="10" width="1" height="2"/><rect class="c-drop" x="41" y="11" width="1" height="2"/></g>
+                <g class="scene-drops-b"><rect class="c-drop" x="22" y="13" width="1" height="2"/><rect class="c-drop" x="28" y="13" width="1" height="2"/><rect class="c-drop" x="38" y="13" width="1" height="2"/></g>
+              </g>
+              <g class="scene-baula">
+                <rect class="sc-star" x="19" y="2" width="1" height="1"/><rect class="sc-star" x="28" y="3" width="1" height="1"/><rect class="sc-star" x="33" y="2" width="1" height="1"/>
+                <rect class="sc-track" x="34" y="20" width="1" height="1"/><rect class="sc-track" x="36" y="19" width="1" height="1"/><rect class="sc-track" x="38" y="21" width="1" height="1"/><rect class="sc-track" x="40" y="19" width="1" height="1"/>
+                <g class="scene-turtle-body">
+                  <rect class="tb-skin" x="22" y="19" width="2" height="2"/><rect class="tb-eye" x="22" y="19" width="1" height="1"/>
+                  <rect class="tb-skin" x="25" y="17" width="3" height="1"/><rect class="tb-skin" x="25" y="22" width="3" height="1"/><rect class="tb-skin" x="32" y="18" width="2" height="1"/><rect class="tb-skin" x="32" y="21" width="2" height="1"/>
+                  <rect class="tb-rim" x="24" y="18" width="8" height="4"/><rect class="tb-shell" x="25" y="19" width="6" height="2"/>
+                  <rect class="tb-ridge" x="26" y="19" width="1" height="1"/><rect class="tb-ridge" x="28" y="19" width="1" height="1"/><rect class="tb-ridge" x="30" y="19" width="1" height="1"/><rect class="tb-ridge" x="27" y="20" width="1" height="1"/><rect class="tb-ridge" x="29" y="20" width="1" height="1"/>
+                </g>
+              </g>
+              <g class="scene-verde">
+                <rect class="s-hi" x="29" y="2" width="3" height="1"/><rect class="s-hi" x="28" y="3" width="2" height="2"/><rect class="s-hi" x="29" y="5" width="3" height="1"/>
+                <rect class="sc-track" x="33" y="21" width="1" height="1"/><rect class="sc-track" x="35" y="20" width="1" height="1"/><rect class="sc-track" x="37" y="21" width="1" height="1"/>
+                <g class="scene-turtle-body">
+                  <rect class="tv-skin" x="23" y="20" width="2" height="2"/><rect class="tv-eye" x="23" y="20" width="1" height="1"/>
+                  <rect class="tv-skin" x="26" y="18" width="2" height="1"/><rect class="tv-skin" x="26" y="22" width="2" height="1"/><rect class="tv-skin" x="31" y="19" width="2" height="1"/><rect class="tv-skin" x="31" y="21" width="2" height="1"/>
+                  <rect class="tv-rim" x="25" y="19" width="6" height="3"/><rect class="tv-shell" x="26" y="20" width="4" height="1"/><rect class="tv-ridge" x="27" y="19" width="2" height="2"/>
+                </g>
+              </g>
+              <g class="scene-nacimientos">
+                <rect class="sc-sand-dot" x="35" y="21" width="5" height="2"/><rect class="sc-sand-dot" x="36" y="20" width="3" height="1"/>
+                <rect class="sc-track" x="29" y="20" width="1" height="1"/><rect class="sc-track" x="32" y="21" width="1" height="1"/><rect class="sc-track" x="25" y="19" width="1" height="1"/>
+                <g class="scene-hatch-run">
+                  <rect class="tv-skin" x="21" y="18" width="1" height="1"/><rect class="tv-rim" x="22" y="18" width="2" height="2"/><rect class="tv-shell" x="22" y="18" width="1" height="1"/>
+                  <rect class="tv-skin" x="27" y="19" width="1" height="1"/><rect class="tv-rim" x="28" y="19" width="2" height="2"/><rect class="tv-shell" x="28" y="19" width="1" height="1"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="season-readout">
+            <div class="season-readout-top">
+              <h3 class="season-readout-title" data-season-month>Septiembre</h3>
+              <span class="season-now" data-season-badge-now hidden>Mes actual</span>
+            </div>
+            <div class="season-meta">
+              <span class="season-tag" data-season-rain-label data-rain="baja">Menos lluvia (IMN)</span>
+              <span class="season-tag is-wildlife" data-season-turtle-label data-turtle="verde">Tortuga verde (SINAC)</span>
+            </div>
+            <p class="season-summary" data-season-summary>Segundo descenso marcado de lluvias del IMN en el Caribe, coincidiendo con el pico de tortuga verde.</p>
+            <p class="season-tip" data-season-tip>Observación nocturna solo con guía oficial certificado del SINAC, sin flash ni luz blanca.</p>
+          </div>
+        </div>
+
+        <div class="season-legend" aria-hidden="true">
+          <span>
+            <svg class="px-svg px-sun" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges"><g class="px-rays-a"><rect class="s-ray" x="7" y="1" width="2" height="2"/><rect class="s-ray" x="7" y="13" width="2" height="2"/><rect class="s-ray" x="1" y="7" width="2" height="2"/><rect class="s-ray" x="13" y="7" width="2" height="2"/></g><g class="px-rays-b"><rect class="s-ray" x="3" y="3" width="2" height="2"/><rect class="s-ray" x="11" y="3" width="2" height="2"/><rect class="s-ray" x="3" y="11" width="2" height="2"/><rect class="s-ray" x="11" y="11" width="2" height="2"/></g><g class="px-core"><rect class="s-rim" x="6" y="4" width="4" height="1"/><rect class="s-rim" x="5" y="5" width="6" height="1"/><rect class="s-rim" x="4" y="6" width="8" height="4"/><rect class="s-rim" x="5" y="10" width="6" height="1"/><rect class="s-rim" x="6" y="11" width="4" height="1"/><rect class="s-fill" x="6" y="5" width="4" height="1"/><rect class="s-fill" x="5" y="6" width="6" height="4"/><rect class="s-fill" x="6" y="10" width="4" height="1"/><rect class="s-hi" x="6" y="6" width="2" height="1"/></g></svg>
+            Menos lluvia (IMN)
+          </span>
+          <span>
+            <svg class="px-svg px-shower" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges"><g class="px-cloud"><rect class="c-shd" x="6" y="2" width="4" height="1"/><rect class="c-shd" x="4" y="3" width="8" height="1"/><rect class="c-shd" x="2" y="4" width="12" height="2"/><rect class="c-shd" x="1" y="6" width="14" height="3"/><rect class="c-shd" x="2" y="9" width="12" height="1"/><rect class="c-mid" x="6" y="3" width="4" height="1"/><rect class="c-mid" x="4" y="4" width="8" height="1"/><rect class="c-mid" x="3" y="5" width="10" height="1"/><rect class="c-mid" x="2" y="6" width="12" height="2"/><rect class="c-mid" x="3" y="8" width="10" height="1"/><rect class="c-hi" x="6" y="3" width="3" height="1"/><rect class="c-hi" x="5" y="4" width="4" height="1"/></g><g class="px-drops-a"><rect class="c-drop" x="4" y="11" width="1" height="2"/><rect class="c-drop" x="10" y="11" width="1" height="2"/></g><g class="px-drops-b"><rect class="c-drop" x="7" y="13" width="1" height="2"/><rect class="c-drop" x="12" y="13" width="1" height="2"/></g></svg>
+            Chubascos
+          </span>
+          <span>
+            <svg class="px-svg px-storm" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges"><g class="px-cloud"><rect class="c-dark" x="5" y="1" width="5" height="1"/><rect class="c-dark" x="3" y="2" width="9" height="1"/><rect class="c-dark" x="2" y="3" width="12" height="2"/><rect class="c-dark" x="1" y="5" width="14" height="3"/><rect class="c-dark" x="2" y="8" width="12" height="1"/><rect class="c-mid" x="5" y="2" width="5" height="1"/><rect class="c-mid" x="4" y="3" width="8" height="1"/><rect class="c-mid" x="2" y="4" width="12" height="3"/></g><g class="px-spark"><rect class="c-bolt" x="8" y="8" width="2" height="1"/><rect class="c-bolt" x="7" y="9" width="2" height="1"/><rect class="c-bolt" x="8" y="10" width="2" height="1"/><rect class="c-bolt" x="7" y="11" width="1" height="2"/></g><g class="px-drops-a"><rect class="c-drop" x="3" y="10" width="1" height="2"/><rect class="c-drop" x="12" y="10" width="1" height="2"/></g><g class="px-drops-b"><rect class="c-drop" x="5" y="12" width="1" height="2"/><rect class="c-drop" x="10" y="13" width="1" height="2"/></g></svg>
+            Lluvia alta
+          </span>
+          <span data-turtle="verde">
+            <svg class="px-svg px-turtle" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges"><g class="px-flippers"><rect class="t-skin" x="2" y="4" width="2" height="2"/><rect class="t-skin" x="1" y="5" width="2" height="2"/><rect class="t-skin" x="12" y="4" width="2" height="2"/><rect class="t-skin" x="13" y="5" width="2" height="2"/><rect class="t-skin" x="3" y="11" width="2" height="2"/><rect class="t-skin" x="11" y="11" width="2" height="2"/></g><rect class="t-skin" x="7" y="1" width="2" height="3"/><rect class="t-skin" x="6" y="2" width="4" height="1"/><rect class="t-skin" x="7" y="12" width="2" height="2"/><rect class="t-rim" x="5" y="4" width="6" height="1"/><rect class="t-rim" x="4" y="5" width="8" height="6"/><rect class="t-rim" x="5" y="11" width="6" height="1"/><rect class="t-shell" x="5" y="5" width="6" height="6"/><rect class="t-ridge" x="7" y="5" width="2" height="6"/></svg>
+            Anidación SINAC
+          </span>
+          <span data-turtle="nacimientos">
+            <svg class="px-svg px-hatchling" viewBox="0 0 16 16" width="16" height="16" shape-rendering="crispEdges"><g class="px-wave"><rect class="h-sea" x="0" y="0" width="16" height="3"/><rect class="h-foam" x="0" y="3" width="4" height="1"/><rect class="h-foam" x="5" y="3" width="5" height="1"/><rect class="h-foam" x="11" y="3" width="5" height="1"/></g><g class="px-hatch"><rect class="t-skin" x="7" y="6" width="2" height="1"/><rect class="t-skin" x="4" y="7" width="2" height="2"/><rect class="t-skin" x="10" y="7" width="2" height="2"/><rect class="t-rim" x="6" y="7" width="4" height="4"/><rect class="t-shell" x="7" y="8" width="2" height="2"/></g><rect class="h-track" x="5" y="13" width="1" height="1"/><rect class="h-track" x="10" y="13" width="1" height="1"/></svg>
+            Eclosiones
+          </span>
+        </div>
+
+        <details class="season-details">
+          <summary>Mes a mes y fuentes IMN / SINAC <svg class="icon summary-icon" width="20" height="20" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <div class="season-notes">
+            <p><strong>Febrero y marzo, y septiembre y octubre:</strong> los dos descensos relativos de lluvia según los registros climáticos del Instituto Meteorológico Nacional (IMN).</p>
+            <p><strong>Julio, noviembre y diciembre:</strong> meses de mayor precipitación en la costa Caribe por vientos alisios y empujes fríos del norte.</p>
+            <p><strong>Marzo a julio (baula) y julio a octubre (verde):</strong> temporadas de desove en Tortuguero y Gandoca-Manzanillo reportadas por el SINAC, con nacimientos hasta mediados de diciembre. El ingreso nocturno solo se permite con guía oficial certificado y sin flash ni linternas de luz blanca.</p>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -295,6 +744,7 @@
               <div class="map-info-actions">
                 <button class="origin-action" type="button" data-map-set-origin>Salir desde aquí</button>
                 <button class="origin-action" type="button" data-map-open-note data-note-key="mark-01" data-note-title="Cahuita">Abrir nota</button>
+                <button class="origin-action" type="button" data-map-annotate data-notebook-toggle data-nb-kind="stops" data-nb-id="cahuita" data-nb-label="Cahuita" data-nb-detail="Caribe Sur por la 36 y 256" data-nb-idle="Anotar parada" data-nb-saved="Parada anotada" aria-pressed="false">Anotar parada</button>
               </div>
             </div>
           </div>
@@ -402,12 +852,40 @@
               <input id="race-scrub" type="range" min="0" max="240" step="1" value="0" aria-label="Minuto de la carrera">
             </div>
           </div>
-          <details class="method" id="notas-ruta">
-            <summary>Cómo se calculan los tiempos <svg class="icon summary-icon" width="20" height="20" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-            <div class="methods">
-              <p>Cada fila avanza según el tiempo estimado en buseta, auto, lancha o sendero desde la salida elegida. Al cambiar el origen se recalculan los tramos sin guardar tu ubicación. Promedios de referencia sujetos a lluvia, marea y tránsito. Cartografía base de OpenStreetMap (ODbL) y Natural Earth.</p>
-            </div>
-          </details>
+          <div class="race-drawers">
+            <details class="method" id="notas-ruta">
+              <summary>Cómo se calculan los tiempos <svg class="icon summary-icon" width="20" height="20" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <div class="methods">
+                <p>Cada fila avanza según el tiempo estimado en buseta, auto, lancha o sendero desde la salida elegida. Al cambiar el origen se recalculan los tramos sin guardar tu ubicación. Promedios de referencia sujetos a lluvia, marea y tránsito. Cartografía base de OpenStreetMap (ODbL) y Natural Earth.</p>
+              </div>
+            </details>
+            <details class="method" id="tarifas-bus">
+              <summary>Busetas y tarifas oficiales <svg class="icon summary-icon" width="20" height="20" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <div class="methods">
+                <table class="bus-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Tramo</th>
+                      <th scope="col">Operador</th>
+                      <th scope="col">Frecuencia</th>
+                      <th scope="col">Tarifa</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>San José a Limón</td><td class="bus-op">Grupo Caribeños, Ruta 703</td><td class="bus-freq">Cada ~1 h (5:00 a 19:30)</td><td class="bus-fare">₡4.270</td></tr>
+                    <tr><td>San José a Cahuita</td><td class="bus-op">MEPE, Atlántico Norte</td><td class="bus-freq">6:00, 8:00, 10:00, 14:00, 16:00</td><td class="bus-fare">₡6.390</td></tr>
+                    <tr><td>San José a Puerto Viejo</td><td class="bus-op">MEPE, Atlántico Norte</td><td class="bus-freq">6:00, 8:00, 10:00, 14:00, 16:00</td><td class="bus-fare">₡7.440</td></tr>
+                    <tr><td>San José a Sixaola</td><td class="bus-op">MEPE, vía Cahuita y Bribri</td><td class="bus-freq">5 salidas diarias</td><td class="bus-fare">₡9.130</td></tr>
+                    <tr><td>Limón a Cahuita</td><td class="bus-op">MEPE, Ruta 36</td><td class="bus-freq">Cada ~1 h (5:30 a 19:30)</td><td class="bus-fare">₡1.660</td></tr>
+                    <tr><td>Limón a Puerto Viejo</td><td class="bus-op">MEPE, Ruta 36</td><td class="bus-freq">Cada ~1 h (5:30 a 19:30)</td><td class="bus-fare">₡2.460</td></tr>
+                    <tr><td>Limón a Manzanillo</td><td class="bus-op">MEPE, Ruta 36</td><td class="bus-freq">Conexión Caribe Sur</td><td class="bus-fare">₡3.360</td></tr>
+                    <tr><td>La Pavona a Tortuguero</td><td class="bus-op">Lancha colectiva (enlace Cariari)</td><td class="bus-freq">7:00, 9:15, 11:15, 12:45, 15:15, 16:15</td><td class="bus-fare">₡6.000</td></tr>
+                  </tbody>
+                </table>
+                <p>Tarifas reguladas por ARESEP verificadas al 16 de diciembre de 2026 en Autotransportes MEPE (mepecr.com) y Grupo Caribeños Ruta 703 (vía Turrialba ₡4.860), más lancha colectiva en La Pavona (₡10.000 ida y vuelta). Confirma horarios en boletería.</p>
+              </div>
+            </details>
+          </div>
         </div>
       </div>
     </section>
@@ -631,13 +1109,24 @@
               <button role="tab" id="field-tab-stays" aria-selected="true" aria-controls="directorio-hospedajes" tabindex="0">Hospedajes</button>
               <button role="tab" id="field-tab-food" aria-selected="false" aria-controls="directorio-comida" tabindex="-1">Dónde comer</button>
             </div>
+            <button class="field-notebook text-button" type="button" data-notebook-open aria-haspopup="dialog">
+              <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-book"/></svg>
+              <span>Tu cuaderno</span>
+              <span class="mono" data-notebook-count>(0)</span>
+            </button>
           </div>
           <div class="field-panels" data-field-panels>
         <div id="directorio-hospedajes" role="tabpanel" aria-labelledby="field-tab-stays" data-stays>
           <div class="stays-head">
             <div>
-              <h3 data-stays-title>Hospedajes en Puerto Viejo</h3>
-              <p class="stays-lead" data-stays-lead>Referencia curada en Puerto Viejo (USD por noche). Limón centro y Cahuita se sumarán pronto.</p>
+              <h3 data-stays-title>Hospedajes en Limón centro</h3>
+              <p class="stays-lead" data-stays-lead>Directorio curado en USD por noche para Limón centro, Cahuita y Puerto Viejo. Rango orientativo; confirma la tarifa final en cada sitio oficial.</p>
+              <div class="field-zones" role="group" aria-label="Zona de hospedajes">
+                <span class="mono">Zona</span>
+                <button type="button" data-stays-zone="limon" aria-pressed="true">Limón centro</button>
+                <button type="button" data-stays-zone="cahuita" aria-pressed="false">Cahuita</button>
+                <button type="button" data-stays-zone="puerto" aria-pressed="false">Puerto Viejo</button>
+              </div>
             </div>
             <div class="stays-controls">
               <div class="stays-tabs choices" role="group" aria-label="Filtrar hospedajes por tipo">
@@ -650,65 +1139,33 @@
               <label class="stays-family"><input type="checkbox" data-stays-family><span>Apto para familias</span></label>
             </div>
           </div>
-          <p class="stays-meta" data-stays-count aria-live="polite">4 cabañas en Puerto Viejo, tarifas de referencia por noche en USD.</p>
+          <p class="stays-meta" data-stays-count aria-live="polite">2 cabañas en Limón centro, tarifas de referencia por noche en USD.</p>
           <ul class="stays-list" data-stays-list>
             <li class="stay-row">
               <div class="stay-main">
-                <div class="stay-top"><span class="stay-name">Cabinas Talamanca</span><span class="stay-zone">Camino a Cocles / Salsa Brava</span></div>
-                <p class="stay-summary">Cabinas tradicionales sencillas, funcionales y bien ubicadas para quienes buscan privacidad básica a precio accesible.</p>
-                <p class="stay-highlights">Privacidad económica, distancia caminable al centro y la playa.</p>
+                <div class="stay-top"><span class="stay-name">Cabinas Roca Mar</span><span class="stay-zone">Playa Bonita, Limón</span></div>
+                <p class="stay-summary">Cabinas y habitaciones independientes cerca de Playa Bonita con opciones de cocina compartida.</p>
+                <p class="stay-highlights">Cerca de Playa Bonita, cocina compartida, tarifa económica.</p>
               </div>
               <div class="stay-side">
-                <p class="stay-price"><strong>$45–$75</strong> <span>USD / noche</span></p>
-                <p class="stay-rating" aria-label="Calificación 4.1 de 5 en Google Maps con 189 reseñas">4.1 / 5 (189)</p>
+                <p class="stay-price"><strong>$45–$70</strong> <span>USD / noche</span></p>
                 <div class="stay-links">
-                  <a href="http://www.cabinastalamanca.com/" target="_blank" rel="noopener noreferrer">Sitio oficial<span class="sr"> de Cabinas Talamanca</span></a>
-                  <a href="https://www.google.com/maps/place/?q=place_id:ChIJl6qq6gxQpo8RBAXZjCg4wxQ" target="_blank" rel="noopener noreferrer">Google Maps<span class="sr"> de Cabinas Talamanca</span></a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Roca+Mar+Playa+Bonita+Lim%C3%B3n+Costa+Rica" target="_blank" rel="noopener noreferrer">Google Maps<span class="sr"> de Cabinas Roca Mar</span></a>
+                  <button class="text-button" type="button" data-notebook-toggle data-nb-kind="stays" data-nb-id="roca-mar-playa-bonita" data-nb-label="Cabinas Roca Mar" data-nb-detail="Limón centro, $45–$70 USD/noche" aria-pressed="false">Anotar</button>
                 </div>
               </div>
             </li>
             <li class="stay-row">
               <div class="stay-main">
-                <div class="stay-top"><span class="stay-name">Caribe Town Bungalows &amp; Suites</span><span class="stay-zone">Playa Cocles</span></div>
-                <p class="stay-summary">Cabañas rústicas con comodidades boutique en jardines tropicales donde es frecuente observar perezosos, tucanes y monos.</p>
-                <p class="stay-highlights">Piscina de agua salada, terraza con hamacas, avistamiento de fauna, cerca de Playa Cocles.</p>
+                <div class="stay-top"><span class="stay-name">Hotel Playa Westfalia</span><span class="stay-zone">Playa Westfalia, 7 km al sur de Limón por Ruta 36</span></div>
+                <p class="stay-summary">Alojamiento frente a Playa Westfalia al sur de la ciudad, con piscina, jardín costero y desayuno incluido.</p>
+                <p class="stay-highlights">Frente a la playa, piscina, desayuno incluido.</p>
               </div>
               <div class="stay-side">
-                <p class="stay-price"><strong>$95–$160</strong> <span>USD / noche</span></p>
-                <p class="stay-rating" aria-label="Calificación 4.8 de 5 en Google Maps con 304 reseñas">4.8 / 5 (304)</p>
+                <p class="stay-price"><strong>$67–$95</strong> <span>USD / noche</span></p>
                 <div class="stay-links">
-                  <a href="http://www.caribetown.com/" target="_blank" rel="noopener noreferrer">Sitio oficial<span class="sr"> de Caribe Town Bungalows &amp; Suites</span></a>
-                  <a href="https://www.google.com/maps/place/?q=place_id:ChIJX63RkVZFpo8RuYllZHZNSeA" target="_blank" rel="noopener noreferrer">Google Maps<span class="sr"> de Caribe Town Bungalows &amp; Suites</span></a>
-                </div>
-              </div>
-            </li>
-            <li class="stay-row">
-              <div class="stay-main">
-                <div class="stay-top"><span class="stay-name">Finca Chica</span><span class="stay-zone">Playa Cocles</span></div>
-                <p class="stay-summary">Cabañas y bungalows privados rodeados de selva, equipados con cocineta y Wi-Fi para estancias independientes.</p>
-                <p class="stay-highlights">Cocineta equipada, entorno selvático tranquilo, cerca de Playa Cocles.</p>
-              </div>
-              <div class="stay-side">
-                <p class="stay-price"><strong>$100–$155</strong> <span>USD / noche</span></p>
-                <p class="stay-rating" aria-label="Calificación 4.8 de 5 en Google Maps con 162 reseñas">4.8 / 5 (162)</p>
-                <div class="stay-links">
-                  <a href="https://www.fincachica.com/" target="_blank" rel="noopener noreferrer">Sitio oficial<span class="sr"> de Finca Chica</span></a>
-                  <a href="https://www.google.com/maps/place/?q=place_id:ChIJC7adlFRFpo8RbSEMva5OW9k" target="_blank" rel="noopener noreferrer">Google Maps<span class="sr"> de Finca Chica</span></a>
-                </div>
-              </div>
-            </li>
-            <li class="stay-row">
-              <div class="stay-main">
-                <div class="stay-top"><span class="stay-name">Bungalows Punta Uva</span><span class="stay-zone">Punta Uva</span></div>
-                <p class="stay-summary">Bungalows amplios de estilo caribeño en Punta Uva con piscina, jacuzzis y cocina equipada cerca de aguas calmas.</p>
-                <p class="stay-highlights">Bungalows de 2 a 3 dormitorios disponibles, piscina y jacuzzis, cercanía a Playa Punta Uva.</p>
-              </div>
-              <div class="stay-side">
-                <p class="stay-price"><strong>$140–$260</strong> <span>USD / noche</span></p>
-                <p class="stay-rating" aria-label="Calificación 4.4 de 5 en Google Maps con 129 reseñas">4.4 / 5 (129)</p>
-                <div class="stay-links">
-                  <a href="https://bungalowspuntauva.com/" target="_blank" rel="noopener noreferrer">Sitio oficial<span class="sr"> de Bungalows Punta Uva</span></a>
-                  <a href="https://www.google.com/maps/place/?q=place_id:ChIJjf0nqeVFpo8RIN4hmhMaQN0" target="_blank" rel="noopener noreferrer">Google Maps<span class="sr"> de Bungalows Punta Uva</span></a>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Playa+Westfalia+Lim%C3%B3n+Costa+Rica" target="_blank" rel="noopener noreferrer">Google Maps<span class="sr"> de Hotel Playa Westfalia</span></a>
+                  <button class="text-button" type="button" data-notebook-toggle data-nb-kind="stays" data-nb-id="hotel-playa-westfalia" data-nb-label="Hotel Playa Westfalia" data-nb-detail="Limón centro, $67–$95 USD/noche" aria-pressed="false">Anotar</button>
                 </div>
               </div>
             </li>
@@ -717,7 +1174,7 @@
             <summary>Temporadas y verificación de datos <svg class="icon summary-icon" width="20" height="20" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
             <div class="stays-notes" data-stays-notes>
               <p>Temporada baja: mayo, junio y noviembre. Temporada alta: diciembre a abril, septiembre y octubre.</p>
-              <p>Datos verificados en Google Maps el 15 de diciembre de 2026. Los montos en USD son rangos aproximados por noche y cambian según temporada y disponibilidad; confirma la tarifa final en cada sitio oficial.</p>
+              <p>Puerto Viejo verificado en Google Maps y sitios oficiales el 15 de diciembre de 2026; Limón centro y Cahuita verificados con sitios oficiales, Visit Costa Rica y motores de reserva el 16 de diciembre de 2026. Confirma la tarifa final antes de reservar.</p>
             </div>
           </details>
         </div>
@@ -815,22 +1272,30 @@
               <button role="tab" id="cta-tab-bici" aria-selected="false" aria-controls="cta-install-panel" tabindex="-1">En bici</button>
             </div>
             <div role="tabpanel" id="cta-install-panel" aria-labelledby="cta-tab-bus">
-              <button class="a-cmd copy" type="button" data-copy="buseta 36: Muelle de Limón a Cahuita, 40 min, ₡1.200">
-                <code><span class="ps" aria-hidden="true">&gt; </span><span data-note>buseta 36: Muelle de Limón a Cahuita, 40 min, ₡1.200</span></code>
+              <button class="a-cmd copy" type="button" data-copy="buseta 36: Limón a Cahuita (MEPE), 40 min, ₡1.660">
+                <code><span class="ps" aria-hidden="true">&gt; </span><span data-note>buseta 36: Limón a Cahuita (MEPE), 40 min, ₡1.660</span></code>
                 <span class="copy-action"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-word">Copiar</span></span>
               </button>
             </div>
             <div class="install-notes">
-              <p>Cópiala en tu cuaderno antes de salir.</p>
+              <p>Cópiala o ármala en <button class="text-button" type="button" data-notebook-open>Tu cuaderno</button>.</p>
               <p>Los horarios cambian en temporada de lluvias. <button class="text-button" type="button" data-dialog="notas">Notas de ruta</button></p>
             </div>
           </div>
         </div>
       </div>
       <div class="a-jetty a-flot">
-        <img class="jetty-art" src="/assets/art/jetty.png" alt="" width="1440" height="240">
-        <img class="jetty-art jetty-lit" src="/assets/art/jetty-lit.png" alt="" width="1440" height="240">
-        <button class="jetty-action" type="button" aria-pressed="false" aria-label="Encender las luces del muelle" title="Encender las luces del muelle"></button>
+        <img class="jetty-art" src="/assets/art/jetty.png" alt="Panorama en pixel art de Puerto Limón: grúa del muelle, edificio Black Star Line, Kiosco del Parque Vargas, muelle e Isla Uvita" width="1440" height="288">
+        <img class="jetty-art jetty-lit" src="/assets/art/jetty-lit.png" alt="" width="1440" height="288">
+        <canvas class="jetty-canvas" width="480" height="96" aria-hidden="true"></canvas>
+        <div class="jetty-bar wrap">
+          <span class="jetty-caption" data-jetty-caption aria-live="polite">Puerto Limón, toca un hito o el mar</span>
+          <div class="jetty-controls" role="group" aria-label="Controles del puerto de Limón">
+            <button class="jetty-btn jetty-action" type="button" data-jetty-toggle="lights" aria-pressed="false">Luces</button>
+            <button class="jetty-btn" type="button" data-jetty-toggle="beacon" aria-pressed="true">Faro</button>
+            <button class="jetty-btn" type="button" data-jetty-toggle="crane" aria-pressed="false">Grúa</button>
+          </div>
+        </div>
       </div>
     </section>
 

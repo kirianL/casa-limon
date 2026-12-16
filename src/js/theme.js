@@ -1,4 +1,5 @@
 import { $ } from "./helpers.js";
+import { t } from "./i18n.js";
 
 const KEY = "casa-limon-theme";
 
@@ -36,7 +37,12 @@ export function initTheme() {
     root.dataset.theme = theme;
     const dark = theme === "dark";
     button.setAttribute("aria-pressed", String(dark));
-    button.setAttribute("aria-label", dark ? "Activar modo claro" : "Activar modo oscuro");
+    button.setAttribute(
+      "aria-label",
+      dark
+        ? t("Activar modo claro", "Switch to light mode")
+        : t("Activar modo oscuro", "Switch to dark mode")
+    );
     metas.forEach((m) => {
       m.setAttribute("content", "#164a2b");
     });

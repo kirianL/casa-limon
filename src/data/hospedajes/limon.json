@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_metadata": {
+    "title": "Directorio curado de hospedajes en Limón centro, Piuta y Playa Bonita",
+    "destination": "Limón centro",
+    "canton": "Limón",
+    "province": "Limón",
+    "country": "Costa Rica",
+    "language": "es",
+    "last_verified_date": "2026-12-16",
+    "verification_source": "Sitios oficiales, Visit Costa Rica (ICT), Google Maps, Kayak y Booking",
+    "currency": "USD",
+    "notes": "En Limón centro y Playa Bonita predominan hoteles urbanos y cabinas frente al mar sobre los hostales de litera compartida."
+  },
+  "summary": {
+    "total_listings": 8,
+    "counts_by_category": {
+      "hostel": 0,
+      "casa_villa": 2,
+      "cabana_bungalow": 2,
+      "hotel": 4
+    },
+    "overall_price_range_usd": {
+      "min": 35,
+      "max": 150
+    }
+  },
+  "listings": [
+    {
+      "id": "hotel-acon",
+      "name": "Hotel Acón",
+      "category": "casa_villa",
+      "category_label_es": "Cuarto urbano",
+      "price_tier": "budget",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 35,
+        "max": 60
+      },
+      "location": { "zone": "Avenida 3 y Calle 3, Limón centro" },
+      "reputation": null,
+      "links": {
+        "official_website": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Hotel+Acon+Lim%C3%B3n+Costa+Rica"
+      },
+      "profile": {
+        "summary_es": "Alojamiento céntrico tradicional cerca del mercado y las terminales de buses, listado en Visit Costa Rica.",
+        "highlights": ["En pleno centro", "Aire acondicionado", "Tarifa económica"],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "hotel-la-cueva-limon",
+      "name": "Hotel La Cueva de Limón",
+      "category": "casa_villa",
+      "category_label_es": "Alojamiento privado",
+      "price_tier": "mid",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 115,
+        "max": 140
+      },
+      "location": { "zone": "500 m oeste de Playa Piuta, Limón" },
+      "reputation": null,
+      "links": {
+        "official_website": "https://hotellacuevadelimoncr.com/",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Hotel+La+Cueva+de+Lim%C3%B3n+Costa+Rica"
+      },
+      "profile": {
+        "summary_es": "Alojamiento estilo boutique junto a Playa Piuta con piscinas al aire libre, acceso costero y parqueo.",
+        "highlights": ["Sitio oficial directo", "Piscinas al aire libre", "Cerca de Playa Piuta"],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "roca-mar-playa-bonita",
+      "name": "Cabinas Roca Mar",
+      "category": "cabana_bungalow",
+      "category_label_es": "Cabinas",
+      "price_tier": "budget",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 45,
+        "max": 70
+      },
+      "location": { "zone": "Playa Bonita, Limón" },
+      "reputation": null,
+      "links": {
+        "official_website": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Roca+Mar+Playa+Bonita+Lim%C3%B3n+Costa+Rica"
+      },
+      "profile": {
+        "summary_es": "Cabinas y habitaciones independientes cerca de Playa Bonita con opciones de cocina compartida.",
+        "highlights": ["Cerca de Playa Bonita", "Cocina compartida", "Tarifa económica"],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "hotel-playa-westfalia",
+      "name": "Hotel Playa Westfalia",
+      "category": "cabana_bungalow",
+      "category_label_es": "Cabañas y cuartos",
+      "price_tier": "mid",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 67,
+        "max": 95
+      },
+      "location": { "zone": "Playa Westfalia, 7 km al sur de Limón por Ruta 36" },
+      "reputation": null,
+      "links": {
+        "official_website": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Hotel+Playa+Westfalia+Lim%C3%B3n+Costa+Rica"
+      },
+      "profile": {
+        "summary_es": "Alojamiento frente a Playa Westfalia al sur de la ciudad, con piscina, jardín costero y desayuno incluido.",
+        "highlights": ["Frente a la playa", "Piscina", "Desayuno incluido"],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "park-hotel-limon",
+      "name": "Park Hotel",
+      "category": "hotel",
+      "category_label_es": "Hotel",
+      "price_tier": "mid",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 60,
+        "max": 95
+      },
+      "location": { "zone": "Frente al malecón, Limón centro" },
+      "reputation": null,
+      "links": {
+        "official_website": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Park+Hotel+Puerto+Lim%C3%B3n+Costa+Rica"
+      },
+      "profile": {
+        "summary_es": "Hotel clásico frente al mar en el centro histórico de Puerto Limón, caminable desde el Parque Vargas y el muelle.",
+        "highlights": ["Vista al Caribe", "Centro histórico", "Desayuno incluido"],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "hotel-playa-bonita",
+      "name": "Hotel Playa Bonita",
+      "category": "hotel",
+      "category_label_es": "Hotel",
+      "price_tier": "mid",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 70,
+        "max": 120
+      },
+      "location": { "zone": "500 m al sur de Playa Bonita, Limón" },
+      "reputation": null,
+      "links": {
+        "official_website": "https://www.hotelplayabonita.com/",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Hotel+Playa+Bonita+Lim%C3%B3n+Costa+Rica"
+      },
+      "profile": {
+        "summary_es": "Hotel frente al mar con 52 habitaciones, piscina costera y el Restaurante Cocorí en la vía hacia Portete.",
+        "highlights": ["Sitio oficial directo", "Piscina frente al mar", "Incluye desayuno"],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "maribu-caribe",
+      "name": "Hotel Maribú Caribe",
+      "category": "hotel",
+      "category_label_es": "Hotel",
+      "price_tier": "mid",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 81,
+        "max": 130
+      },
+      "location": { "zone": "Carretera a Portete y Moín, Limón" },
+      "reputation": null,
+      "links": {
+        "official_website": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Hotel+Maribu+Caribe+Lim%C3%B3n+Costa+Rica"
+      },
+      "profile": {
+        "summary_es": "Hotel listado en Visit Costa Rica sobre una colina hacia Portete con bungalows, piscina y vista al océano.",
+        "highlights": ["Ficha Visit Costa Rica", "Piscina con vista al mar", "Jardines tropicales"],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "hotel-puerto-limon",
+      "name": "Hotel Puerto Limón",
+      "category": "hotel",
+      "category_label_es": "Hotel",
+      "price_tier": "high",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 90,
+        "max": 150
+      },
+      "location": { "zone": "Avenida 6, Limón centro" },
+      "reputation": null,
+      "links": {
+        "official_website": "https://www.hpl.cr/",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Hotel+Puerto+Lim%C3%B3n+Costa+Rica"
+      },
+      "profile": {
+        "summary_es": "Hotel urbano renovado en el centro de Limón con habitaciones familiares, habitaciones accesibles Ley 7600 y restaurante.",
+        "highlights": ["Sitio oficial hpl.cr", "Accesibilidad Ley 7600", "Aire acondicionado"],
+        "adults_only": false
+      }
+    }
+  ]
+}

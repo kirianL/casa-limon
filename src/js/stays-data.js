@@ -1,4 +1,8 @@
+import limon from "../data/hospedajes/limon.json" with { type: "json" };
+import cahuita from "../data/hospedajes/cahuita.json" with { type: "json" };
 import puertoViejo from "../data/hospedajes/puerto-viejo.json" with { type: "json" };
+import EN_DIR from "../data/en-directory.json" with { type: "json" };
+import { isEn, t } from "./i18n.js";
 
 export const CATEGORY_MAP = {
   hostel: "hostal",
@@ -8,46 +12,71 @@ export const CATEGORY_MAP = {
 };
 
 export const CATEGORY_LABELS = {
-  all: "Todos",
-  hostal: "Hostal",
-  casa: "Casa",
-  cabana: "Cabaña",
+  all: t("Todos", "All"),
+  hostal: t("Hostal", "Hostel"),
+  casa: t("Casa", "Guesthouse"),
+  cabana: t("Cabaña", "Cabina"),
   hotel: "Hotel",
 };
 
-export const CATEGORY_PLURALS = {
-  all: ["hospedaje", "hospedajes"],
-  hostal: ["hostal", "hostales"],
-  casa: ["casa o villa", "casas y villas"],
-  cabana: ["cabaña", "cabañas"],
-  hotel: ["hotel", "hoteles"],
+export const CATEGORY_PLURALS = isEn
+  ? {
+      all: ["stay", "stays"],
+      hostal: ["hostel", "hostels"],
+      casa: ["guesthouse", "guesthouses"],
+      cabana: ["cabina", "cabinas"],
+      hotel: ["hotel", "hotels"],
+    }
+  : {
+      all: ["hospedaje", "hospedajes"],
+      hostal: ["hostal", "hostales"],
+      casa: ["casa o cuarto", "casas y cuartos"],
+      cabana: ["cabaña", "cabañas"],
+      hotel: ["hotel", "hoteles"],
+    };
+
+export const STAY_PLACE_LABELS = {
+  limon: t("Limón centro", "Limón town"),
+  cahuita: "Cahuita",
+  puerto: "Puerto Viejo",
 };
 
 export const STAYS_BY_PLACE = {
+  limon,
+  cahuita,
   puerto: puertoViejo,
 };
 
-const BREAKDOWN_LABELS = {
-  dorm_bed: "Litera",
-  private_room: "Privada",
-  dorm_or_tent: "Litera o tienda",
-  private_or_studio: "Privada o estudio",
-};
+const BREAKDOWN_LABELS = isEn
+  ? {
+      dorm_bed: "Dorm bunk",
+      private_room: "Private",
+      dorm_or_tent: "Dorm or tent",
+      private_or_studio: "Private or studio",
+    }
+  : {
+      dorm_bed: "Litera",
+      private_room: "Privada",
+      dorm_or_tent: "Litera o tienda",
+      private_or_studio: "Privada o estudio",
+    };
 
-const KEEP_CAPS = /^(?:Wi-Fi|Playa\b|Puerto\b|Google\b|Limón\b|Cahuita\b)/;
+const KEEP_CAPS = /^(?:Wi-Fi|Playa\b|Puerto\b|Google\b|Limón\b|Cahuita\b|Sitio\b|Ficha\b|Aire\b|Accesibilidad\b|Ley\b|Law\b|Visit\b|Official\b|Direct\b|Beachfront\b)/;
+
+export function getStayCopy(item) {
+  const en = isEn ? EN_DIR.stays?.[item.id] : null;
+  return {
+    summary: en?.summary || item.profile?.summary_es || "",
+    highlights: en?.highlights || item.profile?.highlights || [],
+  };
+}
 
 export function getDatasetForPlace(placeKey) {
-  if (placeKey && STAYS_BY_PLACE[placeKey]) {
-    return {
-      dataset: STAYS_BY_PLACE[placeKey],
-      destinationKey: placeKey,
-      isFallback: false,
-    };
-  }
+  const key = placeKey && STAYS_BY_PLACE[placeKey] ? placeKey : "limon";
   return {
-    dataset: STAYS_BY_PLACE.puerto,
-    destinationKey: "puerto",
-    isFallback: true,
+    dataset: STAYS_BY_PLACE[key],
+    destinationKey: key,
+    isFallback: false,
   };
 }
 

@@ -1,4 +1,5 @@
 import { $, $$ } from "./helpers.js";
+import { isEn, t } from "./i18n.js";
 import { onIdle, preload } from "./media.js";
 import { setScrollLocked } from "./scroll.js";
 
@@ -6,16 +7,100 @@ const mark = (image, title, note) => `
   <div class="manual-mark"><img src="/assets/art/${image}.png" alt="" width="64" height="64"><strong>${title}</strong></div>
   <p>${note}</p>`;
 
-const DIALOGS = {
+const DIALOGS = isEn
+  ? {
+      creditos: {
+        title: "Credits and sources",
+        body: `
+      <p>Casa Limón is an original field guide to Costa Rica's Caribbean coast. This site reinterprets an editorial layout grammar without reusing proprietary copy, trademarks, custom fonts, or artwork from reference sites.</p>
+      <p>It has no affiliation with boat.dev or any cloud infrastructure company. Every piece of pixel art was coded specifically for this edition.</p>
+      <h3>Sources</h3>
+      <p>Map routes and estimated travel times draw from open OpenStreetMap (ODbL) and Natural Earth cartography.</p>
+      <p>Stay and food directories come from verifiable listings (Google Maps, ICT Caribbean Cultural Guide, Visit Costa Rica, CATCCAS, and official sites or menus). Live beach weather uses Open-Meteo Forecast and Marine models; climate windows cite IMN normals and SINAC sea turtle nesting seasons; bus fares come from ARESEP regulated tariffs for MEPE and Grupo Caribeños.</p>`,
+      },
+      aviso: {
+        title: "Editorial notice",
+        body: `
+      <p>This is an illustrated editorial edition. Route times, pricing models, and service notes are planning references, not bookings or commercial guarantees.</p>
+      <p>Respect protected parks, indigenous territories, and local communities. Ask before photographing people or stepping onto private trails.</p>
+      <p>Verify road conditions and coastal weather before departing. Heavy rains can shift schedules along Route 32 and local bus lines.</p>`,
+      },
+      licencias: {
+        title: "Licenses",
+        body: `
+      <h3>Typography</h3>
+      <ul>
+        <li>Bricolage Grotesque, SIL Open Font License 1.1.</li>
+        <li>Instrument Sans, SIL Open Font License 1.1.</li>
+        <li>IBM Plex Mono, SIL Open Font License 1.1.</li>
+        <li>Silkscreen, SIL Open Font License 1.1.</li>
+      </ul>
+      <p>Full font licenses live inside <code>docs/licenses/</code> in the repository.</p>
+      <h3>Art and cartography</h3>
+      <p>All pixel art is original and generated specifically for Casa Limón. Zero third-party proprietary assets are reused.</p>
+      <p>Caribbean corridor base geometry uses OpenStreetMap (ODbL) and Natural Earth open data.</p>`,
+      },
+      accesibilidad: {
+        title: "Accessibility",
+        body: `
+      <p>Built with semantic HTML, visible focus outlines, live region announcements, and meaningful alt descriptions. All tabs, dialogs, and filters work via keyboard.</p>
+      <p>Honors reduced motion preferences: the race, demo steps, pixel weather sprites, and harbor ripples pause or settle cleanly.</p>
+      <p>Route visuals have direct text equivalents in the timetable and notebook.</p>`,
+      },
+      notas: {
+        title: "Route notes",
+        body: `
+      <p>Race and field card times reflect averages from downtown Limón by bus or car. Route 36 links Limón southward to Cahuita along the coast; by bike, the coastal rail path runs up to Moín.</p>
+      <p>During rainy surges, landslides, high swell, or altered bus departures can occur. Confirm times directly at the terminal before leaving.</p>`,
+      },
+      edicion: {
+        title: "2026 Edition",
+        body: `
+      <p>Casa Limón, 2026 edition. An illustrated Costa Rican Caribbean field guide built from short notes, route maps, live surf checks, and real budget math.</p>
+      <p>Content is informational and editorial; this site does not sell stays or tour bookings.</p>`,
+      },
+      "mark-01": {
+        title: "Cahuita",
+        body: mark("mark-01", "Cahuita", "The reef sets the rhythm: walk the park early, watch where you step, and let the tide time your return. Budget 40 minutes by MEPE bus from Limón."),
+      },
+      "mark-02": {
+        title: "Puerto Viejo",
+        body: mark("mark-02", "Puerto Viejo", "Bright morning sun, rental bikes, and music that warms up after dusk. Pack water, a light long-sleeve shirt for sunset, and extra hours for Punta Uva."),
+      },
+      "mark-03": {
+        title: "Talamanca",
+        body: mark("mark-03", "Talamanca", "Mountains rise sharply behind the coast and heirloom cacao travels down in woven baskets. Rivers and foothill trails are best walked with local guides and permission."),
+      },
+      "mark-04": {
+        title: "Matina",
+        body: mark("mark-04", "Matina", "Fine cacao grown across generations. History moves slower than tour buses here: listen first and buy directly from local growers."),
+      },
+      "mark-05": {
+        title: "Tortuguero",
+        body: mark("mark-05", "Tortuguero", "No road reaches the village: arrive by river launch and leave with the canal schedule. Give your notebook patient hours and quiet beaches during nesting season."),
+      },
+      "mark-06": {
+        title: "Siquirres",
+        body: mark("mark-06", "Siquirres", "Rail lines, old stations, and the river bridge where Route 32 meets the coastal plains. Worth a slow coffee stop beside the tracks."),
+      },
+      "mark-07": {
+        title: "Moín",
+        body: mark("mark-07", "Moín", "Gantry cranes, containers, and river launches moving before dawn. A working harbor, best watched cleanly from the canal pier."),
+      },
+      "mark-08": {
+        title: "Bribri",
+        body: mark("mark-08", "Bribri", "Bribri indigenous territory. Enter with respect and permission; food, cacao, and stories are shared, not staged. Spend locally with community hosts."),
+      },
+    }
+  : {
   creditos: {
     title: "Créditos y fuentes",
     body: `
       <p>Casa Limón es una guía de campo original sobre el Caribe costarricense. Este sitio reinterpreta una gramática visual editorial de referencia sin copiar sus textos, marcas, tipografías propietarias ni imágenes.</p>
       <p>No tiene afiliación con boat.dev ni con ninguna empresa de infraestructura en la nube. Todo el pixel art fue generado para este proyecto.</p>
       <h3>Fuentes</h3>
-      <p>Los tiempos, tarifas y rutas son estimaciones editoriales de 2026, inspiradas en mapas públicos de Costa Rica. No sustituyen horarios oficiales.</p>
-      <p>Los directorios curados de hospedajes y cocina provienen de fichas verificables (Google Maps, Guía Turística Cultural de Caribe del ICT, Visit Costa Rica, CATCCAS y cartas oficiales vigentes).</p>
-      <p>La cartografía base del mapa de Limón proviene de OpenStreetMap (ODbL) y Natural Earth.</p>`,
+      <p>Los tiempos y rutas del mapa usan cartografía abierta de OpenStreetMap (ODbL) y Natural Earth.</p>
+      <p>Los directorios curados de hospedajes y cocina provienen de fichas verificables (Google Maps, Guía Turística Cultural de Caribe del ICT, Visit Costa Rica, CATCCAS y sitios o cartas oficiales). El calendario estacional cita normales del IMN y ventanas de anidación del SINAC; las tarifas de autobús provienen de regulaciones ARESEP para Autotransportes MEPE y Grupo Caribeños.</p>`,
   },
   aviso: {
     title: "Aviso editorial",
@@ -92,6 +177,13 @@ const DIALOGS = {
   },
 };
 
+if (!isEn) {
+  DIALOGS.creditos.body = DIALOGS.creditos.body.replace(
+    "las tarifas de autobús provienen",
+    "el clima de playa en vivo usa Open-Meteo Forecast y Marine, y las tarifas de autobús provienen"
+  );
+}
+
 export function initDialogs() {
   const dialog = $("#notes-dialog");
   if (!dialog) return;
@@ -110,6 +202,17 @@ export function initDialogs() {
     else if (document.activeElement instanceof HTMLElement) opener = document.activeElement;
     title.textContent = entry.title;
     body.innerHTML = entry.body;
+    setScrollLocked(true);
+    if (!dialog.open) dialog.showModal();
+  };
+
+  const openCustom = ({ title: heading, renderBody, triggerEl = null } = {}) => {
+    if (typeof renderBody !== "function") return;
+    if (triggerEl) opener = triggerEl;
+    else if (document.activeElement instanceof HTMLElement) opener = document.activeElement;
+    title.textContent = heading || t("Cuaderno", "Notebook");
+    body.replaceChildren();
+    renderBody(body);
     setScrollLocked(true);
     if (!dialog.open) dialog.showModal();
   };
@@ -240,5 +343,5 @@ export function initDialogs() {
     opener?.focus();
   });
 
-  return { open };
+  return { open, openCustom };
 }

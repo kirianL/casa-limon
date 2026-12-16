@@ -581,10 +581,16 @@ input[type="range"]::-moz-range-thumb {
   font-size: var(--text-caption);
 }
 
-.regatta .method {
+.race-drawers {
   grid-column: 1 / -1;
   grid-row: 4;
+  display: grid;
+  gap: 4px;
   margin-top: 4px;
+}
+
+.race-drawers .method {
+  margin-top: 0;
 }
 
 .methods {
@@ -595,6 +601,44 @@ input[type="range"]::-moz-range-thumb {
 }
 
 .methods p {
+  color: var(--low);
+}
+
+.bus-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-caption);
+  margin-top: 4px;
+}
+
+.bus-table th,
+.bus-table td {
+  text-align: left;
+  padding: 10px 12px 10px 0;
+  border-bottom: var(--rule);
+  vertical-align: top;
+}
+
+.bus-table th {
+  color: var(--low);
+  font-weight: 500;
+}
+
+.bus-table td {
+  color: var(--deep);
+}
+
+.bus-table .bus-fare {
+  font-family: var(--font-code);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-text);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.bus-table .bus-freq {
+  font-family: var(--font-code);
+  font-variant-numeric: tabular-nums;
   color: var(--low);
 }
 
@@ -674,13 +718,53 @@ input[type="range"]::-moz-range-thumb {
   .race-origin,
   .chart,
   .race-map,
-  .regatta .method {
+  .race-drawers {
     grid-column: 1;
     grid-row: auto;
   }
 
   .map-stage {
     aspect-ratio: 4 / 3;
+  }
+}
+
+@container (max-width: 640px) {
+  .bus-table thead {
+    display: none;
+  }
+
+  .bus-table,
+  .bus-table tbody {
+    display: grid;
+  }
+
+  .bus-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 12px;
+    padding-block: 10px;
+    border-bottom: var(--rule);
+  }
+
+  .bus-table td {
+    border-bottom: 0;
+    padding: 0;
+  }
+
+  .bus-table td:first-child {
+    font-weight: 500;
+  }
+
+  .bus-table .bus-fare {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+  }
+
+  .bus-table .bus-op,
+  .bus-table .bus-freq {
+    grid-column: 1 / -1;
+    color: var(--low);
   }
 }
 

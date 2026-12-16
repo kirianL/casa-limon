@@ -1,7 +1,8 @@
 /* Costa Rica road, canal, and trail routing for the 13 Caribbean stops. */
+import { isEn, t } from "./i18n.js";
 
 export const STOPS = [
-  { id: "limon", name: "Limón centro", lat: 9.991, lon: -83.035 },
+  { id: "limon", name: t("Limón centro", "Limón town"), lat: 9.991, lon: -83.035 },
   { id: "isla_uvita", name: "Isla Uvita", lat: 9.993, lon: -83.012 },
   { id: "cahuita", name: "Cahuita", lat: 9.735, lon: -82.856 },
   { id: "puerto_vargas", name: "Puerto Vargas", lat: 9.72, lon: -82.82 },
@@ -98,10 +99,10 @@ export function getEdgeMode(a, b) {
 export const PLACES = [
   {
     id: "limon",
-    name: "Limón centro",
-    heading: "desde Limón",
-    trackLabel: "Desde Limón centro",
-    routeNote: "Buseta o auto por la 36 y 32",
+    name: t("Limón centro", "Limón town"),
+    heading: t("desde Limón", "from Limón"),
+    trackLabel: t("Desde Limón centro", "From Limón town"),
+    routeNote: t("Buseta o auto por la 36 y 32", "Bus or car via Routes 36 & 32"),
     lat: 9.991,
     lon: -83.035,
     roadGateway: true,
@@ -109,9 +110,9 @@ export const PLACES = [
   {
     id: "san_jose",
     name: "San José",
-    heading: "desde San José",
-    trackLabel: "Desde San José",
-    routeNote: "Ruta 32 hacia el Caribe",
+    heading: t("desde San José", "from San José"),
+    trackLabel: t("Desde San José", "From San José"),
+    routeNote: t("Ruta 32 hacia el Caribe", "Route 32 east to the Caribbean"),
     lat: 9.928,
     lon: -84.09,
     roadGateway: true,
@@ -119,9 +120,9 @@ export const PLACES = [
   {
     id: "cahuita",
     name: "Cahuita",
-    heading: "desde Cahuita",
-    trackLabel: "Desde Cahuita",
-    routeNote: "Caribe Sur por la 36 y 256",
+    heading: t("desde Cahuita", "from Cahuita"),
+    trackLabel: t("Desde Cahuita", "From Cahuita"),
+    routeNote: t("Caribe Sur por la 36 y 256", "South Caribbean via Routes 36 & 256"),
     lat: 9.735,
     lon: -82.856,
     roadGateway: true,
@@ -129,9 +130,9 @@ export const PLACES = [
   {
     id: "puerto_viejo",
     name: "Puerto Viejo",
-    heading: "desde Puerto Viejo",
-    trackLabel: "Desde Puerto Viejo",
-    routeNote: "Caribe Sur por la 256 y 36",
+    heading: t("desde Puerto Viejo", "from Puerto Viejo"),
+    trackLabel: t("Desde Puerto Viejo", "From Puerto Viejo"),
+    routeNote: t("Caribe Sur por la 256 y 36", "South Caribbean via Routes 256 & 36"),
     lat: 9.656,
     lon: -82.755,
     roadGateway: true,
@@ -139,9 +140,9 @@ export const PLACES = [
   {
     id: "siquirres",
     name: "Siquirres",
-    heading: "desde Siquirres",
-    trackLabel: "Desde Siquirres",
-    routeNote: "Ruta 32 hacia la costa",
+    heading: t("desde Siquirres", "from Siquirres"),
+    trackLabel: t("Desde Siquirres", "From Siquirres"),
+    routeNote: t("Ruta 32 hacia la costa", "Route 32 down to the coast"),
     lat: 10.1,
     lon: -83.507,
     roadGateway: true,
@@ -149,9 +150,9 @@ export const PLACES = [
   {
     id: "guapiles",
     name: "Guápiles",
-    heading: "desde Guápiles",
-    trackLabel: "Desde Guápiles",
-    routeNote: "Ruta 32 y desvío a La Pavona",
+    heading: t("desde Guápiles", "from Guápiles"),
+    trackLabel: t("Desde Guápiles", "From Guápiles"),
+    routeNote: t("Ruta 32 y desvío a La Pavona", "Route 32 & La Pavona turnoff"),
     lat: 10.217,
     lon: -83.788,
     roadGateway: true,
@@ -159,9 +160,9 @@ export const PLACES = [
   {
     id: "cartago",
     name: "Cartago",
-    heading: "desde Cartago",
-    trackLabel: "Desde Cartago",
-    routeNote: "Ruta 10 por Turrialba",
+    heading: t("desde Cartago", "from Cartago"),
+    trackLabel: t("Desde Cartago", "From Cartago"),
+    routeNote: t("Ruta 10 por Turrialba", "Route 10 through Turrialba"),
     lat: 9.864,
     lon: -83.919,
     roadGateway: true,
@@ -169,9 +170,9 @@ export const PLACES = [
   {
     id: "turrialba",
     name: "Turrialba",
-    heading: "desde Turrialba",
-    trackLabel: "Desde Turrialba",
-    routeNote: "Ruta 10 hacia Siquirres",
+    heading: t("desde Turrialba", "from Turrialba"),
+    trackLabel: t("Desde Turrialba", "From Turrialba"),
+    routeNote: t("Ruta 10 hacia Siquirres", "Route 10 toward Siquirres"),
     lat: 9.904,
     lon: -83.683,
     roadGateway: true,
@@ -179,9 +180,9 @@ export const PLACES = [
   {
     id: "heredia",
     name: "Heredia",
-    heading: "desde Heredia",
-    trackLabel: "Desde Heredia",
-    routeNote: "Ruta 32 por Zurquí",
+    heading: t("desde Heredia", "from Heredia"),
+    trackLabel: t("Desde Heredia", "From Heredia"),
+    routeNote: t("Ruta 32 por Zurquí", "Route 32 via Zurquí pass"),
     lat: 10.002,
     lon: -84.117,
     roadGateway: true,
@@ -189,9 +190,9 @@ export const PLACES = [
   {
     id: "alajuela",
     name: "Alajuela (SJO)",
-    heading: "desde Alajuela",
-    trackLabel: "Desde Alajuela (SJO)",
-    routeNote: "Valle Central hacia Ruta 32",
+    heading: t("desde Alajuela", "from Alajuela"),
+    trackLabel: t("Desde Alajuela (SJO)", "From Alajuela (SJO)"),
+    routeNote: t("Valle Central hacia Ruta 32", "Central Valley onto Route 32"),
     lat: 9.994,
     lon: -84.209,
     roadGateway: true,
@@ -199,9 +200,9 @@ export const PLACES = [
   {
     id: "matina",
     name: "Matina",
-    heading: "desde Matina",
-    trackLabel: "Desde Matina",
-    routeNote: "Ruta 32 hacia Limón y Siquirres",
+    heading: t("desde Matina", "from Matina"),
+    trackLabel: t("Desde Matina", "From Matina"),
+    routeNote: t("Ruta 32 hacia Limón y Siquirres", "Route 32 between Limón & Siquirres"),
     lat: 10.08,
     lon: -83.285,
     roadGateway: true,
@@ -209,9 +210,9 @@ export const PLACES = [
   {
     id: "puerto_vargas",
     name: "Puerto Vargas",
-    heading: "desde Puerto Vargas",
-    trackLabel: "Desde Puerto Vargas",
-    routeNote: "Ruta 36 y Parque Cahuita",
+    heading: t("desde Puerto Vargas", "from Puerto Vargas"),
+    trackLabel: t("Desde Puerto Vargas", "From Puerto Vargas"),
+    routeNote: t("Ruta 36 y Parque Cahuita", "Route 36 & Cahuita National Park"),
     lat: 9.72,
     lon: -82.82,
     roadGateway: true,
@@ -219,9 +220,9 @@ export const PLACES = [
   {
     id: "punta_cocles",
     name: "Punta Cocles",
-    heading: "desde Punta Cocles",
-    trackLabel: "Desde Punta Cocles",
-    routeNote: "Ruta 256 en Caribe Sur",
+    heading: t("desde Punta Cocles", "from Punta Cocles"),
+    trackLabel: t("Desde Punta Cocles", "From Punta Cocles"),
+    routeNote: t("Ruta 256 en Caribe Sur", "Route 256 along South Caribbean"),
     lat: 9.648,
     lon: -82.725,
     roadGateway: true,
@@ -229,9 +230,9 @@ export const PLACES = [
   {
     id: "manzanillo",
     name: "Manzanillo",
-    heading: "desde Manzanillo",
-    trackLabel: "Desde Manzanillo",
-    routeNote: "Final de la 256 hacia el norte",
+    heading: t("desde Manzanillo", "from Manzanillo"),
+    trackLabel: t("Desde Manzanillo", "From Manzanillo"),
+    routeNote: t("Final de la 256 hacia el norte", "End of Route 256 heading north"),
     lat: 9.633,
     lon: -82.655,
     roadGateway: true,
@@ -239,9 +240,9 @@ export const PLACES = [
   {
     id: "bribri",
     name: "Bribri",
-    heading: "desde Bribri",
-    trackLabel: "Desde Bribri",
-    routeNote: "Ruta 36 hacia costa y Sixaola",
+    heading: t("desde Bribri", "from Bribri"),
+    trackLabel: t("Desde Bribri", "From Bribri"),
+    routeNote: t("Ruta 36 hacia costa y Sixaola", "Route 36 toward coast & Sixaola"),
     lat: 9.626,
     lon: -82.835,
     roadGateway: true,
@@ -249,9 +250,9 @@ export const PLACES = [
   {
     id: "sixaola",
     name: "Sixaola",
-    heading: "desde Sixaola",
-    trackLabel: "Desde Sixaola",
-    routeNote: "Frontera sur por Bribri y la 36",
+    heading: t("desde Sixaola", "from Sixaola"),
+    trackLabel: t("Desde Sixaola", "From Sixaola"),
+    routeNote: t("Frontera sur por Bribri y la 36", "Southern border via Bribri & Route 36"),
     lat: 9.507,
     lon: -82.615,
     roadGateway: true,
@@ -259,9 +260,9 @@ export const PLACES = [
   {
     id: "tortuguero",
     name: "Tortuguero",
-    heading: "desde Tortuguero",
-    trackLabel: "Desde Tortuguero",
-    routeNote: "Lancha a La Pavona o canales a Moín",
+    heading: t("desde Tortuguero", "from Tortuguero"),
+    trackLabel: t("Desde Tortuguero", "From Tortuguero"),
+    routeNote: t("Lancha a La Pavona o canales a Moín", "Boat to La Pavona or canals to Moín"),
     lat: 10.541,
     lon: -83.503,
     roadGateway: false,
@@ -269,9 +270,9 @@ export const PLACES = [
   {
     id: "hitoy",
     name: "Hitoy Cerere",
-    heading: "desde Hitoy Cerere",
-    trackLabel: "Desde Hitoy Cerere",
-    routeNote: "Camino de montaña a Penshurt y la 36",
+    heading: t("desde Hitoy Cerere", "from Hitoy Cerere"),
+    trackLabel: t("Desde Hitoy Cerere", "From Hitoy Cerere"),
+    routeNote: t("Camino de montaña a Penshurt y la 36", "Mountain road to Penshurt & Route 36"),
     lat: 9.671,
     lon: -83.027,
     roadGateway: false,
@@ -279,9 +280,9 @@ export const PLACES = [
   {
     id: "punta_mona",
     name: "Punta Mona",
-    heading: "desde Punta Mona",
-    trackLabel: "Desde Punta Mona",
-    routeNote: "Sendero o bote hacia Manzanillo",
+    heading: t("desde Punta Mona", "from Punta Mona"),
+    trackLabel: t("Desde Punta Mona", "From Punta Mona"),
+    routeNote: t("Sendero o bote hacia Manzanillo", "Coastal trail or boat to Manzanillo"),
     lat: 9.63,
     lon: -82.615,
     roadGateway: false,
@@ -289,9 +290,9 @@ export const PLACES = [
   {
     id: "isla_uvita",
     name: "Isla Uvita",
-    heading: "desde Isla Uvita",
-    trackLabel: "Desde Isla Uvita",
-    routeNote: "Lancha a Limón centro y enlace",
+    heading: t("desde Isla Uvita", "from Isla Uvita"),
+    trackLabel: t("Desde Isla Uvita", "From Isla Uvita"),
+    routeNote: t("Lancha a Limón centro y enlace", "Boat to downtown Limón & road link"),
     lat: 9.993,
     lon: -83.012,
     roadGateway: false,
@@ -319,7 +320,7 @@ export function distanceKm(a, b) {
 
 export function formatCompactTime(minutes, { isOrigin = false } = {}) {
   const rounded = Math.max(0, Math.round(minutes));
-  if (isOrigin && rounded === 0) return "Aquí";
+  if (isOrigin && rounded === 0) return t("Aquí", "Here");
   if (rounded === 0) return "0 min";
   if (rounded < 60) return `${rounded} min`;
   const hours = Math.floor(rounded / 60);
@@ -433,10 +434,12 @@ export function computeTimesFromCoords(lat, lon) {
     status: "estimated",
     origin: {
       id: "gps",
-      name: "Tu ubicación",
-      heading: "desde tu punto",
-      trackLabel: "Desde tu ubicación",
-      routeNote: `Vía ${nearest.place.name}, estimado por carretera`,
+      name: t("Tu ubicación", "Your location"),
+      heading: t("desde tu punto", "from your spot"),
+      trackLabel: t("Desde tu ubicación", "From your location"),
+      routeNote: isEn
+        ? `Via ${nearest.place.name}, road estimate`
+        : `Vía ${nearest.place.name}, estimado por carretera`,
       coords: { lat, lon },
     },
     times: routed.times,

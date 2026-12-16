@@ -9,19 +9,11 @@
 }
 
 .a-cta-grid {
-  z-index: 1;
-  pointer-events: none;
-  grid-area: 1 / 1;
-  align-self: start;
   align-items: start;
   gap: 16px;
   padding-top: 48px;
-  padding-bottom: calc(130px + 24px);
+  padding-bottom: 16px;
   display: grid;
-}
-
-.a-cta-grid > * {
-  pointer-events: auto;
 }
 
 .a-cta h2 {
@@ -55,11 +47,10 @@
 }
 
 .a-jetty {
-  grid-area: 1 / 1;
-  align-self: end;
   position: relative;
   overflow: hidden;
-  min-height: 130px;
+  height: 204px;
+  background: linear-gradient(to bottom, var(--ocean) 0%, var(--ocean) 64%, var(--tide) 65%, var(--ink) 100%);
 }
 
 .install-notes {
@@ -76,15 +67,17 @@
   text-underline-offset: 4px;
 }
 
-.jetty-art {
+.jetty-art,
+.jetty-canvas {
   position: absolute;
   left: 0;
   bottom: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 65% bottom;
+  object-position: center bottom;
   image-rendering: pixelated;
+  display: block;
 }
 
 .jetty-lit {
@@ -95,18 +88,98 @@
   opacity: 1;
 }
 
-.jetty-action {
-  width: 100%;
-  height: min(100%, calc(var(--ch) * 14));
-  cursor: pointer;
+.jetty-canvas {
   z-index: 1;
-  position: absolute;
-  inset: auto 0 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-out);
 }
 
-.jetty-action:focus-visible {
-  outline-offset: -4px;
-  outline-color: var(--wash);
+.a-flot.has-canvas .jetty-canvas {
+  opacity: 1;
+}
+
+.a-flot.has-canvas .jetty-art {
+  visibility: hidden;
+}
+
+.jetty-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
+.jetty-caption {
+  font: 400 10px/1.4 var(--font-pixel);
+  letter-spacing: 0.02em;
+  color: var(--cream);
+  text-shadow: 0 1px 0 var(--ink);
+  background: rgb(8 19 13 / 0.64);
+  padding: 4px 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.jetty-controls {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.jetty-btn {
+  appearance: none;
+  border: 1px solid rgb(255 246 222 / 0.36);
+  background: rgb(8 19 13 / 0.78);
+  color: var(--wash);
+  font: 400 10px/1 var(--font-pixel);
+  letter-spacing: 0.03em;
+  padding: 8px 10px;
+  min-height: 30px;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.jetty-btn:active {
+  transform: scale(0.97);
+}
+
+.jetty-btn[aria-pressed="true"] {
+  background: var(--cream);
+  color: var(--ocean);
+  border-color: var(--cream);
+}
+
+.jetty-btn:focus-visible {
+  outline: 2px solid var(--wash);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .jetty-btn:hover {
+    border-color: var(--cream);
+    background: rgb(16 58 34 / 0.9);
+  }
+
+  .jetty-btn[aria-pressed="true"]:hover {
+    background: var(--sun);
+    border-color: var(--sun);
+    color: var(--ink);
+  }
 }
 
 .a-cta.wide .btn {
@@ -116,7 +189,8 @@
 @media (min-width: 768px) {
   .a-cta-grid {
     row-gap: 24px;
-    padding-bottom: clamp(170px, 22vw, 264px);
+    padding-top: 56px;
+    padding-bottom: 20px;
   }
 
   .a-cta .a-lead {
@@ -139,10 +213,13 @@
   }
 
   .a-jetty {
-    min-height: clamp(170px, 22vw, 240px);
+    height: clamp(204px, 20vw, 288px);
   }
+}
 
+@media (min-width: 1441px) {
   .jetty-art {
+    object-fit: contain;
     object-position: center bottom;
   }
 }

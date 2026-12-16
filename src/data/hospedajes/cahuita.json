@@ -1,0 +1,281 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_metadata": {
+    "title": "Directorio curado de hospedajes en Cahuita, Limón",
+    "destination": "Cahuita",
+    "canton": "Talamanca",
+    "province": "Limón",
+    "country": "Costa Rica",
+    "language": "es",
+    "last_verified_date": "2026-12-16",
+    "verification_source": "Sitios oficiales de cada alojamiento, Google Maps, Booking y Kayak",
+    "currency": "USD",
+    "notes": "Rangos de referencia por noche en USD sujetos a temporada e impuestos. No se inventan calificaciones ni place_id."
+  },
+  "summary": {
+    "total_listings": 10,
+    "counts_by_category": {
+      "hostel": 2,
+      "casa_villa": 2,
+      "cabana_bungalow": 3,
+      "hotel": 3
+    },
+    "overall_price_range_usd": {
+      "min": 10,
+      "max": 270
+    }
+  },
+  "listings": [
+    {
+      "id": "secret-garden-cahuita",
+      "name": "Secret Garden Cahuita",
+      "category": "hostel",
+      "category_label_es": "Hostal",
+      "price_tier": "budget",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 10,
+        "max": 70,
+        "breakdown": {
+          "dorm_bed": { "min": 10, "max": 15 },
+          "private_room": { "min": 39, "max": 70 }
+        }
+      },
+      "location": { "zone": "Playa Negra, Cahuita" },
+      "reputation": null,
+      "links": {
+        "official_website": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Secret+Garden+Cahuita+Costa+Rica"
+      },
+      "profile": {
+        "summary_es": "Hostal rodeado de jardín con literas compartidas y habitaciones privadas o familiares a poca distancia de Playa Negra.",
+        "highlights": ["Camas compartidas económicas", "Cuartos familiares", "Jardín tranquilo"],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "hakuna-matata-cahuita",
+      "name": "Estilo Hostel Hakuna Matata",
+      "category": "hostel",
+      "category_label_es": "Hostal",
+      "price_tier": "budget",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 11,
+        "max": 25,
+        "breakdown": {
+          "dorm_bed": { "min": 11, "max": 15 }
+        }
+      },
+      "location": { "zone": "Centro de Cahuita" },
+      "reputation": null,
+      "links": {
+        "official_website": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Hostel+Hakuna+Matata+Cahuita+Costa+Rica"
+      },
+      "profile": {
+        "summary_es": "Alojamiento mochilero sencillo en el centro de Cahuita orientado a estancias cortas y presupuesto ajustado.",
+        "highlights": ["Tarifa económica", "Cerca del centro y bus", "Ambiente social"],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "casa-mamre-cahuita",
+      "name": "Casa Mamré",
+      "category": "casa_villa",
+      "category_label_es": "Casa",
+      "price_tier": "budget",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 38,
+        "max": 70
+      },
+      "location": { "zone": "Cahuita" },
+      "reputation": null,
+      "links": {
+        "official_website": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Casa+Mamre+Cahuita+Costa+Rica"
+      },
+      "profile": {
+        "summary_es": "Casa de huéspedes tranquila y accesible valorada por la limpieza de sus habitaciones y el trato familiar.",
+        "highlights": ["Cuartos privados limpios", "Rango económico", "Entorno tranquilo"],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "playa-negra-guesthouse",
+      "name": "Playa Negra Guesthouse",
+      "category": "casa_villa",
+      "category_label_es": "Casa o estudio",
+      "price_tier": "mid",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 80,
+        "max": 270,
+        "breakdown": {
+          "private_room": { "min": 80, "max": 118 },
+          "private_or_studio": { "min": 140, "max": 270 }
+        }
+      },
+      "location": { "zone": "Playa Negra, Cahuita" },
+      "reputation": null,
+      "links": {
+        "official_website": "https://playanegra.cr/",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Playa+Negra+Guesthouse+Cahuita+Costa+Rica"
+      },
+      "profile": {
+        "summary_es": "Casa de huéspedes y bungalows privados junto a Playa Negra con jardín y tarifas directas diferenciadas por temporada.",
+        "highlights": ["Sitio oficial directo", "Junto a Playa Negra", "Bungalows amplios"],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "cabinas-cahuita",
+      "name": "Cabinas Cahuita",
+      "category": "cabana_bungalow",
+      "category_label_es": "Cabaña",
+      "price_tier": "budget",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 35,
+        "max": 65
+      },
+      "location": { "zone": "Entrada del Parque Nacional y terminal, Cahuita" },
+      "reputation": null,
+      "links": {
+        "official_website": null,
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Cabinas+Cahuita+Costa+Rica"
+      },
+      "profile": {
+        "summary_es": "Cabinas prácticas frente a la parada de bus y a pocos metros de la entrada principal del Parque Nacional Cahuita.",
+        "highlights": ["A pasos del parque nacional", "Cocina compartida", "Piscina"],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "cabinas-algebra",
+      "name": "Cabinas Algebra",
+      "category": "cabana_bungalow",
+      "category_label_es": "Cabaña",
+      "price_tier": "budget",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 47,
+        "max": 68
+      },
+      "location": { "zone": "Camino a Playa Negra, Cahuita" },
+      "reputation": null,
+      "links": {
+        "official_website": "https://www.cabinasalgebra.net/",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Cabinas+Algebra+Cahuita+Costa+Rica"
+      },
+      "profile": {
+        "summary_es": "Cabinas familiares rodeadas de vegetación a distancia caminable de Playa Negra, con cocina y espacio tranquilo.",
+        "highlights": ["Sitio oficial activo", "Acepta mascotas", "Entorno arbolado"],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "suizo-loco-lodge",
+      "name": "Suizo Loco Lodge",
+      "category": "cabana_bungalow",
+      "category_label_es": "Bungalow",
+      "price_tier": "mid",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 110,
+        "max": 140
+      },
+      "location": { "zone": "Camino a Playa Negra, Cahuita" },
+      "reputation": null,
+      "links": {
+        "official_website": "http://sll-hotel.com/",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Suizo+Loco+Lodge+Cahuita+Costa+Rica"
+      },
+      "profile": {
+        "summary_es": "Bungalows y habitaciones dobles entre jardines tropicales con desayuno incluido y piscina.",
+        "highlights": ["Desayuno incluido", "Piscina y jardín", "Ideal en familia"],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "atlantida-lodge",
+      "name": "Atlántida Lodge",
+      "category": "hotel",
+      "category_label_es": "Hotel",
+      "price_tier": "mid",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 102,
+        "max": 170
+      },
+      "location": { "zone": "Playa Negra, Cahuita" },
+      "reputation": null,
+      "links": {
+        "official_website": "https://web.atlantidalodge.com/",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Atlantida+Lodge+Cahuita+Costa+Rica"
+      },
+      "profile": {
+        "summary_es": "Lodge tradicional cerca de Playa Negra rodeado de jardines con habitaciones estándar, deluxe y suites con desayuno.",
+        "highlights": ["Sitio oficial activo", "Desayuno incluido", "Cerca de Playa Negra"],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "ciudad-perdida-ecolodge",
+      "name": "Ciudad Perdida Ecolodge",
+      "category": "hotel",
+      "category_label_es": "Hotel",
+      "price_tier": "mid",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 120,
+        "max": 150
+      },
+      "location": { "zone": "Centro de Cahuita" },
+      "reputation": null,
+      "links": {
+        "official_website": "https://www.ciudadperdidaecolodge.com/",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Ciudad+Perdida+Ecolodge+Cahuita+Costa+Rica"
+      },
+      "profile": {
+        "summary_es": "Bungalows y habitaciones ecológicas cerca del centro y del parque nacional, con desayuno incluido.",
+        "highlights": ["Cerca de la entrada del parque", "Desayuno incluido", "Arquitectura tropical"],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "el-encanto-cahuita",
+      "name": "Hotel El Encanto",
+      "category": "hotel",
+      "category_label_es": "Hotel",
+      "price_tier": "high",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 120,
+        "max": 170
+      },
+      "location": { "zone": "Camino a Playa Negra, Cahuita" },
+      "reputation": null,
+      "links": {
+        "official_website": "https://elencantocahuita.com/",
+        "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Hotel+El+Encanto+Cahuita+Costa+Rica"
+      },
+      "profile": {
+        "summary_es": "Hotel boutique rodeado de jardín tropical hacia Playa Negra con piscina y habitaciones estándar o bungalows amplios.",
+        "highlights": ["Sitio oficial directo", "Piscina", "Desayuno incluido"],
+        "adults_only": false
+      }
+    }
+  ]
+}

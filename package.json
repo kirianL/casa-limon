@@ -16,6 +16,7 @@
     "vite": "^8.4.4"
   },
   "dependencies": {
+    "kontra": "^10.0.2",
     "lenis": "^1.3.30",
     "slot-text": "^0.3.4"
   }

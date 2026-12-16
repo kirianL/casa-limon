@@ -1,4 +1,5 @@
 import { $, clamp } from "./helpers.js";
+import { t } from "./i18n.js";
 import { loadImage, onIdle, preload } from "./media.js";
 
 const SPRITES = ["lake-1.png", "lake-2.png", "lake-3.png"];
@@ -22,7 +23,7 @@ export function initLake() {
 
   const addBoat = async (x, y) => {
     if (boats.length + pending >= MAX_BOATS) {
-      announce("El agua está llena. Mueve las lanchas con las flechas.");
+      announce(t("El agua está llena. Mueve las lanchas con las flechas.", "Water is full. Move the boats with arrow keys."));
       return;
     }
     pending += 1;
@@ -48,8 +49,13 @@ export function initLake() {
     boat.style.top = `${y}%`;
     lake.appendChild(boat);
     boats.push(boat);
-    if (hint) hint.textContent = "F: luces";
-    announce(`Lancha añadida. ${boats.length} en el agua. Usa las flechas para moverla y F para las luces.`);
+    if (hint) hint.textContent = t("F: luces", "F: lights");
+    announce(
+      t(
+        `Lancha añadida. ${boats.length} en el agua. Usa las flechas para moverla y F para las luces.`,
+        `Boat added. ${boats.length} on the water. Use arrow keys to move and F for lights.`
+      )
+    );
   };
 
   let dragBoat = null;
@@ -104,7 +110,7 @@ export function initLake() {
     if (!dragBoat || event.pointerId !== dragId) return;
     dragBoat.classList.remove("is-dragging");
     if (dragging) {
-      announce("Lancha reubicada en el puerto.");
+      announce(t("Lancha reubicada en el puerto.", "Boat repositioned in the harbor."));
       window.setTimeout(() => {
         suppressClick = false;
       }, 40);
@@ -134,20 +140,29 @@ export function initLake() {
       addBoat(24 + ((boats.length * 11) % 56), 28 + ((boats.length * 13) % 48));
     } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       if (!last) {
-        announce("Añade una lancha primero.");
+        announce(t("Añade una lancha primero.", "Add a boat first."));
         return;
       }
       event.preventDefault();
       const direction = event.key === "ArrowLeft" ? -3 : 3;
       const x = clamp(parseFloat(last.style.left) + direction, 5, 95);
       last.style.left = `${x}%`;
-      announce(`Lancha movida a la ${direction < 0 ? "izquierda" : "derecha"}.`);
+      announce(
+        t(
+          `Lancha movida a la ${direction < 0 ? "izquierda" : "derecha"}.`,
+          `Boat moved ${direction < 0 ? "left" : "right"}.`
+        )
+      );
     } else if (event.key === "f" || event.key === "F") {
       event.preventDefault();
       const on = lake.dataset.lit !== "true";
       lake.dataset.lit = String(on);
-      if (hint) hint.textContent = on ? "F: apagar" : "F: luces";
-      announce(on ? "Luces del puerto encendidas." : "Luces del puerto apagadas.");
+      if (hint) hint.textContent = on ? t("F: apagar", "F: off") : t("F: luces", "F: lights");
+      announce(
+        on
+          ? t("Luces del puerto encendidas.", "Harbor lights switched on.")
+          : t("Luces del puerto apagadas.", "Harbor lights switched off.")
+      );
     }
   });
 }

@@ -1,8 +1,10 @@
+import { t } from "./i18n.js";
+
 export const LODGING = {
-  hostal: { name: "Hostal", detail: "Litera compartida", people: 1, night: 10000 },
-  casa: { name: "Casa", detail: "Cuarto privado", people: 2, night: 16000 },
-  cabana: { name: "Cabaña", detail: "Cabaña con cocina", people: 4, night: 22000 },
-  hotel: { name: "Hotel", detail: "Frente al mar", people: 2, night: 45000 },
+  hostal: { name: t("Hostal", "Hostel"), detail: t("Litera compartida", "Shared bunk"), people: 1, night: 10000 },
+  casa: { name: t("Casa", "Guesthouse"), detail: t("Cuarto privado", "Private room"), people: 2, night: 16000 },
+  cabana: { name: t("Cabaña", "Cabina"), detail: t("Cabaña con cocina", "Cabina with kitchen"), people: 4, night: 22000 },
+  hotel: { name: "Hotel", detail: t("Frente al mar", "Oceanfront"), people: 2, night: 45000 },
 };
 
 export const PLACES = {
@@ -12,9 +14,9 @@ export const PLACES = {
 };
 
 export const RHYTHMS = {
-  suave: { name: "Suave", stops: 2 },
-  equilibrado: { name: "Equilibrado", stops: 3 },
-  intenso: { name: "Intenso", stops: 4 },
+  suave: { name: t("Suave", "Relaxed"), stops: 2 },
+  equilibrado: { name: t("Equilibrado", "Balanced"), stops: 3 },
+  intenso: { name: t("Intenso", "Full pace"), stops: 4 },
 };
 
 export const FOOD = 9000;
@@ -22,18 +24,18 @@ export const STOP = 2500;
 export const TRANSPORT = 3000;
 
 export const PRESETS = [
-  { key: "mochilero", name: "Mochilero", lodging: "hostal", place: "limon", rhythm: "suave", why: "Hostal, Limón y ritmo suave." },
-  { key: "cahuita", name: "Cahuita suave", lodging: "casa", place: "cahuita", rhythm: "suave", why: "Casa en Cahuita y ritmo suave." },
-  { key: "intenso", name: "Ritmo intenso", lodging: "casa", place: "limon", rhythm: "intenso", why: "Casa en Limón y ritmo intenso." },
-  { key: "puerto", name: "Puerto Viejo", lodging: "cabana", place: "puerto", rhythm: "equilibrado", why: "Cabaña en Puerto Viejo y ritmo equilibrado." },
-  { key: "clasica", name: "Cabaña clásica", lodging: "cabana", place: "limon", rhythm: "equilibrado", why: "Cabaña en Limón y ritmo equilibrado." },
-  { key: "hotel", name: "Hotel al mar", lodging: "hotel", place: "limon", rhythm: "suave", why: "Hotel frente al mar en Limón y ritmo suave." },
+  { key: "mochilero", name: t("Mochilero", "Backpacker"), lodging: "hostal", place: "limon", rhythm: "suave", why: t("Hostal, Limón y ritmo suave.", "Hostel in Limón at a relaxed pace.") },
+  { key: "cahuita", name: t("Cahuita suave", "Easy Cahuita"), lodging: "casa", place: "cahuita", rhythm: "suave", why: t("Casa en Cahuita y ritmo suave.", "Guesthouse in Cahuita at a relaxed pace.") },
+  { key: "intenso", name: t("Ritmo intenso", "Full pace"), lodging: "casa", place: "limon", rhythm: "intenso", why: t("Casa en Limón y ritmo intenso.", "Guesthouse in Limón at a full pace.") },
+  { key: "puerto", name: "Puerto Viejo", lodging: "cabana", place: "puerto", rhythm: "equilibrado", why: t("Cabaña en Puerto Viejo y ritmo equilibrado.", "Cabina in Puerto Viejo at a balanced pace.") },
+  { key: "clasica", name: t("Cabaña clásica", "Classic cabina"), lodging: "cabana", place: "limon", rhythm: "equilibrado", why: t("Cabaña en Limón y ritmo equilibrado.", "Cabina in Limón at a balanced pace.") },
+  { key: "hotel", name: t("Hotel al mar", "Seafront hotel"), lodging: "hotel", place: "limon", rhythm: "suave", why: t("Hotel frente al mar en Limón y ritmo suave.", "Oceanfront hotel in Limón at a relaxed pace.") },
 ];
 
 export const SCENARIOS = [
-  { key: "mochilero", name: "Mochilero", budget: 35000, lodging: "hostal", detail: "Hostal en Limón" },
-  { key: "casa", name: "Casa y calma", budget: 45000, lodging: "casa", detail: "Casa en Limón" },
-  { key: "hotel", name: "Hotel al mar", budget: 70000, lodging: "hotel", detail: "Hotel en Limón" },
+  { key: "mochilero", name: t("Mochilero", "Backpacker"), budget: 35000, lodging: "hostal", detail: t("Hostal en Limón", "Hostel in Limón") },
+  { key: "casa", name: t("Casa y calma", "Quiet guesthouse"), budget: 45000, lodging: "casa", detail: t("Casa en Limón", "Guesthouse in Limón") },
+  { key: "hotel", name: t("Hotel al mar", "Seafront hotel"), budget: 70000, lodging: "hotel", detail: t("Hotel en Limón", "Hotel in Limón") },
 ];
 
 export const daysTotal = (state) => {

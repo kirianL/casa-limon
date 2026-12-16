@@ -1,4 +1,5 @@
 import { $, reducedMotion } from "./helpers.js";
+import { t } from "./i18n.js";
 
 const CLOSE_MS = 200;
 
@@ -16,7 +17,7 @@ export function initMenu() {
     window.clearTimeout(closeTimer);
     window.cancelAnimationFrame(openRaf);
     trigger.setAttribute("aria-expanded", String(open));
-    trigger.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    trigger.setAttribute("aria-label", open ? t("Cerrar menú", "Close menu") : t("Abrir menú", "Open menu"));
     hero?.classList.toggle("is-menu-open", open);
     if (copy) copy.inert = open;
 

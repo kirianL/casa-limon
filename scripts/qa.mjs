@@ -30,33 +30,54 @@ for (const file of art) if (!existsSync(join(root, "public/assets/art", file))) 
 for (const file of fonts) if (!existsSync(join(root, "public/assets/fonts", file))) problems.push(`missing font: ${file}`);
 for (const file of ["public/og.jpg", "public/favicon.svg"]) if (!existsSync(join(root, file))) problems.push(`missing: ${file}`);
 
-const textFiles = ["index.html", "README.md", "package.json", ...walk("src").filter((f) => /\.(css|js|json)$/.test(f)), ...walk("docs").filter((f) => /\.(md|txt)$/.test(f))];
+const htmlDocs = [
+  { file: "index.html", expectedLang: 'lang="es-CR"' },
+  { file: "en/index.html", expectedLang: 'lang="en"' },
+];
+
+const textFiles = [
+  "index.html",
+  ...(existsSync(join(root, "en/index.html")) ? ["en/index.html"] : []),
+  "README.md",
+  "package.json",
+  ...walk("src").filter((f) => /\.(css|js|json)$/.test(f)),
+  ...walk("docs").filter((f) => /\.(md|txt)$/.test(f)),
+];
 for (const file of textFiles) {
   const text = read(file);
   if (text.includes("\u00b7")) problems.push(`middle dot in ${file}`);
 }
 
-const html = read("index.html");
-const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
-for (const id of new Set(ids)) {
-  if (ids.filter((item) => item === id).length > 1) problems.push(`duplicate id: ${id}`);
-}
-if (!html.includes('lang="es-CR"')) problems.push("html lang is not es-CR");
-
 const refs = new Set();
-for (const match of html.matchAll(/(?:src|href|srcset)="([^"]+)"/g)) {
-  for (const part of match[1].split(",")) {
-    const url = part.trim().split(/\s+/)[0];
-    if (url.startsWith("/")) refs.add(url);
+const ignoredRoutes = new Set(["/es", "/es/", "/en", "/en/"]);
+
+for (const { file, expectedLang } of htmlDocs) {
+  if (!existsSync(join(root, file))) {
+    problems.push(`missing html: ${file}`);
+    continue;
+  }
+  const html = read(file);
+  const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
+  for (const id of new Set(ids)) {
+    if (ids.filter((item) => item === id).length > 1) problems.push(`duplicate id in ${file}: ${id}`);
+  }
+  if (!html.includes(expectedLang)) problems.push(`${file} is missing ${expectedLang}`);
+
+  for (const match of html.matchAll(/(?:src|href|srcset)="([^"]+)"/g)) {
+    for (const part of match[1].split(",")) {
+      const url = part.trim().split(/\s+/)[0];
+      if (url.startsWith("/")) refs.add(url);
+    }
   }
 }
+
 for (const file of walk("src").filter((f) => f.endsWith(".css"))) {
   for (const match of read(file).matchAll(/url\("?([^")]+)"?\)/g)) {
     if (match[1].startsWith("/")) refs.add(match[1]);
   }
 }
 for (const url of refs) {
-  if (url.startsWith("//") || url.startsWith("/src/")) continue;
+  if (url.startsWith("//") || url.startsWith("/src/") || ignoredRoutes.has(url)) continue;
   const path = join(root, "public", url.replace(/^\//, "").split("?")[0]);
   if (!existsSync(path)) problems.push(`broken reference: ${url}`);
 }

@@ -1,4 +1,5 @@
 import { $, formatDuration } from "./helpers.js";
+import { t } from "./i18n.js";
 import {
   getPlaceById,
   computeRoutesFromNode,
@@ -89,8 +90,14 @@ export function initRaceStart(race) {
     if (result.status === "matched") {
       const message =
         source === "network"
-          ? `Ubicación aproximada por red: ${result.origin.name}. No se guarda.`
-          : `Ubicación detectada: ${result.origin.name}. No se guarda.`;
+          ? t(
+              `Ubicación aproximada por red: ${result.origin.name}. No se guarda.`,
+              `Approximate IP location: ${result.origin.name}. Not stored.`
+            )
+          : t(
+              `Ubicación detectada: ${result.origin.name}. No se guarda.`,
+              `Detected location: ${result.origin.name}. Not stored.`
+            );
       applyPlace(result.origin, message);
       return;
     }
@@ -106,14 +113,23 @@ export function initRaceStart(race) {
       resetBtn.hidden = false;
       const message =
         source === "network"
-          ? `Aproximación por red vía ${result.viaPlace.name}, ~${formatDuration(result.extraMinutes)} de enlace. No se guarda.`
-          : `Vía ${result.viaPlace.name}, ~${formatDuration(result.extraMinutes)} de enlace. No se guarda.`;
+          ? t(
+              `Aproximación por red vía ${result.viaPlace.name}, ~${formatDuration(result.extraMinutes)} de enlace. No se guarda.`,
+              `Approximate IP via ${result.viaPlace.name}, ~${formatDuration(result.extraMinutes)} drive. Not stored.`
+            )
+          : t(
+              `Vía ${result.viaPlace.name}, ~${formatDuration(result.extraMinutes)} de enlace. No se guarda.`,
+              `Via ${result.viaPlace.name}, ~${formatDuration(result.extraMinutes)} drive. Not stored.`
+            );
       setNote(message);
       return;
     }
 
     setNote(
-      `Ubicación fuera del corredor del Caribe (${Math.round(result.distanceKm)} km). Elige una salida en Costa Rica.`,
+      t(
+        `Ubicación fuera del corredor del Caribe (${Math.round(result.distanceKm)} km). Elige una salida en Costa Rica.`,
+        `Location outside the Caribbean corridor (${Math.round(result.distanceKm)} km). Choose an origin in Costa Rica.`
+      ),
       true
     );
   };
@@ -124,7 +140,7 @@ export function initRaceStart(race) {
   };
 
   const tryNetworkFallback = async () => {
-    setNote("Sin señal GPS, probando ubicación aproximada...");
+    setNote(t("Sin señal GPS, probando ubicación aproximada...", "No GPS fix, checking approximate location..."));
     const coords = await fetchNetworkCoords();
     finishBusy();
     if (coords) {
@@ -132,7 +148,10 @@ export function initRaceStart(race) {
       return;
     }
     setNote(
-      "Sin señal de ubicación en este navegador. Elige una salida en la lista.",
+      t(
+        "Sin señal de ubicación en este navegador. Elige una salida en la lista.",
+        "Location unavailable in this browser. Pick a starting point from the list."
+      ),
       true
     );
     select.focus();
@@ -147,7 +166,7 @@ export function initRaceStart(race) {
   geo.addEventListener("click", async () => {
     geo.disabled = true;
     geo.setAttribute("aria-busy", "true");
-    setNote("Buscando tu ubicación...");
+    setNote(t("Buscando tu ubicación...", "Finding your location..."));
 
     if (!navigator.geolocation) {
       await tryNetworkFallback();
@@ -158,7 +177,10 @@ export function initRaceStart(race) {
     if (prePerm === "denied") {
       finishBusy();
       setNote(
-        "Permiso de ubicación bloqueado en el navegador. Actívalo o elige una salida en la lista.",
+        t(
+          "Permiso de ubicación bloqueado en el navegador. Actívalo o elige una salida en la lista.",
+          "Location permission blocked in browser. Enable it or choose a starting point in the list."
+        ),
         true
       );
       select.focus();
@@ -177,7 +199,10 @@ export function initRaceStart(race) {
           if (postPerm !== "granted") {
             finishBusy();
             setNote(
-              "Permiso de ubicación bloqueado en el navegador. Actívalo o elige una salida en la lista.",
+              t(
+                "Permiso de ubicación bloqueado en el navegador. Actívalo o elige una salida en la lista.",
+                "Location permission blocked in browser. Enable it or choose a starting point in the list."
+              ),
               true
             );
             select.focus();

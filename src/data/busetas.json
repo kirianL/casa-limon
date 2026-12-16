@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "verified_at": "2026-12-16",
+  "source_note": "Tarifas reguladas por ARESEP verificadas en Autotransportes MEPE (mepecr.com) y Grupo Caribeños Ruta 703 (granterminaldelcaribecr.com), más servicio fluvial en La Pavona.",
+  "routes": [
+    {
+      "route": "San José a Limón",
+      "operator": "Grupo Caribeños, Ruta 703",
+      "frequency": "Cada ~1 h (5:00 a 19:30)",
+      "fare_crc": "₡4.270 (por Turrialba ₡4.860)"
+    },
+    {
+      "route": "San José a Cahuita",
+      "operator": "MEPE, Atlántico Norte",
+      "frequency": "6:00, 8:00, 10:00, 14:00, 16:00",
+      "fare_crc": "₡6.390"
+    },
+    {
+      "route": "San José a Puerto Viejo",
+      "operator": "MEPE, Atlántico Norte",
+      "frequency": "6:00, 8:00, 10:00, 14:00, 16:00",
+      "fare_crc": "₡7.440"
+    },
+    {
+      "route": "San José a Sixaola",
+      "operator": "MEPE, vía Cahuita y Bribri",
+      "frequency": "5 salidas diarias",
+      "fare_crc": "₡9.130"
+    },
+    {
+      "route": "Limón a Cahuita",
+      "operator": "MEPE, Ruta 36",
+      "frequency": "Cada ~1 h (5:30 a 19:30)",
+      "fare_crc": "₡1.660"
+    },
+    {
+      "route": "Limón a Puerto Viejo",
+      "operator": "MEPE, Ruta 36",
+      "frequency": "Cada ~1 h (5:30 a 19:30)",
+      "fare_crc": "₡2.460"
+    },
+    {
+      "route": "Limón a Manzanillo",
+      "operator": "MEPE, Ruta 36",
+      "frequency": "Conexión Caribe Sur",
+      "fare_crc": "₡3.360"
+    },
+    {
+      "route": "La Pavona a Tortuguero",
+      "operator": "Lancha colectiva (enlace Cariari)",
+      "frequency": "7:00, 9:15, 11:15, 12:45, 15:15, 16:15",
+      "fare_crc": "₡6.000 (ida y vuelta ₡10.000)"
+    }
+  ]
+}

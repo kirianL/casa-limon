@@ -1,43 +1,80 @@
 import { $, formatColones, formatDuration, reducedMotion } from "./helpers.js";
+import { isEn, t } from "./i18n.js";
 import { preload } from "./media.js";
 import { createSwap } from "./swap.js";
 import { rollText } from "./text-roll.js";
 
-const STEPS = [
-  {
-    title: "Traza tu día en Cahuita",
-    command: "ruta Cahuita --desde Limón",
-    status: "Listo para salir",
-    running: "Saliendo del muelle",
-    runningLabel: "Saliendo...",
-    art: "demo-1.png",
-    alt: "Gráfica pixelada de una buseta roja y blanca esperando en un camino de Cahuita, entre palmas y mar.",
-    minutes: 200,
-    cost: 7400,
-  },
-  {
-    title: "Camina Punta Cahuita",
-    command: "parada Punta Cahuita --snorkel",
-    status: "En ruta",
-    running: "En ruta",
-    runningLabel: "En ruta...",
-    art: "demo-2.png",
-    alt: "Gráfica pixelada del arrecife de Cahuita visto desde el agua, con peces, corales y un bote.",
-    minutes: 365,
-    cost: 12900,
-  },
-  {
-    title: "Guarda el día en tu cuaderno",
-    command: "cuaderno guardar --día 1",
-    status: "Guardando en tu cuaderno",
-    running: "Guardando en tu cuaderno",
-    runningLabel: "Guardando...",
-    art: "demo-3.png",
-    alt: "Gráfica pixelada de una pasarela de madera al atardecer sobre el mar, con palmas a los lados.",
-    minutes: 495,
-    cost: 18500,
-  },
-];
+const STEPS = isEn
+  ? [
+      {
+        title: "Plot your day in Cahuita",
+        command: "route Cahuita --from Limon",
+        status: "Ready to roll",
+        running: "Leaving the pier",
+        runningLabel: "Departing...",
+        art: "demo-1.png",
+        alt: "Pixel art of a red and white coastal bus waiting on a Cahuita road surrounded by palms and sea.",
+        minutes: 200,
+        cost: 7400,
+      },
+      {
+        title: "Walk Punta Cahuita",
+        command: "stop Punta Cahuita --snorkel",
+        status: "On the trail",
+        running: "On the trail",
+        runningLabel: "Exploring...",
+        art: "demo-2.png",
+        alt: "Pixel art of Cahuita's coral reef seen underwater with tropical fish and a small boat.",
+        minutes: 365,
+        cost: 12900,
+      },
+      {
+        title: "Save the day in your log",
+        command: "notebook save --day 1",
+        status: "Saving to notebook",
+        running: "Saving to notebook",
+        runningLabel: "Saving...",
+        art: "demo-3.png",
+        alt: "Pixel art of a wooden coastal boardwalk over the water at dusk framed by palms.",
+        minutes: 495,
+        cost: 18500,
+      },
+    ]
+  : [
+      {
+        title: "Traza tu día en Cahuita",
+        command: "ruta Cahuita --desde Limón",
+        status: "Listo para salir",
+        running: "Saliendo del muelle",
+        runningLabel: "Saliendo...",
+        art: "demo-1.png",
+        alt: "Gráfica pixelada de una buseta roja y blanca esperando en un camino de Cahuita, entre palmas y mar.",
+        minutes: 200,
+        cost: 7400,
+      },
+      {
+        title: "Camina Punta Cahuita",
+        command: "parada Punta Cahuita --snorkel",
+        status: "En ruta",
+        running: "En ruta",
+        runningLabel: "En ruta...",
+        art: "demo-2.png",
+        alt: "Gráfica pixelada del arrecife de Cahuita visto desde el agua, con peces, corales y un bote.",
+        minutes: 365,
+        cost: 12900,
+      },
+      {
+        title: "Guarda el día en tu cuaderno",
+        command: "cuaderno guardar --día 1",
+        status: "Guardando en tu cuaderno",
+        running: "Guardando en tu cuaderno",
+        runningLabel: "Guardando...",
+        art: "demo-3.png",
+        alt: "Gráfica pixelada de una pasarela de madera al atardecer sobre el mar, con palmas a los lados.",
+        minutes: 495,
+        cost: 18500,
+      },
+    ];
 
 export function initDemo() {
   const cli = $("[data-demo]");
@@ -81,7 +118,7 @@ export function initDemo() {
     const step = STEPS[i];
     title.textContent = step.title;
     command.textContent = step.command;
-    rollText(count, `Paso ${i + 1} de 3`, { duration: 200, stagger: 12 });
+    rollText(count, t(`Paso ${i + 1} de 3`, `Step ${i + 1} of 3`), { duration: 200, stagger: 12 });
     showArt(step);
     rollText(state, step.status, { rollBy: "word", stagger: 24 });
     lamp.classList.toggle("on", i > 0);
@@ -97,17 +134,17 @@ export function initDemo() {
     if (index < STEPS.length - 1) {
       index += 1;
       renderStep(index);
-      rollText(runLabel, "Ejecutar plan", { duration: 200, stagger: 12 });
+      rollText(runLabel, t("Ejecutar plan", "Run plan"), { duration: 200, stagger: 12 });
       setIcon("i-play");
     } else {
       clearFinishAnims();
       finished = true;
       cli.classList.add("finished");
-      rollText(state, "Completo", { rollBy: "word", stagger: 24 });
+      rollText(state, t("Completo", "Complete"), { rollBy: "word", stagger: 24 });
       lamp.classList.add("on");
-      title.textContent = "Tu día está guardado.";
+      title.textContent = t("Tu día está guardado.", "Your day is saved.");
       again.hidden = false;
-      rollText(runLabel, "Volver a empezar", { duration: 200, stagger: 12 });
+      rollText(runLabel, t("Volver a empezar", "Start over"), { duration: 200, stagger: 12 });
       setIcon("i-replay");
 
       const reduce = reducedMotion();
@@ -185,7 +222,7 @@ export function initDemo() {
     cli.classList.remove("finished");
     again.hidden = true;
     run.removeAttribute("aria-disabled");
-    rollText(runLabel, "Ejecutar plan", { duration: 200, stagger: 12 });
+    rollText(runLabel, t("Ejecutar plan", "Run plan"), { duration: 200, stagger: 12 });
     setIcon("i-play");
     usage.textContent = "0 min, ₡0";
     lamp.classList.remove("on", "off");

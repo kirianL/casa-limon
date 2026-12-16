@@ -1,14 +1,18 @@
 import "./styles.css";
+import { initLangSwitch } from "./js/i18n.js";
 import { initMenu } from "./js/menu.js";
 import { initInstall } from "./js/install.js";
 import { initLake } from "./js/lake.js";
 import { initFeatures } from "./js/features.js";
 import { initDemo } from "./js/demo.js";
+import { initWeather } from "./js/weather.js";
+import { initSeason } from "./js/season.js";
 import { initRace } from "./js/race.js";
 import { initRaceStart } from "./js/race-start.js";
 import { initRaceMap } from "./js/race-map.js";
 import { initPricing } from "./js/pricing.js";
 import { initDialogs } from "./js/dialogs.js";
+import { initNotebook } from "./js/notebook.js";
 import { initJetty } from "./js/jetty.js";
 import { initClock } from "./js/clock.js";
 import { initImages } from "./js/images.js";
@@ -21,16 +25,31 @@ initImages();
 initSmoothScroll();
 initTheme();
 initMenu();
+initLangSwitch();
 initDetails();
 initInstall();
 initLake();
 initFeatures();
 initDemo();
+initWeather();
+initSeason();
 const dialogs = initDialogs();
 const race = initRace();
 const raceStart = initRaceStart(race);
-const raceMap = initRaceMap({ race, raceStart, dialogs });
-initPricing({ onSelectMapStop: (id) => raceMap?.selectStop(id) });
+let notebook = null;
+const syncNotebook = (root) => notebook?.syncButtons(root);
+
+const raceMap = initRaceMap({ race, raceStart, dialogs, onSyncNotebook: syncNotebook });
+const pricing = initPricing({
+  onSelectMapStop: (id) => raceMap?.selectStop(id),
+  onSyncNotebook: syncNotebook,
+});
+notebook = initNotebook({
+  getOriginState: () => raceMap?.getOriginState(),
+  getPricingState: () => pricing?.getPricingState(),
+  dialogs,
+});
+notebook.syncButtons(document);
 initJetty();
 initClock();
 

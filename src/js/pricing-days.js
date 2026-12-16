@@ -1,4 +1,5 @@
 import { $, $$, formatColones as money, plural } from "./helpers.js";
+import { t } from "./i18n.js";
 import {
   LODGING, PLACES, RHYTHMS, FOOD, STOP, PRESETS, daysTotal, tierForStops,
 } from "./pricing-data.js";
@@ -46,7 +47,12 @@ export function initDays(onChange) {
     const difference = differenceFor(button);
     if (!difference) return;
     const strong = document.createElement("strong");
-    strong.textContent = delta === 0 ? "Sin cambio" : delta > 0 ? `+${fmt(delta)}` : `${fmt(-delta)} menos`;
+    strong.textContent =
+      delta === 0
+        ? t("Sin cambio", "No change")
+        : delta > 0
+          ? `+${fmt(delta)}`
+          : t(`${fmt(-delta)} menos`, `${fmt(-delta)} less`);
     const note = document.createElement("p");
     note.textContent = `${preset.why} Total: ${fmt(total)}.`;
     const wrapper = document.createElement("div");
@@ -64,13 +70,19 @@ export function initDays(onChange) {
     const totalStops = rhythm.stops * state.days;
     const total = daysTotal(state);
 
+    const daysWord = plural(state.days, t("día", "day"), t("días", "days"));
+    const stopsWord = plural(totalStops, t("parada", "stop"), t("paradas", "stops"));
+
     slider.value = String(state.days);
-    daysValue.textContent = plural(state.days, "día", "días");
+    daysValue.textContent = daysWord;
     totalEl.textContent = fmt(total);
-    totalNote.textContent = `por ${plural(state.days, "día", "días")} en ${place.name}`;
+    totalNote.textContent = t(`por ${daysWord} en ${place.name}`, `for ${daysWord} in ${place.name}`);
     calc.textContent = `${fmt(lodging.night)} × ${state.days} + ${fmt(FOOD)} × ${state.days} + ${fmt(STOP)} × ${totalStops} + ${fmt(place.base)} × ${state.days}`;
-    explain.textContent = `${lodging.name} en ${place.name}, ${plural(state.days, "día", "días")} de comida y transporte base, ${plural(totalStops, "parada", "paradas")} a ₡2.500.`;
-    head.textContent = `Por ${plural(state.days, "día", "días")}`;
+    explain.textContent = t(
+      `${lodging.name} en ${place.name}, ${daysWord} de comida y transporte base, ${stopsWord} a ₡2.500.`,
+      `${lodging.name} in ${place.name}, ${daysWord} of food and local transport, ${stopsWord} at ₡2.500.`
+    );
+    head.textContent = t(`Por ${daysWord}`, `For ${daysWord}`);
 
     choices.forEach((button) => {
       const group = button.dataset.choice;
@@ -105,7 +117,10 @@ export function initDays(onChange) {
         preset.lodging === state.lodging && preset.place === state.place && preset.rhythm === state.rhythm
       );
     });
-    presetsNote.textContent = `Para ${plural(state.days, "día", "días")}, con hospedaje, comida, base y paradas. Primero los más económicos.`;
+    presetsNote.textContent = t(
+      `Para ${plural(state.days, "día", "días")}, con hospedaje, comida, base y paradas. Primero los más económicos.`,
+      `For ${plural(state.days, "day", "days")}, covering stay, food, base transport, and stops. Lowest cost first.`
+    );
   };
 
   slider.addEventListener("input", () => {
@@ -174,5 +189,12 @@ export function initDays(onChange) {
 
   return {
     getState: () => ({ lodging: state.lodging, place: state.place }),
+    getSummary: () => ({
+      mode: "days",
+      summary: t(
+        `${plural(state.days, "día", "días")}, ${LODGING[state.lodging].name.toLowerCase()} en ${PLACES[state.place].name}, ritmo ${RHYTHMS[state.rhythm].name.toLowerCase()}, total ${fmt(daysTotal(state))}`,
+        `${plural(state.days, "day", "days")}, ${LODGING[state.lodging].name.toLowerCase()} in ${PLACES[state.place].name}, ${RHYTHMS[state.rhythm].name.toLowerCase()} pace, total ${fmt(daysTotal(state))}`
+      ),
+    }),
   };
 }

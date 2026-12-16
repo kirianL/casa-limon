@@ -1,4 +1,5 @@
 import { $, $$, plural } from "./helpers.js";
+import { isEn, t } from "./i18n.js";
 import { animateHeight, reconcileList } from "./height.js";
 import { scrollToId } from "./scroll.js";
 import {
@@ -6,6 +7,7 @@ import {
   FOOD_MAP_STOPS,
   FOOD_CATEGORY_LABELS,
   FOOD_CATEGORY_PLURALS,
+  getFoodCopy,
   filterFoodListings,
   formatFoodPrice,
   formatFoodDishes,
@@ -24,7 +26,7 @@ function createExternalLink(url, label, placeName) {
 
   const sr = document.createElement("span");
   sr.className = "sr";
-  sr.textContent = ` de ${placeName}`;
+  sr.textContent = isEn ? ` for ${placeName}` : ` de ${placeName}`;
   link.appendChild(sr);
   return link;
 }
@@ -32,6 +34,8 @@ function createExternalLink(url, label, placeName) {
 function buildFoodRow(item, showCategory) {
   const row = document.createElement("li");
   row.className = "stay-row food-row";
+
+  const copy = getFoodCopy(item);
 
   const main = document.createElement("div");
   main.className = "stay-main";
@@ -51,7 +55,7 @@ function buildFoodRow(item, showCategory) {
     metaParts.push(item.zone);
   }
   if (item.vegetarian_friendly) {
-    metaParts.push("opciones vegetarianas");
+    metaParts.push(t("opciones vegetarianas", "vegetarian options"));
   }
 
   const zone = document.createElement("span");
@@ -61,7 +65,7 @@ function buildFoodRow(item, showCategory) {
   top.append(name, zone);
   main.appendChild(top);
 
-  const dishesText = formatFoodDishes(item.signature_dishes);
+  const dishesText = formatFoodDishes(copy.dishes);
   if (dishesText) {
     const dish = document.createElement("p");
     dish.className = "food-dish";
@@ -69,14 +73,14 @@ function buildFoodRow(item, showCategory) {
     main.appendChild(dish);
   }
 
-  if (item.summary_es) {
+  if (copy.summary) {
     const summary = document.createElement("p");
     summary.className = "stay-summary";
-    summary.textContent = item.summary_es;
+    summary.textContent = copy.summary;
     main.appendChild(summary);
   }
 
-  const highlightsText = formatFoodHighlights(item.highlights);
+  const highlightsText = formatFoodHighlights(copy.highlights);
   if (highlightsText) {
     const highlights = document.createElement("p");
     highlights.className = "stay-highlights";
@@ -97,21 +101,34 @@ function buildFoodRow(item, showCategory) {
   price.append(strongPrice, document.createTextNode(" "), unitSpan);
   side.appendChild(price);
 
-  if (item.hours_summary_es) {
+  if (copy.hours) {
     const hours = document.createElement("p");
     hours.className = "food-hours";
-    hours.textContent = item.hours_summary_es;
+    hours.textContent = copy.hours;
     side.appendChild(hours);
   }
 
   const links = document.createElement("div");
   links.className = "stay-links";
-  const official = createExternalLink(item.links?.official_website, "Sitio oficial", item.name);
-  const institutional = createExternalLink(item.links?.institutional_url, "Fuente ICT / CATCCAS", item.name);
+  const official = createExternalLink(item.links?.official_website, t("Sitio oficial", "Official site"), item.name);
+  const institutional = createExternalLink(item.links?.institutional_url, t("Fuente ICT / CATCCAS", "ICT / CATCCAS source"), item.name);
   const maps = createExternalLink(item.links?.google_maps_url, "Google Maps", item.name);
+  const noteBtn = document.createElement("button");
+  noteBtn.className = "text-button";
+  noteBtn.type = "button";
+  noteBtn.dataset.notebookToggle = "";
+  noteBtn.dataset.nbKind = "food";
+  noteBtn.dataset.nbId = item.id;
+  noteBtn.dataset.nbLabel = item.name;
+  noteBtn.dataset.nbDetail = item.price_range_crc
+    ? `${primary}`
+    : copy.dishes?.[0] || FOOD_PLACE_LABELS[item.place] || t("Caribe", "Caribbean");
+  noteBtn.setAttribute("aria-pressed", "false");
+  noteBtn.textContent = t("Anotar", "Save");
   if (official) links.appendChild(official);
   else if (institutional) links.appendChild(institutional);
   if (maps) links.appendChild(maps);
+  links.appendChild(noteBtn);
   side.appendChild(links);
 
   row.append(main, side);
@@ -129,7 +146,7 @@ function updateFoodRow(row, item, showCategory) {
     metaParts.push(item.zone);
   }
   if (item.vegetarian_friendly) {
-    metaParts.push("opciones vegetarianas");
+    metaParts.push(t("opciones vegetarianas", "vegetarian options"));
   }
   const nextZone = metaParts.join(", ");
   if (zoneEl.textContent !== nextZone) {
@@ -137,7 +154,7 @@ function updateFoodRow(row, item, showCategory) {
   }
 }
 
-export function initFood({ onSelectMapStop } = {}) {
+export function initFood({ onSelectMapStop, onSyncNotebook } = {}) {
   const root = $("[data-food]");
   if (!root) return null;
 
@@ -161,14 +178,18 @@ export function initFood({ onSelectMapStop } = {}) {
   const render = ({ animate = false } = {}) => {
     const placeLabel = FOOD_PLACE_LABELS[state.zone] || FOOD_PLACE_LABELS.all;
     const nextTitle =
-      state.zone === "all" ? "Dónde comer en el Caribe" : `Dónde comer en ${placeLabel}`;
+      state.zone === "all"
+        ? t("Dónde comer en el Caribe", "Where to eat in the Caribbean")
+        : t(`Dónde comer en ${placeLabel}`, `Where to eat in ${placeLabel}`);
     if (titleEl && titleEl.textContent !== nextTitle) {
       titleEl.textContent = nextTitle;
     }
 
     if (leadEl) {
-      leadEl.textContent =
-        "Listado curado y verificado con fuentes del ICT, CATCCAS y cartas oficiales. Confirma horarios antes de salir.";
+      leadEl.textContent = t(
+        "Listado curado y verificado con fuentes del ICT, CATCCAS y cartas oficiales. Confirma horarios antes de salir.",
+        "Curated directory verified with ICT, CATCCAS, and official menus. Confirm opening hours before heading out."
+      );
     }
 
     zoneButtons.forEach((button) => {
@@ -190,9 +211,16 @@ export function initFood({ onSelectMapStop } = {}) {
     if (countEl) {
       const [one, many] = FOOD_CATEGORY_PLURALS[state.category] || FOOD_CATEGORY_PLURALS.all;
       const noun = filtered.length === 1 ? one : many;
-      const vegSuffix = state.vegOnly ? " con opciones vegetarianas" : "";
-      const area = state.zone === "all" ? "Limón, Cahuita y Puerto Viejo" : placeLabel;
-      countEl.textContent = `${filtered.length} ${noun}${vegSuffix} en ${area}, verificación al 16 de diciembre de 2026.`;
+      const vegSuffix = state.vegOnly
+        ? t(" con opciones vegetarianas", " with vegetarian options")
+        : "";
+      const area = state.zone === "all"
+        ? t("Limón, Cahuita y Puerto Viejo", "Limón, Cahuita, and Puerto Viejo")
+        : placeLabel;
+      countEl.textContent = t(
+        `${filtered.length} ${noun}${vegSuffix} en ${area}, verificación al 16 de diciembre de 2026.`,
+        `${filtered.length} ${noun}${vegSuffix} in ${area}, verified December 16, 2026.`
+      );
     }
 
     if (moreBtn) {
@@ -203,7 +231,9 @@ export function initFood({ onSelectMapStop } = {}) {
         const remaining = filtered.length - INITIAL_LIMIT;
         const label = $(".food-more-label", moreBtn);
         if (label) {
-          label.textContent = state.expanded ? "Mostrar menos" : `Ver ${plural(remaining, "lugar", "lugares")} más`;
+          label.textContent = state.expanded
+            ? t("Mostrar menos", "Show less")
+            : t(`Ver ${plural(remaining, "lugar", "lugares")} más`, `Show ${remaining} more`);
         }
       }
     }
@@ -213,7 +243,10 @@ export function initFood({ onSelectMapStop } = {}) {
         const empty = document.createElement("li");
         empty.className = "stay-empty";
         empty.dataset.key = "__empty__";
-        empty.textContent = 'No hay locales para ese filtro. Prueba en "Todos" o cambia la zona.';
+        empty.textContent = t(
+          'No hay locales para ese filtro. Prueba en "Todos" o cambia la zona.',
+          'No places match that filter. Try switching to "All" or another zone.'
+        );
         listEl.replaceChildren(empty);
         return;
       }
@@ -225,6 +258,7 @@ export function initFood({ onSelectMapStop } = {}) {
         update: (row, item) => updateFoodRow(row, item, showCategory),
         animate,
       });
+      onSyncNotebook?.(listEl);
     };
 
     if (animate && !root.hidden) {

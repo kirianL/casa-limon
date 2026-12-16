@@ -7,7 +7,7 @@ import { initStays } from "./stays.js";
 import { initFood } from "./food.js";
 import { scrollToId } from "./scroll.js";
 
-export function initPricing({ onSelectMapStop } = {}) {
+export function initPricing({ onSelectMapStop, onSyncNotebook } = {}) {
   const daysTab = $("#mode-days");
   const budgetTab = $("#mode-budget");
   const daysPanel = $("#calc-days");
@@ -17,8 +17,8 @@ export function initPricing({ onSelectMapStop } = {}) {
 
   preload(["/assets/art/fleet-0.png", "/assets/art/fleet-1.png", "/assets/art/fleet-2.png", "/assets/art/fleet-3.png"]);
 
-  const stays = initStays();
-  const food = initFood({ onSelectMapStop });
+  const stays = initStays({ onSyncNotebook });
+  const food = initFood({ onSelectMapStop, onSyncNotebook });
 
   const syncDirectories = (state, options) => {
     stays?.sync(state, options);
@@ -105,5 +105,12 @@ export function initPricing({ onSelectMapStop } = {}) {
     showDirectoryTab(false, { animate: false });
   }
 
-  return { stays, food, days, budget, openFoodTab };
+  return {
+    stays,
+    food,
+    days,
+    budget,
+    openFoodTab,
+    getPricingState: () => (!daysPanel.hidden ? days?.getSummary() : budget?.getSummary()),
+  };
 }

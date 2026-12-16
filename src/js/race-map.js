@@ -1,4 +1,5 @@
 import { $ } from "./helpers.js";
+import { t } from "./i18n.js";
 import {
   STOPS,
   STOP_DIALOGS,
@@ -255,19 +256,21 @@ function scanlineFill(pts, W, H, onPixel) {
   }
 }
 
-export function initRaceMap({ race, raceStart, dialogs } = {}) {
+export function initRaceMap({ race, raceStart, dialogs, onSyncNotebook } = {}) {
   const root = $("[data-race-map]");
   if (!root || !race) return null;
 
   const stage = $("[data-map-stage]", root);
   const canvas = $("[data-map-canvas]", root);
   const pinsWrap = $("[data-map-pins]", root);
+  const infoEl = $(".map-info", root);
   const originBeacon = $("[data-map-origin-pin]", root);
   const nameEl = $("[data-map-stop-name]", root);
   const timeEl = $("[data-map-time]", root);
   const routeEl = $("[data-map-route]", root);
   const setOriginBtn = $("[data-map-set-origin]", root);
   const openNoteBtn = $("[data-map-open-note]", root);
+  const annotateBtn = $("[data-map-annotate]", root);
 
   if (!stage || !canvas || !pinsWrap) return null;
   const ctx = canvas.getContext("2d");
@@ -661,7 +664,7 @@ export function initRaceMap({ race, raceStart, dialogs } = {}) {
       btn.style.top = `${((py + 0.5) / H) * 100}%`;
 
       const meta = LABEL_META[stop.id] || { tier: "detail", pos: "right" };
-      const labelText = stop.name.replace(" centro", "");
+      const labelText = stop.name.replace(/\s+(?:centro|town)$/, "");
       const cssW = stageWidth || stage.clientWidth || 328;
       const cssH = stageHeight || (cssW * H) / W;
       const cssX = ((px + 0.5) / W) * cssW;
@@ -685,8 +688,8 @@ export function initRaceMap({ race, raceStart, dialogs } = {}) {
         const isOrigin = stop.id === state.origin.id;
         const minutes = state.times[stop.id] ?? 0;
         const timeStr = isOrigin
-          ? "salida actual"
-          : `${formatCompactTime(minutes)} desde ${state.origin.name}`;
+          ? t("salida actual", "current origin")
+          : t(`${formatCompactTime(minutes)} desde ${state.origin.name}`, `${formatCompactTime(minutes)} from ${state.origin.name}`);
         btn.setAttribute("aria-label", `${stop.name}, ${timeStr}`);
       }
     });
@@ -760,12 +763,12 @@ export function initRaceMap({ race, raceStart, dialogs } = {}) {
 
     if (nameEl) nameEl.textContent = stop.name;
     if (timeEl) {
-      timeEl.textContent = isOrigin ? "Salida" : formatCompactTime(minutes);
+      timeEl.textContent = isOrigin ? t("Salida", "Origin") : formatCompactTime(minutes);
     }
     if (routeEl) {
       routeEl.textContent = isOrigin
         ? state.origin.routeNote
-        : placeMeta?.routeNote || "Corredor del Caribe";
+        : placeMeta?.routeNote || t("Corredor del Caribe", "Caribbean corridor");
     }
     if (setOriginBtn) {
       setOriginBtn.hidden = isOrigin || !placeMeta;
@@ -775,6 +778,15 @@ export function initRaceMap({ race, raceStart, dialogs } = {}) {
       openNoteBtn.hidden = !dialogKey;
       openNoteBtn.dataset.noteKey = dialogKey || "";
       openNoteBtn.dataset.noteTitle = stop.name;
+    }
+    if (annotateBtn) {
+      annotateBtn.dataset.nbKind = "stops";
+      annotateBtn.dataset.nbId = stop.id;
+      annotateBtn.dataset.nbLabel = stop.name;
+      annotateBtn.dataset.nbDetail = isOrigin
+        ? t("salida", "origin")
+        : placeMeta?.routeNote || t("Corredor del Caribe", "Caribbean corridor");
+      onSyncNotebook?.(annotateBtn.parentElement);
     }
   };
 
@@ -919,6 +931,16 @@ export function initRaceMap({ race, raceStart, dialogs } = {}) {
     });
   });
 
+  const clearHover = () => {
+    if (!state.hoveredId) return;
+    state.hoveredId = null;
+    race.highlightLane(null);
+    flushOverlay();
+  };
+
+  infoEl?.addEventListener("pointerenter", clearHover);
+  infoEl?.addEventListener("focusin", clearHover);
+
   setOriginBtn?.addEventListener("click", () => {
     const targetStop = setOriginBtn.dataset.targetStop;
     if (targetStop) raceStart?.selectPlace(targetStop);
@@ -984,5 +1006,6 @@ export function initRaceMap({ race, raceStart, dialogs } = {}) {
       state.hoveredId = null;
       flushOverlay();
     },
+    getOriginState: () => ({ origin: state.origin, times: state.times }),
   };
 }

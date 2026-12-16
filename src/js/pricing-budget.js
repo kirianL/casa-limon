@@ -1,4 +1,5 @@
 import { $, $$, formatColones as money, plural, reducedMotion } from "./helpers.js";
+import { t } from "./i18n.js";
 import {
   LODGING, FOOD, STOP, TRANSPORT, SCENARIOS, budgetBase, budgetStops, tierForStops,
 } from "./pricing-data.js";
@@ -56,12 +57,26 @@ export function initBudget(onChange) {
     const delta = stops - previousStops;
     const difference = button.parentElement.querySelector(".difference");
     if (!difference) return;
+    const stopOne = t("parada", "stop");
+    const stopMany = t("paradas", "stops");
     const strong = document.createElement("strong");
-    strong.textContent = delta === 0 ? "Sin cambio" : delta > 0 ? `+${plural(delta, "parada", "paradas")}` : `${plural(-delta, "parada", "paradas")} menos`;
+    strong.textContent =
+      delta === 0
+        ? t("Sin cambio", "No change")
+        : delta > 0
+          ? `+${plural(delta, stopOne, stopMany)}`
+          : t(`${plural(-delta, stopOne, stopMany)} menos`, `${plural(-delta, stopOne, stopMany)} less`);
     const note = document.createElement("p");
-    note.textContent = base === previousBase
-      ? `La base sigue en ${fmt(base)}. Con ${fmt(state.budget)} alcanza para ${plural(stops, "parada", "paradas")}.`
-      : `La base pasa de ${fmt(previousBase)} a ${fmt(base)}. Con ${fmt(state.budget)} alcanza para ${plural(stops, "parada", "paradas")}.`;
+    note.textContent =
+      base === previousBase
+        ? t(
+            `La base sigue en ${fmt(base)}. Con ${fmt(state.budget)} alcanza para ${plural(stops, stopOne, stopMany)}.`,
+            `Base stays at ${fmt(base)}. ${fmt(state.budget)} covers ${plural(stops, stopOne, stopMany)}.`
+          )
+        : t(
+            `La base pasa de ${fmt(previousBase)} a ${fmt(base)}. Con ${fmt(state.budget)} alcanza para ${plural(stops, stopOne, stopMany)}.`,
+            `Base shifts from ${fmt(previousBase)} to ${fmt(base)}. ${fmt(state.budget)} covers ${plural(stops, stopOne, stopMany)}.`
+          );
     const wrapper = document.createElement("div");
     wrapper.append(strong, note);
     difference.replaceChildren(wrapper);
@@ -75,16 +90,27 @@ export function initBudget(onChange) {
     const base = budgetBase(state.lodging);
     const stops = budgetStops(state.budget, state.lodging);
 
+    const stopOne = t("parada", "stop");
+    const stopMany = t("paradas", "stops");
+    const stopsWord = plural(stops, stopOne, stopMany);
+
     if (syncSlider) {
       slider.value = String(state.budget);
     }
     valueEl.textContent = fmt(state.budget);
-    stopsEl.textContent = stops === 0 ? "Sin paradas" : `${plural(stops, "parada", "paradas")} al día`;
-    noteEl.textContent = `con ${fmt(state.budget)} por persona`;
-    calcEl.textContent = `(${fmt(state.budget)} − ${fmt(lodging.night)} − ${fmt(FOOD)} − ${fmt(TRANSPORT)}) ÷ ${fmt(STOP)} = ${plural(stops, "parada", "paradas")}`;
-    explainEl.textContent = state.budget < base
-      ? `El presupuesto no alcanza la base de ${fmt(base)}; sube el monto o cambia de hospedaje.`
-      : `Base de ${lodging.name.toLowerCase()}, comida y transporte: ${fmt(base)}. Cada parada extra cuesta ₡2.500.`;
+    stopsEl.textContent = stops === 0 ? t("Sin paradas", "No extra stops") : t(`${stopsWord} al día`, `${stopsWord} a day`);
+    noteEl.textContent = t(`con ${fmt(state.budget)} por persona`, `at ${fmt(state.budget)} per person`);
+    calcEl.textContent = `(${fmt(state.budget)} − ${fmt(lodging.night)} − ${fmt(FOOD)} − ${fmt(TRANSPORT)}) ÷ ${fmt(STOP)} = ${stopsWord}`;
+    explainEl.textContent =
+      state.budget < base
+        ? t(
+            `El presupuesto no alcanza la base de ${fmt(base)}; sube el monto o cambia de hospedaje.`,
+            `Budget falls short of the ${fmt(base)} daily base; raise the budget or pick a lighter stay.`
+          )
+        : t(
+            `Base de ${lodging.name.toLowerCase()}, comida y transporte: ${fmt(base)}. Cada parada extra cuesta ₡2.500.`,
+            `Daily base for ${lodging.name.toLowerCase()}, food, and transit: ${fmt(base)}. Extra stops cost ₡2.500.`
+          );
 
     choices.forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.value === state.lodging));
@@ -102,7 +128,7 @@ export function initBudget(onChange) {
       );
       const sub = $("span > span", button);
       if (sub) {
-        sub.textContent = `${scenario.detail}, ${plural(budgetStops(scenario.budget, scenario.lodging), "parada", "paradas")}`;
+        sub.textContent = `${scenario.detail}, ${plural(budgetStops(scenario.budget, scenario.lodging), stopOne, stopMany)}`;
       }
     });
 
@@ -143,10 +169,13 @@ export function initBudget(onChange) {
       const rail = $(".bar-rail > span", button);
       rail?.style.setProperty("--w", `${((item.stops / max) * 100).toFixed(1)}%`);
       const value = $(".bar-value", button);
-      if (value) value.textContent = plural(item.stops, "parada", "paradas");
+      if (value) value.textContent = plural(item.stops, t("parada", "stop"), t("paradas", "stops"));
       button.classList.toggle("mine", item.key === state.lodging);
     });
-    barsNote.textContent = `Con ${fmt(state.budget)} por persona. Más paradas por día aparecen primero.`;
+    barsNote.textContent = t(
+      `Con ${fmt(state.budget)} por persona. Más paradas por día aparecen primero.`,
+      `With ${fmt(state.budget)} per person. Most daily stops listed first.`
+    );
 
     window.clearTimeout(fleetTimer);
     if (syncFleet) {
@@ -258,5 +287,16 @@ export function initBudget(onChange) {
 
   return {
     getState: () => ({ lodging: state.lodging }),
+    getSummary: () => {
+      const stops = budgetStops(state.budget, state.lodging);
+      const stopsWord = plural(stops, t("parada", "stop"), t("paradas", "stops"));
+      return {
+        mode: "budget",
+        summary: t(
+          `${fmt(state.budget)} por persona, ${LODGING[state.lodging].name.toLowerCase()}, ${stops === 0 ? "sin paradas extra" : `${stopsWord} al día`}`,
+          `${fmt(state.budget)} per person, ${LODGING[state.lodging].name.toLowerCase()}, ${stops === 0 ? "no extra stops" : `${stopsWord} a day`}`
+        ),
+      };
+    },
   };
 }

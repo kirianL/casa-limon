@@ -1,21 +1,37 @@
 import { $, $$ } from "./helpers.js";
+import { isEn } from "./i18n.js";
 import { preload } from "./media.js";
 import { createSwap } from "./swap.js";
 
-const STATES = [
-  {
-    a: { label: "4 oficios", next: "Sumar el faro", alt: "Gráfica pixelada del muelle de Limón de noche, con grúa, contenedores y un faro apagado." },
-    b: { label: "5 oficios", next: "Apagar el faro", alt: "Gráfica pixelada del muelle de Limón de noche, con grúa, contenedores y el faro encendido." },
-  },
-  {
-    a: { label: "Olla lenta", next: "Encender el fogón", alt: "Gráfica pixelada de una cocina de madera junto al mar, con una olla humeando sobre el fogón." },
-    b: { label: "Olla lista", next: "Servir la mesa", alt: "Gráfica pixelada de una cocina de madera junto al mar, con la mesa servida y los platos humeando." },
-  },
-  {
-    a: { label: "Afina la guitarra", next: "Afinar", alt: "Gráfica pixelada de un porche frente al mar, con una guitarra apoyada y la luna sobre el agua." },
-    b: { label: "En ritmo", next: "Bajar el volumen", alt: "Gráfica pixelada de un porche frente al mar, con la guitarra sonando y notas musicales en el aire." },
-  },
-];
+const STATES = isEn
+  ? [
+      {
+        a: { label: "4 trades", next: "Light the beacon", alt: "Pixel art of the Limón pier at night with crane, containers, and an unlit lighthouse." },
+        b: { label: "5 trades", next: "Dim the beacon", alt: "Pixel art of the Limón pier at night with crane, containers, and the lighthouse beam lit." },
+      },
+      {
+        a: { label: "Slow pot", next: "Light the stove", alt: "Pixel art of a seaside wooden kitchen with a steaming pot simmering on the stove." },
+        b: { label: "Table set", next: "Serve the meal", alt: "Pixel art of a seaside wooden kitchen with the table set and hot plates steaming." },
+      },
+      {
+        a: { label: "Tune up", next: "Tune", alt: "Pixel art of a coastal wooden porch with a resting guitar and moonlight on the water." },
+        b: { label: "In rhythm", next: "Lower volume", alt: "Pixel art of a coastal wooden porch with guitar strumming and music notes drifting out." },
+      },
+    ]
+  : [
+      {
+        a: { label: "4 oficios", next: "Sumar el faro", alt: "Gráfica pixelada del muelle de Limón de noche, con grúa, contenedores y un faro apagado." },
+        b: { label: "5 oficios", next: "Apagar el faro", alt: "Gráfica pixelada del muelle de Limón de noche, con grúa, contenedores y el faro encendido." },
+      },
+      {
+        a: { label: "Olla lenta", next: "Encender el fogón", alt: "Gráfica pixelada de una cocina de madera junto al mar, con una olla humeando sobre el fogón." },
+        b: { label: "Olla lista", next: "Servir la mesa", alt: "Gráfica pixelada de una cocina de madera junto al mar, con la mesa servida y los platos humeando." },
+      },
+      {
+        a: { label: "Afina la guitarra", next: "Afinar", alt: "Gráfica pixelada de un porche frente al mar, con una guitarra apoyada y la luna sobre el agua." },
+        b: { label: "En ritmo", next: "Bajar el volumen", alt: "Gráfica pixelada de un porche frente al mar, con la guitarra sonando y notas musicales en el aire." },
+      },
+    ];
 
 export function initFeatures() {
   const buttons = $$("[data-feature]");
