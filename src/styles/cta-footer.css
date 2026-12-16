@@ -49,7 +49,7 @@
 .a-jetty {
   position: relative;
   overflow: hidden;
-  height: 204px;
+  height: 224px;
   background: linear-gradient(to bottom, var(--ocean) 0%, var(--ocean) 64%, var(--tide) 65%, var(--ink) 100%);
 }
 
@@ -213,7 +213,7 @@
   }
 
   .a-jetty {
-    height: clamp(204px, 20vw, 288px);
+    height: clamp(224px, 20vw, 288px);
   }
 }
 

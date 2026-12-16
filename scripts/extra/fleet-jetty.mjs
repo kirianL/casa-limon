@@ -1,7 +1,6 @@
-﻿// Fleet scenes (208x31 cells, x6 = 1248x186) and the CTA jetty (480x96 cells, x3 = 1440x288).
+﻿// Fleet scenes (208x31 cells, x6 = 1248x186). Jetty art (640x128) is built by scripts/pixelize-jetty.mjs.
 import { Raster, rgb, mix, rng, clamp, smooth, bayer, SKY_RAMP, WATER_RAMP, pickRamp, savePNG } from '../pixel.mjs';
 import { C, X, paintSky, paintSea, glint, disc, sail, launch, palm } from './common.mjs';
-import { JETTY_W, JETTY_H, PAL, paintLimonBackdrop } from '../../src/js/jetty-art.js';
 
 const OUT = 'public/assets/art';
 
@@ -62,26 +61,8 @@ function cloudBandFleet(r, x0, x1, y, thick, seed) {
   }
 }
 
-/* ============================ Jetty ============================ */
-const PAL_RGB = Object.fromEntries(Object.entries(PAL).map(([k, hex]) => [k, rgb(hex)]));
-
-function jettyArt(lit) {
-  const r = new Raster(JETTY_W, JETTY_H);
-  const px = {
-    set: (x, y, key) => r.set(Math.round(x), Math.round(y), PAL_RGB[key] || C[key]),
-    rect: (x, y, w, h, key) => r.rect(Math.round(x), Math.round(y), Math.round(w), Math.round(h), PAL_RGB[key] || C[key]),
-    hline: (x0, x1, y, key) => r.hline(Math.round(x0), Math.round(x1), Math.round(y), PAL_RGB[key] || C[key]),
-    vline: (x, y0, y1, key) => r.vline(Math.round(x), Math.round(y0), Math.round(y1), PAL_RGB[key] || C[key]),
-    line: (x0, y0, x1, y1, key) => r.line(Math.round(x0), Math.round(y0), Math.round(x1), Math.round(y1), PAL_RGB[key] || C[key]),
-  };
-  paintLimonBackdrop(px, { lit, includeDynamic: true });
-  return r;
-}
-
 export async function buildFleetAndJetty() {
   const counts = [3, 7, 11, 16];
   for (let i = 0; i < counts.length; i++) await savePNG(fleetArt(counts[i]), `${OUT}/fleet-${i}.png`, 6);
-  await savePNG(jettyArt(false), `${OUT}/jetty.png`, 3);
-  await savePNG(jettyArt(true), `${OUT}/jetty-lit.png`, 3);
-  console.log('fleet and jetty written');
+  console.log('fleet written (jetty assets preserved via scripts/pixelize-jetty.mjs)');
 }
