@@ -138,10 +138,10 @@ export const LANDMARKS = [
   },
   {
     id: "punta_uva_y_manzanillo",
-    x: 1060,
+    x: 1058,
     y: 34,
-    w: 88,
-    h: 76,
+    w: 78,
+    h: 74,
     action: "pelicans",
     es: "12/12 Punta Uva, Manzanillo y barco Yicel",
     en: "12/12 Punta Uva, Manzanillo & Yicel Wreck",
@@ -229,48 +229,38 @@ export function buildWideBackdrop(canvasW, img) {
   cx.imageSmoothingEnabled = false;
 
   const worldX = Math.max(0, Math.floor((canvasW - JETTY_W) / 2));
+  const rightX = worldX + JETTY_W;
+  const rightW = canvasW - rightX;
   if (worldX > 0) {
-    // Open sky matching exact #164A2B (top fades transparently like the main sprite)
-    cx.fillStyle = PAL.ocean;
-    cx.fillRect(0, 5, canvasW, 91);
-
-    // Serene continuous Caribbean deep water gradient across entire ultrawide wing width
-    const mixHex = (a, b, t) => {
-      const u = Math.max(0, Math.min(1, t));
-      const pa = parseInt(a.slice(1), 16);
-      const pb = parseInt(b.slice(1), 16);
-      const r = Math.round(((pa >> 16) & 255) + (((pb >> 16) & 255) - ((pa >> 16) & 255)) * u);
-      const g = Math.round(((pa >> 8) & 255) + (((pb >> 8) & 255) - ((pa >> 8) & 255)) * u);
-      const bl = Math.round((pa & 255) + ((pb & 255) - (pa & 255)) * u);
-      return `rgb(${r},${g},${bl})`;
-    };
-
-    for (let y = 96; y < JETTY_H; y++) {
-      if (y < 103) cx.fillStyle = mixHex("#1A5346", "#134234", (y - 96) / 7);
-      else if (y < 115) cx.fillStyle = mixHex("#134234", "#103A22", (y - 103) / 12);
-      else cx.fillStyle = mixHex("#103A22", "#0A2817", (y - 115) / 29);
-      cx.fillRect(0, y, canvasW, 1);
+    // Extend left & right wings from exact 1px edge columns matching smooth zero-step open sea
+    cx.drawImage(img, 0, 0, 1, JETTY_H, 0, 0, worldX, JETTY_H);
+    if (rightW > 0) {
+      cx.drawImage(img, JETTY_W - 1, 0, 1, JETTY_H, rightX, 0, rightW, JETTY_H);
     }
+  }
+  cx.drawImage(img, worldX, 0);
 
-    // Subtle non-repeating horizontal sea wavelets outside the core coastline
-    const paintWingWavelets = (xStart, xEnd) => {
-      for (let y = 99; y < JETTY_H - 4; y += 2) {
-        for (let x = xStart; x < xEnd; x += 3) {
-          const v = Math.sin(x * 0.17 + y * 1.9) * Math.cos(x * 0.05 - y * 0.7);
-          if (v > 0.62) {
-            cx.fillStyle = "#286C5B";
+  if (worldX > 0) {
+    // Paint subtle horizontal sea wavelets continuously across both edge boundaries
+    const paintSubtleRipples = (xStart, xEnd, minY, guardEndX) => {
+      if (xEnd <= xStart) return;
+      for (let y = minY; y < JETTY_H - 3; y += 2) {
+        for (let x = xStart; x < xEnd; x += 4) {
+          if (guardEndX !== null && x < guardEndX && y < 98) continue;
+          const v = Math.sin(x * 0.21 + y * 1.7) * Math.cos(x * 0.06 - y * 0.8);
+          if (v > 0.64) {
+            cx.fillStyle = "rgba(91, 166, 143, 0.14)";
             cx.fillRect(x, y, 4, 1);
-          } else if (v < -0.66) {
-            cx.fillStyle = "#08130D";
+          } else if (v < -0.68) {
+            cx.fillStyle = "rgba(10, 40, 23, 0.16)";
             cx.fillRect(x, y, 3, 1);
           }
         }
       }
     };
-    paintWingWavelets(0, worldX);
-    paintWingWavelets(worldX + JETTY_W, canvasW);
+    paintSubtleRipples(0, worldX + 10, 100, null);
+    paintSubtleRipples(Math.max(0, rightX - 14), canvasW, 72, rightX - 6);
   }
-  cx.drawImage(img, worldX, 0);
   return c;
 }
 

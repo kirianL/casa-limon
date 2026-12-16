@@ -13,7 +13,6 @@ const HI_PANEL_H = 504;
 const HI_W = HI_PANEL_W * 3; // 4032
 const OUT_W = 1152;
 const OUT_H = 144;
-const SKY_END_OUT = 96;
 
 const BRAIN_DIR =
   "C:/Users/Kirian/.t3/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32/antigravity-acp/brain/c452a16c-3581-433a-b6ee-3324b41c09a9";
@@ -415,6 +414,120 @@ function paintCyrosToCahuitaBridge(imgBuf, isLit) {
   }
 }
 
+// Replaces the mistaken Municipalidad sawtooth peaks above Estadio Juan Gobán Quirós (x=580..670)
+// with the real stadium's flat corrugated zinc grandstand roof, white/emerald fascia, steel truss columns,
+// uninterrupted twin floodlight towers, and subtle Limón emerald-and-yellow bleacher tiers.
+function paintJuanGobanRoof(imgBuf, isLit) {
+  const get = (x, y) => {
+    const cx = Math.max(0, Math.min(OUT_W - 1, x));
+    const cy = Math.max(0, Math.min(OUT_H - 1, y));
+    const i = (cy * OUT_W + cx) * 4;
+    return [imgBuf[i], imgBuf[i + 1], imgBuf[i + 2]];
+  };
+  const set = (x, y, rgb) => {
+    if (x < 0 || x >= OUT_W || y < 0 || y >= OUT_H) return;
+    const i = (y * OUT_W + x) * 4;
+    imgBuf[i] = rgb[0];
+    imgBuf[i + 1] = rgb[1];
+    imgBuf[i + 2] = rgb[2];
+  };
+  const fill = (x0, y0, x1, y1, rgb) => {
+    for (let y = y0; y <= y1; y++) {
+      for (let x = x0; x <= x1; x++) set(x, y, rgb);
+    }
+  };
+
+  // Sample rows y=30..36 of the existing twin floodlight lattice shafts BEFORE clearing y=39..54
+  const copyTowerRow = (x0, x1, srcY, dstY) => {
+    for (let x = x0; x <= x1; x++) {
+      set(x, dstY, get(x, srcY));
+    }
+  };
+
+  // 1) Erase the 3 green sawtooth peaks cleanly across x=580..670, y=38..56,
+  // while preserving/extending the two steel floodlight tower shafts smoothly to y=47!
+  const leftTowerBand = Array.from({ length: 6 }, (_, dy) =>
+    Array.from({ length: 7 }, (__, dx) => get(592 + dx, 31 + dy))
+  );
+  const rightTowerBand = Array.from({ length: 6 }, (_, dy) =>
+    Array.from({ length: 7 }, (__, dx) => get(651 + dx, 31 + dy))
+  );
+
+  for (let y = 38; y <= 57; y++) {
+    for (let x = 580; x <= 670; x++) {
+      if (y <= 47 || x < 583 || x > 667) {
+        set(x, y, OCEAN_RGB);
+      }
+    }
+  }
+
+  for (let y = 38; y <= 47; y++) {
+    const row = (y - 38) % 6;
+    for (let dx = 0; dx < 7; dx++) {
+      const lc = leftTowerBand[row][dx];
+      if (!isPureSky(lc[0], lc[1], lc[2])) set(592 + dx, y, lc);
+      const rc = rightTowerBand[row][dx];
+      if (!isPureSky(rc[0], rc[1], rc[2])) set(651 + dx, y, rc);
+    }
+  }
+
+  // 2) Paint Estadio Juan Gobán's authentic flat corrugated zinc grandstand roof (x=581..669, y=48..54)
+  for (let x = 582; x <= 668; x++) {
+    // Top roof ridge highlights alternating every 2px for corrugated zinc rib texture
+    set(x, 48, x % 2 === 0 ? c.stoneHi : c.stone);
+    if (isLit && x % 4 === 0) set(x, 48, c.creamWall);
+  }
+  for (let x = 581; x <= 669; x++) {
+    // Main flat zinc roof slope
+    const darkEdge = x === 581 || x === 669;
+    set(x, 49, darkEdge ? c.stoneDark : x % 2 === 0 ? c.stone : c.stoneMid);
+    set(x, 50, darkEdge ? c.stoneDark : x % 2 === 0 ? c.stoneHi : c.stone);
+    // Thin white/cream stadium fascia strip with green center & side trim blocks
+    const isTrim = (x >= 596 && x <= 604) || (x >= 621 && x <= 629) || (x >= 646 && x <= 654);
+    set(x, 51, darkEdge ? c.stoneDark : isTrim ? c.leafMid : c.creamWall);
+    // Shaded steel structural roof underside truss
+    set(x, 52, c.stoneDark);
+    set(x, 53, x % 3 === 0 ? c.stoneMid : c.ink);
+    set(x, 54, isLit && x >= 588 && x <= 662 && x % 12 === 0 ? c.lampWarm : c.ink);
+  }
+
+  // Crisp steel canopy support stanchions descending to upper stand beam (y=55..62)
+  for (const colX of [585, 610, 639, 664]) {
+    fill(colX, 55, colX, 62, c.stoneMid);
+    if (colX === 585 || colX === 664) set(colX, 56, c.stone);
+  }
+
+  // Clear upper stand shadow just below truss (y=55..57) so no sawtooth diagonal remains inside stand eaves
+  for (let x = 586; x <= 663; x++) {
+    if (x === 610 || x === 639) continue;
+    for (let y = 55; y <= 57; y++) {
+      const cur = get(x, y);
+      if (cur[1] > cur[0] + 15) set(x, y, c.stoneDark);
+    }
+  }
+
+  // 3) Subtle emerald-green bleacher row tint matching real Limón FC terraces (skip yellow staircases 602..611 & 640..649)
+  for (let y = 68; y <= 83; y++) {
+    for (let x = 586; x <= 664; x++) {
+      if ((x >= 602 && x <= 611) || (x >= 640 && x <= 649)) continue;
+      if (y % 2 === 0) {
+        const cur = get(x, y);
+        set(x, y, mixRgb(cur, c.leafMid, 0.36));
+      }
+    }
+  }
+
+  // 4) Evening lights-on subtle warm press box & canopy overhang glow
+  if (isLit) {
+    fill(616, 60, 621, 62, c.lampAmber);
+    fill(623, 60, 628, 62, c.lampWarm);
+    fill(630, 60, 634, 62, c.lampAmber);
+    set(618, 61, c.lampGlow);
+    set(625, 61, c.lampGlow);
+    set(632, 61, c.lampGlow);
+  }
+}
+
 async function buildPanorama(outPath, isLit) {
   const [b1, b2, b3] = await Promise.all([
     loadPanel1(isLit),
@@ -506,6 +619,8 @@ async function buildPanorama(outPath, isLit) {
 
   // Coherent Barrio Roosevelt (Pollos Cyro's) -> Parque Nacional Cahuita coastal bridge
   paintCyrosToCahuitaBridge(imgBuf, isLit);
+  // Real Estadio Juan Gobán flat corrugated zinc roof (removing Municipalidad background peaks)
+  paintJuanGobanRoof(imgBuf, isLit);
 
   // Harmonize bottom deep water rows (y = 128..143) gently toward unified Caribbean twilight sea
   for (let y = 128; y < OUT_H; y++) {
@@ -520,19 +635,45 @@ async function buildPanorama(outPath, isLit) {
     }
   }
 
-  // Taper outermost far-left & far-right sea edges cleanly into shared openSeaProfile for ultrawide wings
-  for (let y = SKY_END_OUT; y < OUT_H; y++) {
-    const sea = openSeaProfile(y);
-    for (let x = 0; x < 12; x++) {
+  // Smooth zero-step ocean-teal depth feathering on outermost left & right sea margins
+  // using pure ocean tones (#286C5B -> #1A5346 -> #134234 -> #0A2817) so nearestPalette never picks olive forest green.
+  const rightSeaCurve = (y) => {
+    if (y < 94) return [40, 108, 91];   // #286C5B upper distant horizon sea
+    if (y < 114) return [26, 83, 70];   // #1A5346 mid teal sea
+    if (y < 130) return [19, 66, 52];   // #134234 deep twilight teal
+    return [10, 40, 23];                // #0A2817 ocean bottom
+  };
+  for (let y = 68; y < OUT_H; y++) {
+    const target = rightSeaCurve(y);
+    for (let x = 1122; x < OUT_W; x++) {
       const i = (y * OUT_W + x) * 4;
-      const blended = mixRgb([imgBuf[i], imgBuf[i + 1], imgBuf[i + 2]], sea, 1 - x / 12);
+      const r = imgBuf[i];
+      const g = imgBuf[i + 1];
+      const b = imgBuf[i + 2];
+      if (x < 1140 && y < 100 && (r > 52 || g > 116 || r > b + 6)) continue;
+      const t = cosBlend((x - 1122) / (OUT_W - 1 - 1122));
+      const blended = mixRgb([r, g, b], target, t);
       imgBuf[i] = blended[0];
       imgBuf[i + 1] = blended[1];
       imgBuf[i + 2] = blended[2];
     }
-    for (let x = OUT_W - 12; x < OUT_W; x++) {
+  }
+
+  const leftSeaCurve = (y) => {
+    if (y < 112) return [26, 83, 70];   // #1A5346 mid teal sea matching Isla Uvita bay
+    if (y < 128) return [19, 66, 52];   // #134234 deep twilight teal
+    return [10, 40, 23];                // #0A2817 ocean bottom
+  };
+  for (let y = 96; y < OUT_H; y++) {
+    const target = leftSeaCurve(y);
+    for (let x = 0; x <= 16; x++) {
       const i = (y * OUT_W + x) * 4;
-      const blended = mixRgb([imgBuf[i], imgBuf[i + 1], imgBuf[i + 2]], sea, (x - (OUT_W - 12)) / 11);
+      const r = imgBuf[i];
+      const g = imgBuf[i + 1];
+      const b = imgBuf[i + 2];
+      if (x >= 6 && y < 101 && g > b + 12) continue;
+      const t = cosBlend(1 - x / 16);
+      const blended = mixRgb([r, g, b], target, t);
       imgBuf[i] = blended[0];
       imgBuf[i + 1] = blended[1];
       imgBuf[i + 2] = blended[2];
@@ -595,7 +736,9 @@ async function buildPanorama(outPath, isLit) {
         rgb = mixRgb(OCEAN_RGB, rgb, y / 14);
       }
 
-      const b = (BAYER4[y & 3][x & 3] / 16 - 0.5) * 4;
+      // Suppress Bayer alternation on outermost 2px columns so stretched ultrawide wings stay completely band-free
+      const edgeSuppress = x <= 1 || x >= OUT_W - 2 ? 0 : 1;
+      const b = edgeSuppress * (BAYER4[y & 3][x & 3] / 16 - 0.5) * 4;
       const [pr, pg, pb] = nearestPalette(
         clampByte(rgb[0] + b),
         clampByte(rgb[1] + b),
