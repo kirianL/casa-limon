@@ -1,0 +1,182 @@
+/* A blue field of voices and eight pixel marks. */
+
+.a-proof {
+  background: var(--ocean);
+  color: var(--wash);
+  padding-block: 48px;
+  container: proof / inline-size;
+}
+
+.a-proof .a-quote p {
+  color: var(--wash);
+  text-wrap: balance;
+  font: 400 var(--text-h3)/1.2 var(--font-display);
+  letter-spacing: -0.02em;
+  max-width: var(--container-text);
+}
+
+.a-proof .a-quote figcaption {
+  align-items: center;
+  margin-top: 16px;
+  display: flex;
+}
+
+.a-proof .a-theo {
+  color: var(--wash);
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  display: flex;
+}
+
+.a-proof .a-theo > span {
+  justify-items: start;
+  gap: 4px;
+  display: grid;
+}
+
+.a-proof .a-quote-name {
+  font-weight: 500;
+}
+
+.a-proof .a-quote-site {
+  font-size: var(--text-caption);
+  text-underline-offset: 4px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  color: var(--leaf-3);
+  width: fit-content;
+}
+
+.a-proof .a-theo:focus-visible .a-quote-site,
+.a-proof .a-mark:focus-visible,
+.a-proof .a-mark:active {
+  color: var(--wash);
+  text-decoration-thickness: 2px;
+}
+
+.a-proof .a-theo img {
+  width: 80px;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.a-proof .a-proof-grid {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+  display: grid;
+}
+
+.a-marks {
+  grid-template-columns: repeat(4, minmax(min-content, 1fr));
+  gap: 24px 8px;
+  margin: 0;
+  display: grid;
+  container: customers / inline-size;
+}
+
+.a-mark {
+  white-space: nowrap;
+  width: fit-content;
+  font-size: var(--text-caption);
+  color: var(--leaf-3);
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-inline: auto;
+  display: flex;
+  min-height: 48px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.a-mark img {
+  width: 48px;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+@container customers (min-width: 320px) {
+  .a-mark img {
+    width: calc(var(--cw) * 10);
+  }
+}
+
+@container customers (min-width: 390px) {
+  .a-mark img {
+    width: calc(var(--cw) * 12);
+  }
+
+  .a-mark {
+    gap: 12px;
+  }
+}
+
+@container proof (min-width: 32em) {
+  .a-theo img {
+    width: calc(var(--cw) * 20 * 5 / 6);
+  }
+
+  .a-marks {
+    gap: 32px 16px;
+  }
+}
+
+@container proof (min-width: 32em) and (not (min-width: 52em)) {
+  .a-quote {
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+    gap: 32px;
+    display: grid;
+  }
+
+  .a-quote figcaption {
+    order: -1;
+    margin: 0;
+  }
+
+  .a-theo {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .a-theo > span {
+    justify-items: center;
+  }
+}
+
+@media (min-width: 768px) {
+  .a-proof {
+    padding-block: 64px;
+  }
+
+  .a-proof .a-proof-grid {
+    gap: 48px;
+  }
+}
+
+@container proof not (min-width: 18em) {
+  .a-marks {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@container proof (min-width: 52em) {
+  .a-proof .a-proof-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .a-marks {
+    row-gap: 48px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .a-proof .a-theo:hover .a-quote-site,
+  .a-proof .a-mark:hover {
+    color: var(--wash);
+    text-decoration-thickness: 2px;
+  }
+}

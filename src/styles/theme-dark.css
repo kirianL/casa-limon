@@ -1,0 +1,177 @@
+/* Dark theme: deep forest surfaces, light text and a brighter leaf accent. */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #07110b;
+  --deep: #eef5ef;
+  --low: #a3b5a8;
+  --line: #24382a;
+  --mist: #0e1d14;
+  --foam: #172b1e;
+  --leaf-2: #1b3324;
+  --accent-text: #8fd3a6;
+  --accent-hover: #b7e6c6;
+  --visited: #6fa982;
+  --error-text: #f28568;
+  --control-border: #557f63;
+  --range-track: #557f63;
+  --origin-beacon: #f28568;
+  --backdrop-opacity: 0.72;
+}
+
+[data-theme="dark"] body {
+  background: var(--page);
+  color: var(--deep);
+}
+
+[data-theme="dark"] .hero {
+  background: var(--page);
+}
+
+[data-theme="dark"] :focus-visible {
+  outline-color: var(--accent-text);
+}
+
+[data-theme="dark"] .inverse :focus-visible,
+[data-theme="dark"] .a-proof :focus-visible,
+[data-theme="dark"] .a-cta :focus-visible,
+[data-theme="dark"] .a-status :focus-visible {
+  outline-color: var(--wash);
+}
+
+[data-theme="dark"] .skip:focus {
+  background: var(--mist);
+  color: var(--deep);
+}
+
+[data-theme="dark"] .manual {
+  background: var(--mist);
+  color: var(--deep);
+}
+
+[data-theme="dark"] .manual-title {
+  background: var(--mist);
+}
+
+[data-theme="dark"] .manual::backdrop {
+  background: #000;
+}
+
+[data-theme="dark"] .manual-title button:active {
+  background: var(--foam);
+}
+
+[data-theme="dark"] .origin-select,
+[data-theme="dark"] .origin-geo {
+  background: var(--page);
+  border-color: var(--control-border);
+  color: var(--accent-text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="dark"] .origin-select:hover,
+  [data-theme="dark"] .origin-geo:hover {
+    background: var(--foam);
+    border-color: var(--accent-text);
+  }
+}
+
+[data-theme="dark"] .origin-select option,
+[data-theme="dark"] .origin-select optgroup {
+  background: var(--page);
+  color: var(--deep);
+}
+
+[data-theme="dark"] .origin-status.is-error {
+  color: var(--error-text);
+}
+
+[data-theme="dark"] .stays-family input[type="checkbox"] {
+  accent-color: var(--accent-text);
+}
+
+[data-theme="dark"] .inverse .btn:active,
+[data-theme="dark"] .menu-list a:last-child:active {
+  background: #c7dfcd;
+  color: var(--pine);
+}
+
+[data-theme="dark"] .track-key,
+[data-theme="dark"] .race-controller,
+[data-theme="dark"] .map-stage {
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .map-stage {
+  background: var(--page);
+}
+
+[data-theme="dark"] .map-pin-dot {
+  background: var(--mist);
+  border-color: var(--visited);
+}
+
+[data-theme="dark"] .map-pin.is-hovered .map-pin-dot,
+[data-theme="dark"] .map-pin:focus-visible .map-pin-dot,
+[data-theme="dark"] .map-pin.is-selected .map-pin-dot {
+  border-color: var(--accent-text);
+  background: var(--sun);
+}
+
+[data-theme="dark"] .map-pin.is-origin .map-pin-dot,
+[data-theme="dark"] .map-origin-beacon {
+  background: var(--origin-beacon);
+  border-color: var(--page);
+}
+
+[data-theme="dark"] .map-pin-label {
+  background: var(--page);
+  color: var(--deep);
+  border-color: var(--line);
+}
+
+[data-theme="dark"] .map-pin.is-selected .map-pin-label {
+  border-color: var(--accent-text);
+  color: var(--accent-text);
+}
+
+[data-theme="dark"] .map-pin.is-origin .map-pin-label,
+[data-theme="dark"] .map-origin-pin .map-pin-label {
+  border-color: var(--origin-beacon);
+}
+
+[data-theme="dark"] input[type="range"]::-webkit-slider-runnable-track {
+  background: var(--range-track);
+}
+
+[data-theme="dark"] input[type="range"]::-moz-range-track {
+  background: var(--range-track);
+}
+
+[data-theme="dark"] input[type="range"]::-webkit-slider-thumb {
+  background: var(--accent-text);
+}
+
+[data-theme="dark"] input[type="range"]::-moz-range-thumb {
+  background: var(--accent-text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="dark"] .manual-title button:hover {
+    background: var(--foam);
+  }
+
+  [data-theme="dark"] .inverse .btn:hover,
+  [data-theme="dark"] .menu-list a:last-child:hover {
+    background: #dfeee2;
+    color: var(--tide);
+  }
+
+  [data-theme="dark"] input[type="range"]:hover::-webkit-slider-thumb {
+    background: var(--accent-hover);
+  }
+
+  [data-theme="dark"] input[type="range"]:hover::-moz-range-thumb {
+    background: var(--accent-hover);
+  }
+}

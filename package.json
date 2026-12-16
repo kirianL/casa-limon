@@ -1,0 +1,22 @@
+{
+  "name": "casa-limon",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Casa Limón: guía editorial e interactiva del Caribe costarricense.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4174",
+    "art": "node scripts/generate-art.mjs && node scripts/generate-extra.mjs",
+    "qa": "node scripts/qa.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "lenis": "^1.3.30",
+    "slot-text": "^0.3.4"
+  }
+}

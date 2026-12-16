@@ -1,0 +1,423 @@
+/* Micro-interactions: small, fast and only on transform or opacity. */
+
+.icon {
+  transition:
+    transform var(--duration-quick) var(--ease-out),
+    opacity var(--duration-quick) var(--ease-out),
+    filter var(--duration-quick) var(--ease-out);
+}
+
+.btn,
+.picture,
+.a-mark,
+.provider-bar,
+.type-row,
+.scenarios button,
+.choices button,
+.modes [role="tab"],
+.race-toggle,
+.menu-trigger,
+.copy,
+.theme-toggle,
+.manual-title button {
+  transition:
+    color var(--fast),
+    background-color var(--fast),
+    border-color var(--fast),
+    transform var(--duration-quick) var(--ease-out);
+}
+
+.btn:active,
+.a-mark:active,
+.race-toggle:active,
+.menu-trigger:active,
+.copy:active,
+.theme-toggle:active,
+.manual-title button:active {
+  transform: scale(0.97);
+}
+
+.picture:active,
+.provider-bar:active,
+.type-row:active,
+.scenarios button:active,
+.choices button:active,
+.modes [role="tab"]:active {
+  transform: scale(0.995);
+}
+
+.run[aria-disabled="true"]:active,
+.modes [role="tab"][aria-selected="true"]:active {
+  transform: none;
+}
+
+.a-mark img {
+  transition: transform var(--duration-quick) steps(2, end);
+}
+
+.tier {
+  transform: translateY(3px);
+  transition:
+    opacity var(--duration-medium) steps(4, end),
+    transform var(--duration-medium) var(--ease-out);
+}
+
+.fleet[data-tier="0"] .tier[data-n="0"],
+.fleet[data-tier="1"] .tier[data-n="1"],
+.fleet[data-tier="2"] .tier[data-n="2"],
+.fleet[data-tier="3"] .tier[data-n="3"] {
+  transform: none;
+}
+
+.a-flot .jetty-lit {
+  transition: opacity var(--duration-slow) steps(3, end);
+}
+
+@keyframes copy-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+[data-copied="true"] .icon {
+  animation: copy-pop var(--duration-medium) var(--ease-out);
+}
+
+.menu-list {
+  transform-origin: top right;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.menu-list.is-open {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--duration-medium) var(--ease-out),
+    transform var(--duration-medium) var(--ease-out);
+}
+
+.menu-list > a {
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    color var(--fast),
+    background-color var(--fast);
+}
+
+.menu-list.is-open > a {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--duration-medium) var(--ease-out),
+    transform var(--duration-medium) var(--ease-out),
+    color var(--fast),
+    background-color var(--fast);
+}
+
+.menu-list.is-open > a:nth-child(1) { transition-delay: 0ms, 0ms, 0ms, 0ms; }
+.menu-list.is-open > a:nth-child(2) { transition-delay: 25ms, 25ms, 0ms, 0ms; }
+.menu-list.is-open > a:nth-child(3) { transition-delay: 55ms, 55ms, 0ms, 0ms; }
+.menu-list.is-open > a:nth-child(4) { transition-delay: 90ms, 90ms, 0ms, 0ms; }
+
+@keyframes note-in {
+  from { opacity: 0; transform: translateY(3px); filter: blur(1px); }
+}
+
+[data-note].is-swapping {
+  animation: note-in var(--duration-quick) var(--ease-out);
+}
+
+.details-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-panel) var(--ease-out);
+}
+
+.details-body > .details-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+details.is-expanded > .details-body {
+  grid-template-rows: 1fr;
+}
+
+.manual {
+  opacity: 0;
+  transform: translateY(4px) scale(0.97);
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    overlay var(--duration-fast) allow-discrete,
+    display var(--duration-fast) allow-discrete;
+}
+
+.manual[open] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--duration-medium) var(--ease-out),
+    transform var(--duration-medium) var(--ease-out),
+    overlay var(--duration-medium) allow-discrete,
+    display var(--duration-medium) allow-discrete;
+}
+
+.manual::backdrop {
+  opacity: 0;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    overlay var(--duration-fast) allow-discrete,
+    display var(--duration-fast) allow-discrete;
+}
+
+.manual[open]::backdrop {
+  opacity: calc(var(--backdrop-opacity, 0.6) * var(--sheet-backdrop, 1));
+  transition:
+    opacity var(--duration-medium) var(--ease-out),
+    overlay var(--duration-medium) allow-discrete,
+    display var(--duration-medium) allow-discrete;
+}
+
+.manual[data-swiping="true"],
+.manual[data-swiping="true"]::backdrop {
+  transition: none !important;
+}
+
+@starting-style {
+  .manual[open] {
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+  }
+
+  .manual[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .manual {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+    transition:
+      opacity var(--duration-medium) var(--ease-out),
+      transform var(--duration-medium) cubic-bezier(0.32, 0.72, 0, 1),
+      overlay var(--duration-medium) allow-discrete,
+      display var(--duration-medium) allow-discrete;
+  }
+
+  .manual[open] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.32s var(--ease-out),
+      transform 0.32s cubic-bezier(0.32, 0.72, 0, 1),
+      overlay 0.32s allow-discrete,
+      display 0.32s allow-discrete;
+  }
+
+  @starting-style {
+    .manual[open] {
+      opacity: 0;
+      transform: translate3d(0, 100%, 0);
+    }
+  }
+}
+
+@keyframes boat-in {
+  from { opacity: 0; transform: translate(-50%, -50%) translateY(-6px); }
+}
+
+@keyframes boat-bob {
+  from { transform: translate(-50%, -50%); }
+  to { transform: translate(-50%, -50%) translateY(-2px); }
+}
+
+.lake-boat {
+  animation:
+    boat-in var(--duration-slow) steps(4, end) both,
+    boat-bob 2.8s steps(2, end) var(--duration-slow) infinite alternate;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .with-icon:hover .icon,
+  .next-step:hover .icon,
+  .all-plans:hover .icon,
+  .compare-head a:hover .icon,
+  .demo-references a:hover .icon {
+    transform: translateX(3px);
+  }
+
+  .fleet:hover .with-icon .icon {
+    transform: rotate(-35deg);
+  }
+
+  .picture:hover .icon {
+    transform: rotate(90deg);
+  }
+
+  .picture[aria-pressed="true"]:hover .icon {
+    transform: rotate(45deg);
+  }
+
+  details:not([open]) > summary:hover .summary-icon {
+    transform: translateY(2px);
+  }
+
+  .a-mark:hover img {
+    transform: translateY(-3px);
+  }
+
+  .modes [role="tab"][aria-selected="false"]:hover .icon {
+    transform: translateY(-1px) scale(1.08);
+  }
+
+  .race-toggle[data-state="playing"]:hover .icon {
+    transform: scale(1.1);
+  }
+
+  .race-toggle[data-state="finished"]:hover .icon {
+    transform: rotate(-40deg);
+  }
+
+  .race-toggle[data-state="idle"]:hover .icon,
+  .race-toggle[data-state="paused"]:hover .icon {
+    transform: translateX(2px);
+  }
+
+  .menu-trigger:hover .icon {
+    transform: scale(1.06);
+  }
+
+  .logo:hover img,
+  .foot-top:hover .a-foot-logo {
+    transform: rotate(-6deg);
+  }
+
+  .manual-title button:hover .icon {
+    transform: rotate(90deg);
+  }
+}
+
+.logo img,
+.a-foot-logo {
+  transition: transform var(--duration-quick) steps(2, end);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active,
+  .a-mark:active,
+  .race-toggle:active,
+  .menu-trigger:active,
+  .copy:active,
+  .theme-toggle:active,
+  .manual-title button:active,
+  .picture:active,
+  .provider-bar:active,
+  .type-row:active,
+  .scenarios button:active,
+  .choices button:active,
+  .modes [role="tab"]:active,
+  .origin-geo:active {
+    transform: none;
+  }
+
+  .map-pin-dot {
+    transition: background-color var(--fast), border-color var(--fast);
+  }
+
+  .map-pin.is-hovered .map-pin-dot,
+  .map-pin:focus-visible .map-pin-dot {
+    transform: none;
+  }
+
+  .lake-boat,
+  .lake-lights i,
+  [data-copied="true"] .icon,
+  [data-note].is-swapping,
+  .picture-window.is-swapping img,
+  .demo-picture.is-swapping img,
+  [data-race-heading-origin].is-swapping {
+    animation: none;
+  }
+
+  .tier,
+  .menu-list,
+  .manual {
+    transform: none;
+  }
+
+  .menu-list > a,
+  .menu-list.is-open > a {
+    opacity: 1;
+    transform: none;
+    transition:
+      color var(--fast),
+      background-color var(--fast);
+    transition-delay: 0ms;
+  }
+
+  .theme-toggle .icon-moon,
+  .theme-toggle[aria-pressed="true"] .icon-sun,
+  .menu-trigger .icon-close,
+  .menu-trigger[aria-expanded="true"] .icon-menu {
+    transform: none;
+    filter: none;
+  }
+
+  .details-body,
+  .difference,
+  .bar-rail > span,
+  .calc-shell.is-resizing {
+    transition: none;
+  }
+
+  .a-mark img,
+  .logo img,
+  .a-foot-logo,
+  .icon {
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      color var(--fast);
+  }
+
+  .a-flot .jetty-lit {
+    transition: opacity var(--duration-fast) var(--ease-out);
+  }
+
+  .manual,
+  .manual[open] {
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      overlay var(--duration-fast) allow-discrete,
+      display var(--duration-fast) allow-discrete;
+  }
+
+  .manual::backdrop,
+  .manual[open]::backdrop {
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      overlay var(--duration-fast) allow-discrete,
+      display var(--duration-fast) allow-discrete;
+  }
+
+  .manual[open]::backdrop {
+    opacity: calc(var(--backdrop-opacity, 0.6) * var(--sheet-backdrop, 1));
+  }
+
+  @starting-style {
+    .manual[open] {
+      opacity: 0;
+      transform: none;
+    }
+
+    .manual[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}

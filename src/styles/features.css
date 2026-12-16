@@ -1,0 +1,205 @@
+/* Three field-guide cards with a small toggling scene each. */
+
+.features {
+  padding-block: 48px var(--section);
+  container-type: inline-size;
+}
+
+.feature-grid {
+  grid-template-columns: repeat(3, minmax(0, calc(65 * var(--cw))));
+  justify-content: space-between;
+  gap: var(--gutter);
+  display: grid;
+}
+
+.feature-grid article {
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  display: flex;
+}
+
+.feature-grid h2 {
+  font-size: var(--text-h3);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.feature-grid .heading {
+  flex-direction: column;
+  gap: 12px;
+  display: flex;
+}
+
+.feature-grid .heading p {
+  color: var(--low);
+}
+
+.feature-grid .picture {
+  order: -1;
+}
+
+.picture {
+  text-align: left;
+  width: 100%;
+  min-width: 0;
+  max-width: calc(65 * var(--cw));
+  margin-inline: auto;
+  display: block;
+}
+
+.picture-window {
+  background: var(--mist);
+  grid-template-columns: 100%;
+  place-items: center;
+  display: grid;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 390 / 216;
+}
+
+.picture-window img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  grid-area: 1 / 1;
+  image-rendering: pixelated;
+}
+
+.picture-window.is-swapping img {
+  animation: picture-in var(--duration-slow) steps(5, end) both;
+}
+
+@keyframes picture-in {
+  from {
+    opacity: 0.4;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.picture-action {
+  background: var(--mist);
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding-inline: 12px;
+  display: flex;
+  transition: background-color var(--fast);
+}
+
+.picture-next {
+  font-size: var(--text-caption);
+  color: var(--accent-text);
+  gap: 6px;
+  align-items: center;
+  font-weight: 500;
+  display: inline-flex;
+}
+
+.picture-state {
+  font-size: var(--text-caption);
+  color: var(--low);
+}
+
+.picture:active .picture-action {
+  background: var(--foam);
+}
+
+.picture:focus-visible .picture-next {
+  text-underline-offset: 4px;
+  text-decoration: underline;
+}
+
+.picture:focus-visible {
+  outline-offset: 2px;
+}
+
+.picture[aria-pressed="true"] .icon {
+  transform: rotate(45deg);
+}
+
+@media (min-width: 768px) {
+  .picture-action {
+    padding-inline: 16px;
+  }
+
+  .feature-grid article {
+    gap: 16px;
+  }
+
+  .feature-grid article:first-child h2 {
+    max-width: 14ch;
+  }
+}
+
+@container (max-width: 948px) {
+  .feature-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .feature-grid article {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 32px;
+    width: 100%;
+    max-width: calc(48em + 64px);
+    margin-inline: auto;
+    display: grid;
+  }
+
+  .feature-grid .picture {
+    order: -1;
+    margin: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .features {
+    padding-top: 32px;
+  }
+
+  .feature-grid article {
+    max-width: calc(65 * var(--cw));
+    gap: 16px;
+    margin-inline: auto;
+    display: flex;
+  }
+
+  .feature-grid .picture {
+    order: -1;
+  }
+
+  .feature-grid .heading {
+    gap: 8px;
+  }
+
+  .feature-grid h2 {
+    font-size: var(--text-h3);
+  }
+
+  .picture-action {
+    padding-inline: 8px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .picture:hover .picture-action {
+    background: var(--foam);
+  }
+
+  .picture:hover .picture-next {
+    text-underline-offset: 4px;
+    text-decoration: underline;
+  }
+}

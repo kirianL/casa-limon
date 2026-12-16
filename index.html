@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Casa Limón, guía de campo del Caribe costarricense</title>
+  <meta name="description" content="Rutas, oficios, cocina y presupuesto real para recorrer Limón sin apuro. Una guía de campo ilustrada del Caribe costarricense.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#164a2b">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#07110b">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="/assets/art/hero-desktop.png" media="(min-width: 1100px)">
+  <link rel="preload" as="image" href="/assets/art/hero-mobile.png" media="(max-width: 767px)">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CR">
+  <meta property="og:site_name" content="Casa Limón">
+  <meta property="og:title" content="Casa Limón, guía de campo del Caribe costarricense">
+  <meta property="og:description" content="Rutas, oficios, cocina y presupuesto real para recorrer Limón sin apuro.">
+  <meta property="og:image" content="/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ilustración pixelada del puerto de Limón al amanecer, con grúa, faro y veleros.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Casa Limón, guía de campo del Caribe costarricense">
+  <meta name="twitter:description" content="Rutas, oficios, cocina y presupuesto real para recorrer Limón sin apuro.">
+  <meta name="twitter:image" content="/og.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Casa Limón","description":"Guía de campo ilustrada del Caribe costarricense.","inLanguage":"es-CR"}</script>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("casa-limon-theme");
+        const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+          m.content = dark ? "#07110b" : "#164a2b";
+        });
+      } catch {}
+    })();
+  </script>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 11h12.2l-4.6-4.6L12 5l7 7-7 7-1.4-1.4 4.6-4.6H3z" fill="currentColor"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M5 8.6 6.4 7.2 12 12.8l5.6-5.6L19 8.6l-7 7z" fill="currentColor"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 3h11v14h-3v3H5V6h3zm2 3H7v12h7v-1H8zm2-1v10h5V5z" fill="currentColor"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z" fill="currentColor"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 1-7.7 10.1l2-.5A6 6 0 1 0 12 6a5.9 5.9 0 0 0-4.2 1.8L10 10H3V3l3.2 3.2A8 8 0 0 1 12 4z" fill="currentColor"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z" fill="currentColor"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h6a2 2 0 0 1 2 2v13a3 3 0 0 0-3-3H4zm16 0h-6a2 2 0 0 0-2 2v13a3 3 0 0 1 3-3h5zm-2 2h-3v11.1A4.8 4.8 0 0 1 18 18zM6 6h3v12a4.8 4.8 0 0 1 3-1V6a1 1 0 0 0-1-1z" fill="currentColor"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3zm11 8H6v10h12zM6 6v2h12V6z" fill="currentColor"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 5h15a2 2 0 0 1 2 2h1v2h-4a3 3 0 0 0 0 6h4v2h-1a2 2 0 0 1-2 2H3zm2 2v12h14v-4h-3a5 5 0 0 1 0-10h3V7z" fill="currentColor"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z" fill="currentColor"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h18v2H3z" fill="currentColor"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M11 2h2v4h-2zM11 18h2v4h-2zM2 11h4v2H2zM18 11h4v2h-4zM5.2 3.8l2.8 2.8-1.4 1.4-2.8-2.8zM17.4 16l2.8 2.8-1.4 1.4-2.8-2.8zM18.8 3.8l1.4 1.4-2.8 2.8-1.4-1.4zM6.6 16l1.4 1.4-2.8 2.8-1.4-1.4z" fill="currentColor"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2z" fill="currentColor"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z" fill="currentColor"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><path d="M11 2h2v4.1a6 6 0 0 1 4.9 4.9H22v2h-4.1a6 6 0 0 1-4.9 4.9V22h-2v-4.1A6 6 0 0 1 6.1 13H2v-2h4.1A6 6 0 0 1 11 6.1zm1 6a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z" fill="currentColor"/></symbol>
+  </svg>
+
+  <header class="hero inverse" id="inicio">
+    <div class="head wrap">
+      <a class="logo" href="#inicio" aria-label="Casa Limón, inicio">
+        <img src="/assets/art/logo-light.png" alt="" width="48" height="48">
+        <span>Casa Limón</span>
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a class="guide-link" href="#features">La guía</a>
+        <a class="desktop" href="#benchmark">Rutas</a>
+        <a class="desktop" href="#pricing">Itinerario</a>
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Activar modo oscuro">
+          <svg class="icon icon-sun" width="24" height="24" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon icon-moon" width="24" height="24" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <a class="btn desktop" href="#pricing">Arma tu viaje <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <button class="menu-trigger mobile" type="button" aria-expanded="false" aria-controls="menu-list" aria-label="Abrir menú">
+          <svg class="icon icon-menu" width="24" height="24" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon icon-close" width="24" height="24" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </nav>
+      <div class="menu-list" id="menu-list" hidden>
+        <a href="#benchmark">Rutas</a>
+        <a href="#pricing">Itinerario</a>
+        <a class="small-docs" href="#features">La guía</a>
+        <a class="btn" href="#pricing">Arma tu viaje <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="a-hero-copy wrap">
+      <div class="pitch">
+        <h1><span>Limón no se corre.</span> <span>Se camina.</span></h1>
+        <p class="subtitle">Una guía de campo del Caribe costarricense: rutas, cocina, ritmo y presupuesto real para recorrer Limón sin apuro.</p>
+        <div class="install">
+          <div role="tablist" aria-label="Notas del cuaderno">
+            <button role="tab" id="tab-muelle" aria-selected="true" aria-controls="install-panel" tabindex="0">Muelle</button>
+            <button role="tab" id="tab-cocina" aria-selected="false" aria-controls="install-panel" tabindex="-1">Cocina</button>
+            <button role="tab" id="tab-ritmo" aria-selected="false" aria-controls="install-panel" tabindex="-1">Ritmo</button>
+          </div>
+          <div role="tabpanel" id="install-panel" aria-labelledby="tab-muelle">
+            <button class="a-cmd copy" type="button" data-copy="anota: 6:10 a.m. en el muelle de Limón, café y pan bon antes de las lanchas">
+              <code><span class="ps" aria-hidden="true">&gt; </span><span data-note>anota: 6:10 a.m. en el muelle de Limón, café y pan bon antes de las lanchas</span></code>
+              <span class="copy-action"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-word">Copiar</span></span>
+            </button>
+          </div>
+          <div class="install-line">
+            <span class="quick">Cuaderno de campo, edición 2026</span>
+            <a class="quick next-step" href="#demo">Prueba el día <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-play"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="a-lake" tabindex="0" role="group" aria-label="Aguas del puerto. Pulsa o presiona Enter para sumar una lancha; mueve la última con las flechas y enciende las luces con la tecla F." data-lit="false">
+      <div class="lake-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="lake-hint" aria-hidden="true"><svg class="icon" width="12" height="12"><use href="#i-plus"/></svg><span data-lake-hint>Toca el agua</span></span>
+      <p class="sr" aria-live="polite" data-lake-live></p>
+    </div>
+    <picture class="hero-art" aria-hidden="true">
+      <source media="(min-width: 1100px)" srcset="/assets/art/hero-desktop.png">
+      <source media="(min-width: 768px)" srcset="/assets/art/hero-tablet.png">
+      <img src="/assets/art/hero-mobile.png" alt="" width="390" height="810" fetchpriority="high" decoding="async">
+    </picture>
+  </header>
+
+  <main id="contenido">
+
+    <section id="features" class="features wrap" aria-label="La guía">
+      <div class="feature-grid">
+        <article>
+          <div class="heading">
+            <h2>El puerto trabaja <br>antes del sol</h2>
+            <p>Muelles, grúas y faros marcan el ritmo de Limón desde 1871. Conoce los oficios que despiertan la provincia.</p>
+          </div>
+          <button class="picture" type="button" aria-pressed="false" data-state="a" data-feature>
+            <span class="picture-window">
+              <img src="/assets/art/feature-1a.png" alt="Gráfica pixelada del muelle de Limón de noche, con grúa, contenedores y un faro apagado." width="390" height="216" data-src-a="/assets/art/feature-1a.png" data-src-b="/assets/art/feature-1b.png">
+            </span>
+            <span class="picture-action">
+              <span class="picture-state">4 oficios</span>
+              <span class="picture-next">Sumar el faro <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-plus"/></svg></span>
+            </span>
+          </button>
+        </article>
+        <article>
+          <div class="heading">
+            <h2>La olla lenta <br>de casa</h2>
+            <p>Rice and beans de coco, patí de fruta y agua de sapo. La cocina limonense se cuenta en horas de fogón, no en minutos.</p>
+          </div>
+          <button class="picture" type="button" aria-pressed="false" data-state="a" data-feature>
+            <span class="picture-window">
+              <img src="/assets/art/feature-2a.png" alt="Gráfica pixelada de una cocina de madera junto al mar, con una olla humeando sobre el fogón." width="390" height="216" data-src-a="/assets/art/feature-2a.png" data-src-b="/assets/art/feature-2b.png">
+            </span>
+            <span class="picture-action">
+              <span class="picture-state">Olla lenta</span>
+              <span class="picture-next">Encender el fogón <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-plus"/></svg></span>
+            </span>
+          </button>
+        </article>
+        <article>
+          <div class="heading">
+            <h2>Afina la guitarra <br>en el porche</h2>
+            <p>El ritmo llegó con los barcos y se quedó en las casas de madera. Suma las voces y deja que el porche suene.</p>
+          </div>
+          <button class="picture" type="button" aria-pressed="false" data-state="a" data-feature>
+            <span class="picture-window">
+              <img src="/assets/art/feature-3a.png" alt="Gráfica pixelada de un porche frente al mar, con una guitarra apoyada y la luna sobre el agua." width="390" height="216" data-src-a="/assets/art/feature-3a.png" data-src-b="/assets/art/feature-3b.png">
+            </span>
+            <span class="picture-action">
+              <span class="picture-state">Afina la guitarra</span>
+              <span class="picture-next">Afinar <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-plus"/></svg></span>
+            </span>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <section class="demo section" id="demo">
+      <div class="wrap">
+        <div class="demo-head">
+          <h2>Un día en Cahuita, paso a paso</h2>
+          <p>Arma tu plan, míralo correr y guárdalo en el cuaderno. Sin reservas, sin prisa.</p>
+        </div>
+        <div class="experiment">
+          <div class="demo-cli" data-demo>
+            <div class="demo-step">
+              <span>Cuaderno de campo, sin costo</span>
+              <span class="demo-count">Paso 1 de 3</span>
+            </div>
+            <div class="demo-task">
+              <h3 class="demo-title">Traza tu día en Cahuita</h3>
+              <code class="demo-command"><span aria-hidden="true">$ </span><span data-demo-command>ruta Cahuita --desde Limón</span></code>
+              <button class="demo-again text-button" type="button" hidden>Armar otro día <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+            <button class="btn run" type="button">
+              <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-play"/></svg>
+              <span>Ejecutar plan</span>
+            </button>
+          </div>
+          <div class="demo-visual">
+            <div class="demo-picture">
+              <img class="demo-art" src="/assets/art/demo-1.png" alt="Gráfica pixelada de una buseta roja y blanca esperando en un camino de Cahuita, entre palmas y mar." width="732" height="228">
+            </div>
+            <div class="demo-state">
+              <span role="status"><span class="lamp"></span><span data-demo-state>Listo para salir</span></span>
+              <span class="usage" data-demo-usage>0 min, ₡0</span>
+            </div>
+          </div>
+        </div>
+        <div class="demo-info">
+          <div class="demo-docs">
+            <span>Cahuita, 40 min, ₡1.200 por trayecto</span>
+          </div>
+          <div class="demo-references">
+            <a href="#benchmark">Rutas</a>
+            <a href="#features">Oficios</a>
+            <a href="#pricing">Presupuesto</a>
+            <a class="with-icon" href="#instalar">Arma tu viaje <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="race section" id="benchmark">
+      <div class="wrap">
+        <div class="regatta">
+          <div class="race-head">
+            <h2>Trece paradas <br><span data-race-heading-origin>desde Limón</span></h2>
+          </div>
+          <div class="race-origin" data-start-picker>
+            <label class="sr" for="start-select">Punto de salida</label>
+            <div class="origin-bar">
+              <span class="origin-select-wrap">
+                <select id="start-select" class="origin-select" data-start-select aria-describedby="start-note">
+                  <optgroup label="Caribe y Ruta 32">
+                    <option value="limon" selected>Limón centro</option>
+                    <option value="matina">Matina</option>
+                    <option value="siquirres">Siquirres</option>
+                    <option value="guapiles">Guápiles</option>
+                    <option value="tortuguero">Tortuguero</option>
+                    <option value="isla_uvita">Isla Uvita</option>
+                  </optgroup>
+                  <optgroup label="Caribe Sur">
+                    <option value="cahuita">Cahuita</option>
+                    <option value="puerto_vargas">Puerto Vargas</option>
+                    <option value="puerto_viejo">Puerto Viejo</option>
+                    <option value="punta_cocles">Punta Cocles</option>
+                    <option value="manzanillo">Manzanillo</option>
+                    <option value="bribri">Bribri</option>
+                    <option value="sixaola">Sixaola</option>
+                    <option value="hitoy">Hitoy Cerere</option>
+                    <option value="punta_mona">Punta Mona</option>
+                  </optgroup>
+                  <optgroup label="Valle Central">
+                    <option value="san_jose">San José</option>
+                    <option value="cartago">Cartago</option>
+                    <option value="turrialba">Turrialba</option>
+                    <option value="heredia">Heredia</option>
+                    <option value="alajuela">Alajuela (SJO)</option>
+                  </optgroup>
+                  <option value="gps" data-gps-option hidden>Tu ubicación</option>
+                </select>
+                <svg class="icon origin-chevron" width="16" height="16" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </span>
+              <button class="origin-geo" type="button" data-start-geo aria-label="Usar mi ubicación" title="Usar mi ubicación">
+                <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-target"/></svg>
+              </button>
+            </div>
+            <div class="origin-meta">
+              <button class="origin-action" type="button" data-start-reset hidden>Volver a Limón</button>
+              <span class="origin-status" id="start-note" data-start-note role="status" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="race-map" id="mapa-limon" data-race-map>
+            <div class="map-stage" data-map-stage>
+              <canvas class="map-canvas" data-map-canvas width="240" height="240" aria-hidden="true"></canvas>
+              <span class="map-origin-pin" data-map-origin-pin hidden aria-hidden="true"><span class="map-origin-beacon"></span><span class="map-pin-label" data-map-origin-label>San José</span></span>
+              <div class="map-pins" data-map-pins role="group" aria-label="Mapa de las trece paradas en Limón"></div>
+            </div>
+            <div class="map-info" aria-live="polite">
+              <div class="map-info-row">
+                <strong data-map-stop-name>Cahuita</strong>
+                <span class="map-info-time mono" data-map-time>40 min</span>
+              </div>
+              <p class="map-info-route" data-map-route>Caribe Sur por la 36 y 256</p>
+              <div class="map-info-actions">
+                <button class="origin-action" type="button" data-map-set-origin>Salir desde aquí</button>
+                <button class="origin-action" type="button" data-map-open-note data-note-key="mark-01" data-note-title="Cahuita">Abrir nota</button>
+              </div>
+            </div>
+          </div>
+          <div class="chart">
+            <div class="track-key"><span data-track-origin>Desde Limón centro</span><span class="track-key-end">Tiempo estimado</span></div>
+            <ol class="lanes">
+              <li class="is-origin" data-stop="limon" data-time="0">
+                <button class="lane-btn" type="button" aria-pressed="false">
+                  <span class="rank"><svg class="icon origin-pin" width="14" height="14" aria-hidden="true"><use href="#i-pin"/></svg><span class="sr">Salida</span></span><span class="entrant">Limón centro</span>
+                  <span class="course"><span class="racer" style="--p:1"><img src="/assets/art/racer-02.png" alt="" width="32" height="32"></span></span>
+                  <span class="finish">Aquí</span>
+                </button>
+              </li>
+              <li data-stop="isla_uvita" data-time="15">
+                <button class="lane-btn" type="button" aria-pressed="false">
+                  <span class="rank">1</span><span class="entrant">Isla Uvita</span>
+                  <span class="course"><span class="racer" style="--p:0"><img src="/assets/art/racer-01.png" alt="" width="32" height="32"></span></span>
+                  <span class="finish">15 min</span>
+                </button>
+              </li>
+              <li class="ours is-selected" data-stop="cahuita" data-time="40">
+                <button class="lane-btn" type="button" aria-pressed="true">
+                  <span class="rank">2</span><span class="entrant">Cahuita</span>
+                  <span class="course"><span class="racer" style="--p:0"><img src="/assets/art/racer-04.png" alt="" width="32" height="32"></span></span>
+                  <span class="finish">40 min</span>
+                </button>
+              </li>
+              <li data-stop="puerto_vargas" data-time="50">
+                <button class="lane-btn" type="button" aria-pressed="false">
+                  <span class="rank">3</span><span class="entrant">Puerto Vargas</span>
+                  <span class="course"><span class="racer" style="--p:0"><img src="/assets/art/racer-05.png" alt="" width="32" height="32"></span></span>
+                  <span class="finish">50 min</span>
+                </button>
+              </li>
+              <li data-stop="puerto_viejo" data-time="65">
+                <button class="lane-btn" type="button" aria-pressed="false">
+                  <span class="rank">4</span><span class="entrant">Puerto Viejo</span>
+                  <span class="course"><span class="racer" style="--p:0"><img src="/assets/art/racer-09.png" alt="" width="32" height="32"></span></span>
+                  <span class="finish">1h 05m</span>
+                </button>
+              </li>
+              <li data-stop="punta_cocles" data-time="70">
+                <button class="lane-btn" type="button" aria-pressed="false">
+                  <span class="rank">5</span><span class="entrant">Punta Cocles</span>
+                  <span class="course"><span class="racer" style="--p:0"><img src="/assets/art/racer-06.png" alt="" width="32" height="32"></span></span>
+                  <span class="finish">1h 10m</span>
+                </button>
+              </li>
+              <li data-stop="siquirres" data-time="75">
+                <button class="lane-btn" type="button" aria-pressed="false">
+                  <span class="rank">6</span><span class="entrant">Siquirres</span>
+                  <span class="course"><span class="racer" style="--p:0"><img src="/assets/art/racer-07.png" alt="" width="32" height="32"></span></span>
+                  <span class="finish">1h 15m</span>
+                </button>
+              </li>
+              <li data-stop="bribri" data-time="80">
+                <button class="lane-btn" type="button" aria-pressed="false">
+                  <span class="rank">7</span><span class="entrant">Bribri</span>
+                  <span class="course"><span class="racer" style="--p:0"><img src="/assets/art/racer-11.png" alt="" width="32" height="32"></span></span>
+                  <span class="finish">1h 20m</span>
+                </button>
+              </li>
+              <li data-stop="manzanillo" data-time="85">
+                <button class="lane-btn" type="button" aria-pressed="false">
+                  <span class="rank">8</span><span class="entrant">Manzanillo</span>
+                  <span class="course"><span class="racer" style="--p:0"><img src="/assets/art/racer-08.png" alt="" width="32" height="32"></span></span>
+                  <span class="finish">1h 25m</span>
+                </button>
+              </li>
+              <li data-stop="sixaola" data-time="120">
+                <button class="lane-btn" type="button" aria-pressed="false">
+                  <span class="rank">9</span><span class="entrant">Sixaola</span>
+                  <span class="course"><span class="racer" style="--p:0"><img src="/assets/art/racer-03.png" alt="" width="32" height="32"></span></span>
+                  <span class="finish">2 h</span>
+                </button>
+              </li>
+              <li data-stop="hitoy" data-time="150">
+                <button class="lane-btn" type="button" aria-pressed="false">
+                  <span class="rank">10</span><span class="entrant">Hitoy Cerere</span>
+                  <span class="course"><span class="racer" style="--p:0"><img src="/assets/art/racer-10.png" alt="" width="32" height="32"></span></span>
+                  <span class="finish">2h 30m</span>
+                </button>
+              </li>
+              <li data-stop="tortuguero" data-time="210">
+                <button class="lane-btn" type="button" aria-pressed="false">
+                  <span class="rank">11</span><span class="entrant">Tortuguero</span>
+                  <span class="course"><span class="racer" style="--p:0"><img src="/assets/art/racer-12.png" alt="" width="32" height="32"></span></span>
+                  <span class="finish">3h 30m</span>
+                </button>
+              </li>
+              <li data-stop="punta_mona" data-time="240">
+                <button class="lane-btn" type="button" aria-pressed="false">
+                  <span class="rank">12</span><span class="entrant">Punta Mona</span>
+                  <span class="course"><span class="racer" style="--p:0"><img src="/assets/art/racer-13.png" alt="" width="32" height="32"></span></span>
+                  <span class="finish">4 h</span>
+                </button>
+              </li>
+            </ol>
+            <div class="race-controller">
+              <button class="btn race-toggle" type="button">
+                <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-play"/></svg>
+                <span>Ver carrera</span>
+              </button>
+              <label for="race-scrub" class="mono" aria-label="Minuto de la carrera"><span data-race-clock>0 min</span></label>
+              <input id="race-scrub" type="range" min="0" max="240" step="1" value="0" aria-label="Minuto de la carrera">
+            </div>
+          </div>
+          <details class="method" id="notas-ruta">
+            <summary>Cómo se calculan los tiempos <svg class="icon summary-icon" width="20" height="20" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <div class="methods">
+              <p>Cada fila avanza según el tiempo estimado en buseta, auto, lancha o sendero desde la salida elegida. Al cambiar el origen se recalculan los tramos sin guardar tu ubicación. Promedios de referencia sujetos a lluvia, marea y tránsito. Cartografía base de OpenStreetMap (ODbL) y Natural Earth.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing section" id="pricing">
+      <div class="wrap">
+        <div class="price-heading">
+          <h2>Arma el viaje a tu medida</h2>
+          <a class="all-plans" href="#hospedajes" data-goto-days>Ver hospedajes <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <p class="price-lead">Planea tu viaje desde el muelle: cambia días, hospedaje y ritmo, o parte de un presupuesto y mira cuánto alcanza.</p>
+        <div class="modes">
+          <div role="tablist" aria-label="Cómo armar el viaje">
+            <button role="tab" id="mode-days" aria-selected="true" aria-controls="calc-days" tabindex="0"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-calendar"/></svg><span>Por días</span></button>
+            <button role="tab" id="mode-budget" aria-selected="false" aria-controls="calc-budget" tabindex="-1"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-wallet"/></svg><span>Por presupuesto</span></button>
+          </div>
+        </div>
+        <div class="calc-shell" data-calc-shell>
+        <div class="calculator" id="calc-days" role="tabpanel" aria-labelledby="mode-days" data-calc="days">
+          <button class="fleet" type="button" data-fleet="days" data-tier="1" aria-label="Cambiar el ritmo del viaje">
+            <span class="fleet-scene">
+              <img class="tier" data-n="0" src="/assets/art/fleet-0.png" alt="" width="1248" height="186">
+              <img class="tier" data-n="1" src="/assets/art/fleet-1.png" alt="" width="1248" height="186">
+              <img class="tier" data-n="2" src="/assets/art/fleet-2.png" alt="" width="1248" height="186">
+              <img class="tier" data-n="3" src="/assets/art/fleet-3.png" alt="" width="1248" height="186">
+            </span>
+            <span class="fleet-key"><span><b>Cada vela</b> = una parada de tu día</span><span class="with-icon">Cambiar ritmo <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-replay"/></svg></span></span>
+          </button>
+          <div class="value-range">
+            <span>Días en Limón</span><strong data-days-value>3 días</strong>
+            <input type="range" min="1" max="14" step="1" value="3" data-days-range aria-label="Días en Limón">
+            <div class="range-ends"><span>1 día</span><span>14 días</span></div>
+          </div>
+          <div class="quote" aria-live="polite">
+            <p class="amount"><span data-days-total>₡124.500</span><span data-days-total-note>por 3 días en Limón</span></p>
+            <p class="calc-line" data-days-calc>₡22.000 × 3 + ₡9.000 × 3 + ₡2.500 × 9 + ₡3.000 × 3</p>
+            <p class="explain" data-days-explain>Cabaña en Limón, 3 días de comida y transporte base, 9 paradas a ₡2.500.</p>
+          </div>
+          <div class="configure">
+            <div class="segment">
+              <span id="days-lodging-label">Hospedaje</span>
+              <div class="choices" role="group" aria-labelledby="days-lodging-label">
+                <button type="button" data-choice="lodging" data-value="hostal" aria-pressed="false">Hostal</button>
+                <button type="button" data-choice="lodging" data-value="casa" aria-pressed="false">Casa</button>
+                <button type="button" data-choice="lodging" data-value="cabana" aria-pressed="true">Cabaña</button>
+                <button type="button" data-choice="lodging" data-value="hotel" aria-pressed="false">Hotel</button>
+              </div>
+              <span class="pick-one">
+                <select data-pick="lodging" aria-label="Hospedaje">
+                  <option value="hostal">Hostal</option>
+                  <option value="casa">Casa</option>
+                  <option value="cabana" selected>Cabaña</option>
+                  <option value="hotel">Hotel</option>
+                </select>
+                <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </span>
+            </div>
+            <div class="segment">
+              <span id="days-place-label">Dónde</span>
+              <div class="choices" role="group" aria-labelledby="days-place-label">
+                <button type="button" data-choice="place" data-value="limon" aria-pressed="true">Limón</button>
+                <button type="button" data-choice="place" data-value="cahuita" aria-pressed="false">Cahuita</button>
+                <button type="button" data-choice="place" data-value="puerto" aria-pressed="false">Puerto Viejo</button>
+              </div>
+              <span class="pick-one">
+                <select data-pick="place" aria-label="Dónde">
+                  <option value="limon" selected>Limón</option>
+                  <option value="cahuita">Cahuita</option>
+                  <option value="puerto">Puerto Viejo</option>
+                </select>
+                <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </span>
+            </div>
+            <div class="segment">
+              <span id="days-rhythm-label">Ritmo</span>
+              <div class="choices" role="group" aria-labelledby="days-rhythm-label">
+                <button type="button" data-choice="rhythm" data-value="suave" aria-pressed="false">Suave</button>
+                <button type="button" data-choice="rhythm" data-value="equilibrado" aria-pressed="true">Equilibrado</button>
+                <button type="button" data-choice="rhythm" data-value="intenso" aria-pressed="false">Intenso</button>
+              </div>
+              <span class="pick-one">
+                <select data-pick="rhythm" aria-label="Ritmo">
+                  <option value="suave">Suave</option>
+                  <option value="equilibrado" selected>Equilibrado</option>
+                  <option value="intenso">Intenso</option>
+                </select>
+                <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </span>
+            </div>
+            <div class="size-pick" id="hospedajes">
+              <div class="type-row type-label"><span>Hospedaje</span><span>Detalle</span><span>Personas</span><span>Noche</span><span data-days-head>Por 3 días</span></div>
+              <button class="type-row" type="button" data-lodging-row="hostal" aria-pressed="false"><span>Hostal</span><span>Litera compartida</span><span>1</span><span>₡10.000</span><span data-night-total>₡30.000</span></button>
+              <button class="type-row" type="button" data-lodging-row="casa" aria-pressed="false"><span>Casa</span><span>Cuarto privado</span><span>2</span><span>₡16.000</span><span data-night-total>₡48.000</span></button>
+              <button class="type-row" type="button" data-lodging-row="cabana" aria-pressed="true"><span>Cabaña</span><span>Cabaña con cocina</span><span>4</span><span>₡22.000</span><span data-night-total>₡66.000</span></button>
+              <button class="type-row" type="button" data-lodging-row="hotel" aria-pressed="false"><span>Hotel</span><span>Frente al mar</span><span>2</span><span>₡45.000</span><span data-night-total>₡135.000</span></button>
+            </div>
+            <details>
+              <summary>Cómo calculamos el viaje <svg class="icon summary-icon" width="20" height="20" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <p>Sumamos hospedaje, comida y transporte base por día, y ₡2.500 por cada parada. La calculadora es una guía en colones y los hospedajes curados en USD aparecen debajo.</p>
+            </details>
+          </div>
+          <div class="comparison">
+            <div class="chart-label">
+              <h3>Seis estilos de viaje</h3>
+              <p data-presets-note>Para 3 días en Limón, con hospedaje, comida, base y paradas. Primero los más económicos.</p>
+            </div>
+            <ul class="bars">
+              <li>
+                <button class="provider-bar" type="button" data-preset="mochilero" aria-expanded="false"><span>Mochilero</span><span class="bar-rail" aria-hidden="true"><span style="--w:44%"></span></span><span class="bar-value">₡81.000</span></button>
+                <div class="difference" aria-hidden="true"></div>
+              </li>
+              <li>
+                <button class="provider-bar" type="button" data-preset="cahuita" aria-expanded="false"><span>Cahuita suave</span><span class="bar-rail" aria-hidden="true"><span style="--w:51%"></span></span><span class="bar-value">₡94.500</span></button>
+                <div class="difference" aria-hidden="true"></div>
+              </li>
+              <li>
+                <button class="provider-bar" type="button" data-preset="intenso" aria-expanded="false"><span>Ritmo intenso</span><span class="bar-rail" aria-hidden="true"><span style="--w:61%"></span></span><span class="bar-value">₡114.000</span></button>
+                <div class="difference" aria-hidden="true"></div>
+              </li>
+              <li>
+                <button class="provider-bar" type="button" data-preset="puerto" aria-expanded="false"><span>Puerto Viejo</span><span class="bar-rail" aria-hidden="true"><span style="--w:65%"></span></span><span class="bar-value">₡121.500</span></button>
+                <div class="difference" aria-hidden="true"></div>
+              </li>
+              <li>
+                <button class="provider-bar mine" type="button" data-preset="clasica" aria-expanded="false"><span>Cabaña clásica</span><span class="bar-rail" aria-hidden="true"><span style="--w:67%"></span></span><span class="bar-value">₡124.500</span></button>
+                <div class="difference" aria-hidden="true"></div>
+              </li>
+              <li>
+                <button class="provider-bar" type="button" data-preset="hotel" aria-expanded="false"><span>Hotel al mar</span><span class="bar-rail" aria-hidden="true"><span style="--w:100%"></span></span><span class="bar-value">₡186.000</span></button>
+                <div class="difference" aria-hidden="true"></div>
+              </li>
+            </ul>
+            <details>
+              <summary>Supuestos y avisos <svg class="icon summary-icon" width="20" height="20" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <p>Estimaciones en colones para una persona, con hospedaje compartido o por habitación según el caso. No incluyen vuelos, tours privados, propinas ni compras. Verifica tarifas y horarios antes de salir.</p>
+            </details>
+          </div>
+        </div>
+        <div class="calculator" id="calc-budget" role="tabpanel" aria-labelledby="mode-budget" data-calc="budget" hidden>
+          <button class="fleet" type="button" data-fleet="budget" data-tier="2" aria-label="Probar otro escenario de presupuesto">
+            <span class="fleet-scene">
+              <img class="tier" data-n="0" src="/assets/art/fleet-0.png" alt="" width="1248" height="186">
+              <img class="tier" data-n="1" src="/assets/art/fleet-1.png" alt="" width="1248" height="186">
+              <img class="tier" data-n="2" src="/assets/art/fleet-2.png" alt="" width="1248" height="186">
+              <img class="tier" data-n="3" src="/assets/art/fleet-3.png" alt="" width="1248" height="186">
+            </span>
+            <span class="fleet-key"><span><b>Cada vela</b> = una parada de tu día</span><span class="with-icon">Probar otro escenario <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-replay"/></svg></span></span>
+          </button>
+          <div class="value-range">
+            <span>Presupuesto por persona</span><strong data-budget-value>₡35.000</strong>
+            <input type="range" min="10000" max="150000" step="1000" value="35000" data-budget-range aria-label="Presupuesto por persona">
+            <div class="range-ends"><span>₡10.000</span><span>₡150.000</span></div>
+          </div>
+          <div class="quote" aria-live="polite">
+            <p class="amount"><span data-budget-stops>5 paradas al día</span><span data-budget-note>con ₡35.000 por persona</span></p>
+            <p class="calc-line" data-budget-calc>(₡35.000 − ₡10.000 − ₡9.000 − ₡3.000) ÷ ₡2.500 = 5 paradas</p>
+            <p class="explain" data-budget-explain>Base de hostal, comida y transporte: ₡22.000. Cada parada extra cuesta ₡2.500.</p>
+          </div>
+          <div class="configure">
+            <div class="segment">
+              <span id="budget-lodging-label">Hospedaje</span>
+              <div class="choices" role="group" aria-labelledby="budget-lodging-label">
+                <button type="button" data-b-choice="lodging" data-value="hostal" aria-pressed="true">Hostal</button>
+                <button type="button" data-b-choice="lodging" data-value="casa" aria-pressed="false">Casa</button>
+                <button type="button" data-b-choice="lodging" data-value="cabana" aria-pressed="false">Cabaña</button>
+                <button type="button" data-b-choice="lodging" data-value="hotel" aria-pressed="false">Hotel</button>
+              </div>
+              <span class="pick-one">
+                <select data-b-pick="lodging" aria-label="Hospedaje">
+                  <option value="hostal" selected>Hostal</option>
+                  <option value="casa">Casa</option>
+                  <option value="cabana">Cabaña</option>
+                  <option value="hotel">Hotel</option>
+                </select>
+                <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-chevron"/></svg>
+              </span>
+            </div>
+            <div class="scenarios">
+              <button type="button" data-scenario data-budget="35000" data-lodging="hostal" aria-pressed="true"><span>Mochilero</span><span><span>Hostal en Limón</span></span><span>₡35.000</span></button>
+              <button type="button" data-scenario data-budget="45000" data-lodging="casa" aria-pressed="false"><span>Casa y calma</span><span><span>Casa en Limón, 6 paradas</span></span><span>₡45.000</span></button>
+              <button type="button" data-scenario data-budget="70000" data-lodging="hotel" aria-pressed="false"><span>Hotel al mar</span><span><span>Hotel en Limón, 5 paradas</span></span><span>₡70.000</span></button>
+            </div>
+            <details>
+              <summary>Cómo calculamos <svg class="icon summary-icon" width="20" height="20" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <p>Restamos la base (hospedaje, ₡9.000 de comida y ₡3.000 de transporte) al presupuesto y dividimos entre ₡2.500 por parada. Es una estimación en colones para una persona.</p>
+            </details>
+          </div>
+          <div class="comparison">
+            <div class="chart-label">
+              <h3>Paradas según hospedaje</h3>
+              <p data-budget-bars-note>Con ₡35.000 por persona. Más paradas por día aparecen primero.</p>
+            </div>
+            <ul class="bars">
+              <li>
+                <button class="provider-bar mine" type="button" data-b-lodging="hostal" aria-expanded="false"><span>Hostal</span><span class="bar-rail" aria-hidden="true"><span style="--w:100%"></span></span><span class="bar-value">5 paradas</span></button>
+                <div class="difference" aria-hidden="true"></div>
+              </li>
+              <li>
+                <button class="provider-bar" type="button" data-b-lodging="casa" aria-expanded="false"><span>Casa</span><span class="bar-rail" aria-hidden="true"><span style="--w:40%"></span></span><span class="bar-value">2 paradas</span></button>
+                <div class="difference" aria-hidden="true"></div>
+              </li>
+              <li>
+                <button class="provider-bar" type="button" data-b-lodging="cabana" aria-expanded="false"><span>Cabaña</span><span class="bar-rail" aria-hidden="true"><span style="--w:0%"></span></span><span class="bar-value">0 paradas</span></button>
+                <div class="difference" aria-hidden="true"></div>
+              </li>
+              <li>
+                <button class="provider-bar" type="button" data-b-lodging="hotel" aria-expanded="false"><span>Hotel</span><span class="bar-rail" aria-hidden="true"><span style="--w:0%"></span></span><span class="bar-value">0 paradas</span></button>
+                <div class="difference" aria-hidden="true"></div>
+              </li>
+            </ul>
+            <details>
+              <summary>Supuestos y avisos <svg class="icon summary-icon" width="20" height="20" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <p>Estimaciones en colones para una persona. No incluyen vuelos, tours privados, propinas ni compras. Verifica tarifas y horarios antes de salir.</p>
+            </details>
+          </div>
+        </div>
+        </div>
+        <div class="stays" id="directorio-hospedajes" data-stays>
+          <div class="stays-head">
+            <div>
+              <h3 data-stays-title>Hospedajes en Puerto Viejo</h3>
+              <p class="stays-lead" data-stays-lead>Referencia curada en Puerto Viejo (USD por noche). Limón centro y Cahuita se sumarán pronto.</p>
+            </div>
+            <div class="stays-controls">
+              <div class="stays-tabs choices" role="group" aria-label="Filtrar hospedajes por tipo">
+                <button type="button" data-stays-cat="all" aria-pressed="false">Todos</button>
+                <button type="button" data-stays-cat="hostal" aria-pressed="false">Hostal</button>
+                <button type="button" data-stays-cat="casa" aria-pressed="false">Casa</button>
+                <button type="button" data-stays-cat="cabana" aria-pressed="true">Cabaña</button>
+                <button type="button" data-stays-cat="hotel" aria-pressed="false">Hotel</button>
+              </div>
+              <label class="stays-family"><input type="checkbox" data-stays-family><span>Apto para familias</span></label>
+            </div>
+          </div>
+          <p class="stays-meta" data-stays-count aria-live="polite">4 cabañas en Puerto Viejo, tarifas de referencia por noche en USD.</p>
+          <ul class="stays-list" data-stays-list>
+            <li class="stay-row">
+              <div class="stay-main">
+                <div class="stay-top"><span class="stay-name">Cabinas Talamanca</span><span class="stay-zone">Camino a Cocles / Salsa Brava</span></div>
+                <p class="stay-summary">Cabinas tradicionales sencillas, funcionales y bien ubicadas para quienes buscan privacidad básica a precio accesible.</p>
+                <p class="stay-highlights">Privacidad económica, distancia caminable al centro y la playa.</p>
+              </div>
+              <div class="stay-side">
+                <p class="stay-price"><strong>$45–$75</strong> <span>USD / noche</span></p>
+                <p class="stay-rating" aria-label="Calificación 4.1 de 5 en Google Maps con 189 reseñas">4.1 / 5 (189)</p>
+                <div class="stay-links">
+                  <a href="http://www.cabinastalamanca.com/" target="_blank" rel="noopener noreferrer">Sitio oficial<span class="sr"> de Cabinas Talamanca</span></a>
+                  <a href="https://www.google.com/maps/place/?q=place_id:ChIJl6qq6gxQpo8RBAXZjCg4wxQ" target="_blank" rel="noopener noreferrer">Google Maps<span class="sr"> de Cabinas Talamanca</span></a>
+                </div>
+              </div>
+            </li>
+            <li class="stay-row">
+              <div class="stay-main">
+                <div class="stay-top"><span class="stay-name">Caribe Town Bungalows &amp; Suites</span><span class="stay-zone">Playa Cocles</span></div>
+                <p class="stay-summary">Cabañas rústicas con comodidades boutique en jardines tropicales donde es frecuente observar perezosos, tucanes y monos.</p>
+                <p class="stay-highlights">Piscina de agua salada, terraza con hamacas, avistamiento de fauna, cerca de Playa Cocles.</p>
+              </div>
+              <div class="stay-side">
+                <p class="stay-price"><strong>$95–$160</strong> <span>USD / noche</span></p>
+                <p class="stay-rating" aria-label="Calificación 4.8 de 5 en Google Maps con 304 reseñas">4.8 / 5 (304)</p>
+                <div class="stay-links">
+                  <a href="http://www.caribetown.com/" target="_blank" rel="noopener noreferrer">Sitio oficial<span class="sr"> de Caribe Town Bungalows &amp; Suites</span></a>
+                  <a href="https://www.google.com/maps/place/?q=place_id:ChIJX63RkVZFpo8RuYllZHZNSeA" target="_blank" rel="noopener noreferrer">Google Maps<span class="sr"> de Caribe Town Bungalows &amp; Suites</span></a>
+                </div>
+              </div>
+            </li>
+            <li class="stay-row">
+              <div class="stay-main">
+                <div class="stay-top"><span class="stay-name">Finca Chica</span><span class="stay-zone">Playa Cocles</span></div>
+                <p class="stay-summary">Cabañas y bungalows privados rodeados de selva, equipados con cocineta y Wi-Fi para estancias independientes.</p>
+                <p class="stay-highlights">Cocineta equipada, entorno selvático tranquilo, cerca de Playa Cocles.</p>
+              </div>
+              <div class="stay-side">
+                <p class="stay-price"><strong>$100–$155</strong> <span>USD / noche</span></p>
+                <p class="stay-rating" aria-label="Calificación 4.8 de 5 en Google Maps con 162 reseñas">4.8 / 5 (162)</p>
+                <div class="stay-links">
+                  <a href="https://www.fincachica.com/" target="_blank" rel="noopener noreferrer">Sitio oficial<span class="sr"> de Finca Chica</span></a>
+                  <a href="https://www.google.com/maps/place/?q=place_id:ChIJC7adlFRFpo8RbSEMva5OW9k" target="_blank" rel="noopener noreferrer">Google Maps<span class="sr"> de Finca Chica</span></a>
+                </div>
+              </div>
+            </li>
+            <li class="stay-row">
+              <div class="stay-main">
+                <div class="stay-top"><span class="stay-name">Bungalows Punta Uva</span><span class="stay-zone">Punta Uva</span></div>
+                <p class="stay-summary">Bungalows amplios de estilo caribeño en Punta Uva con piscina, jacuzzis y cocina equipada cerca de aguas calmas.</p>
+                <p class="stay-highlights">Bungalows de 2 a 3 dormitorios disponibles, piscina y jacuzzis, cercanía a Playa Punta Uva.</p>
+              </div>
+              <div class="stay-side">
+                <p class="stay-price"><strong>$140–$260</strong> <span>USD / noche</span></p>
+                <p class="stay-rating" aria-label="Calificación 4.4 de 5 en Google Maps con 129 reseñas">4.4 / 5 (129)</p>
+                <div class="stay-links">
+                  <a href="https://bungalowspuntauva.com/" target="_blank" rel="noopener noreferrer">Sitio oficial<span class="sr"> de Bungalows Punta Uva</span></a>
+                  <a href="https://www.google.com/maps/place/?q=place_id:ChIJjf0nqeVFpo8RIN4hmhMaQN0" target="_blank" rel="noopener noreferrer">Google Maps<span class="sr"> de Bungalows Punta Uva</span></a>
+                </div>
+              </div>
+            </li>
+          </ul>
+          <details class="stays-details">
+            <summary>Temporadas y verificación de datos <svg class="icon summary-icon" width="20" height="20" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+            <div class="stays-notes" data-stays-notes>
+              <p>Temporada baja: mayo, junio y noviembre. Temporada alta: diciembre a abril, septiembre y octubre.</p>
+              <p>Datos verificados en Google Maps el 15 de diciembre de 2026. Los montos en USD son rangos aproximados por noche y cambian según temporada y disponibilidad; confirma la tarifa final en cada sitio oficial.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="a-proof" id="voces" aria-label="Voces y notas del cuaderno">
+      <div class="wrap">
+        <div class="a-proof-grid">
+          <figure class="a-quote">
+            <p>“Aquí el mar trabaja temprano, la olla cocina despacio y el calipso llega cuando ya cayó la tarde.”</p>
+            <figcaption>
+              <span class="a-theo">
+                <img src="/assets/art/seal.png" alt="" width="90" height="90">
+                <span>
+                  <span class="a-quote-name">Cuaderno de campo de Casa Limón</span>
+                  <button class="a-quote-site text-button" type="button" data-dialog="creditos">Notas del cuaderno</button>
+                </span>
+              </span>
+            </figcaption>
+          </figure>
+          <div class="a-marks" aria-label="Ocho paradas del cuaderno">
+            <button class="a-mark" type="button" data-mark="mark-01" data-title="Cahuita" aria-haspopup="dialog"><img src="/assets/art/mark-01.png" alt="" width="64" height="64"><span>Cahuita</span></button>
+            <button class="a-mark" type="button" data-mark="mark-02" data-title="Puerto Viejo" aria-haspopup="dialog"><img src="/assets/art/mark-02.png" alt="" width="64" height="64"><span>Puerto Viejo</span></button>
+            <button class="a-mark" type="button" data-mark="mark-03" data-title="Talamanca" aria-haspopup="dialog"><img src="/assets/art/mark-03.png" alt="" width="64" height="64"><span>Talamanca</span></button>
+            <button class="a-mark" type="button" data-mark="mark-04" data-title="Matina" aria-haspopup="dialog"><img src="/assets/art/mark-04.png" alt="" width="64" height="64"><span>Matina</span></button>
+            <button class="a-mark" type="button" data-mark="mark-05" data-title="Tortuguero" aria-haspopup="dialog"><img src="/assets/art/mark-05.png" alt="" width="64" height="64"><span>Tortuguero</span></button>
+            <button class="a-mark" type="button" data-mark="mark-06" data-title="Siquirres" aria-haspopup="dialog"><img src="/assets/art/mark-06.png" alt="" width="64" height="64"><span>Siquirres</span></button>
+            <button class="a-mark" type="button" data-mark="mark-07" data-title="Moín" aria-haspopup="dialog"><img src="/assets/art/mark-07.png" alt="" width="64" height="64"><span>Moín</span></button>
+            <button class="a-mark" type="button" data-mark="mark-08" data-title="Bribri" aria-haspopup="dialog"><img src="/assets/art/mark-08.png" alt="" width="64" height="64"><span>Bribri</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="a-cta wide" id="instalar">
+      <div class="a-cta-grid wrap">
+        <div class="a-cta-copy">
+          <h2>Amárrate al muelle</h2>
+          <p class="a-lead">Elige cómo llegar a Limón y guarda la ruta en tu cuaderno.</p>
+          <a class="btn" href="#features"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-book"/></svg>Leer la guía</a>
+        </div>
+        <div class="a-cta-act">
+          <div class="install">
+            <div role="tablist" aria-label="Cómo llegar a Limón">
+              <button role="tab" id="cta-tab-bus" aria-selected="true" aria-controls="cta-install-panel" tabindex="0">En bus</button>
+              <button role="tab" id="cta-tab-auto" aria-selected="false" aria-controls="cta-install-panel" tabindex="-1">En auto</button>
+              <button role="tab" id="cta-tab-bici" aria-selected="false" aria-controls="cta-install-panel" tabindex="-1">En bici</button>
+            </div>
+            <div role="tabpanel" id="cta-install-panel" aria-labelledby="cta-tab-bus">
+              <button class="a-cmd copy" type="button" data-copy="buseta 36: Muelle de Limón a Cahuita, 40 min, ₡1.200">
+                <code><span class="ps" aria-hidden="true">&gt; </span><span data-note>buseta 36: Muelle de Limón a Cahuita, 40 min, ₡1.200</span></code>
+                <span class="copy-action"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-word">Copiar</span></span>
+              </button>
+            </div>
+            <div class="install-notes">
+              <p>Cópiala en tu cuaderno antes de salir.</p>
+              <p>Los horarios cambian en temporada de lluvias. <button class="text-button" type="button" data-dialog="notas">Notas de ruta</button></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="a-jetty a-flot">
+        <img class="jetty-art" src="/assets/art/jetty.png" alt="" width="1440" height="240">
+        <img class="jetty-art jetty-lit" src="/assets/art/jetty-lit.png" alt="" width="1440" height="240">
+        <button class="jetty-action" type="button" aria-pressed="false" aria-label="Encender las luces del muelle" title="Encender las luces del muelle"></button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="a-foot wrap">
+    <div class="a-foot-grid">
+      <a class="foot-top" href="#inicio" aria-label="Casa Limón, inicio">
+        <img class="a-foot-logo" src="/assets/art/logo-dark.png" alt="" width="48" height="48">
+        <span>Casa Limón</span>
+      </a>
+      <div class="a-foot-cols">
+        <div class="a-foot-col">
+          <span class="a-foot-h">Cuaderno</span>
+          <a class="t-rev" href="#features">La guía</a>
+          <a class="t-rev" href="#benchmark">Rutas</a>
+          <a class="t-rev" href="#pricing">Itinerario</a>
+          <a class="t-rev" href="#voces">Voces</a>
+        </div>
+        <div class="a-foot-col">
+          <span class="a-foot-h">Explora</span>
+          <a class="t-rev" href="#demo">Un día en Cahuita</a>
+          <a class="t-rev" href="#instalar">Amárrate al muelle</a>
+          <button class="t-rev" type="button" data-dialog="notas">Notas del cuaderno</button>
+          <button class="t-rev" type="button" data-dialog="edicion">Edición 2026</button>
+        </div>
+        <div class="a-foot-col">
+          <span class="a-foot-h">Legal</span>
+          <button class="t-rev" type="button" data-dialog="creditos">Créditos y fuentes</button>
+          <button class="t-rev" type="button" data-dialog="aviso">Aviso editorial</button>
+          <button class="t-rev" type="button" data-dialog="licencias">Licencias</button>
+          <button class="t-rev" type="button" data-dialog="accesibilidad">Accesibilidad</button>
+        </div>
+      </div>
+      <div class="a-foot-compare">
+        <div>
+          <div class="compare-head"><span>Otras paradas</span><a href="#voces">Ver todas <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+          <div class="compare-links">
+            <button class="t-rev" type="button" data-mark="mark-01" data-title="Cahuita">Cahuita</button>
+            <button class="t-rev" type="button" data-mark="mark-02" data-title="Puerto Viejo">Puerto Viejo</button>
+            <button class="t-rev" type="button" data-mark="mark-03" data-title="Talamanca">Talamanca</button>
+            <button class="t-rev" type="button" data-mark="mark-04" data-title="Matina">Matina</button>
+            <button class="t-rev" type="button" data-mark="mark-05" data-title="Tortuguero">Tortuguero</button>
+            <button class="t-rev" type="button" data-mark="mark-06" data-title="Siquirres">Siquirres</button>
+            <button class="t-rev" type="button" data-mark="mark-07" data-title="Moín">Moín</button>
+            <button class="t-rev" type="button" data-mark="mark-08" data-title="Bribri">Bribri</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <div class="a-status">
+    <div class="a-status-in wrap">
+      <span class="a-status-s">[casa]</span>
+      <a class="t-rev s0" href="#features">0:guía</a>
+      <a class="t-rev" href="#benchmark">1:rutas</a>
+      <a class="t-rev" href="#pricing">2:itinerario</a>
+      <a class="t-rev s3" href="#voces">3:voces</a>
+      <span class="a-status-r"><span class="clock-label">Local, </span><time data-clock>6:10</time></span>
+    </div>
+  </div>
+
+  <dialog class="manual" id="notes-dialog" aria-labelledby="notes-title" data-lenis-prevent>
+    <div class="manual-title">
+      <h2 id="notes-title">Notas del cuaderno</h2>
+      <button type="button" data-close-dialog aria-label="Cerrar"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="manual-body" data-dialog-body></div>
+  </dialog>
+  <p id="copy-live" class="sr" aria-live="polite"></p>
+</body>
+</html>
+

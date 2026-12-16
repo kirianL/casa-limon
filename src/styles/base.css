@@ -1,0 +1,365 @@
+/* Casa Limón: base, typography and shared primitives. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  font: 400 var(--text-body)/1.4 var(--font-text);
+  background: var(--wash);
+  color: var(--deep);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, pre, figure, blockquote, ul, ol, dl, dd {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+  appearance: none;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+}
+
+button, summary {
+  cursor: pointer;
+}
+
+button, a, summary, label, select, [role="button"], [role="tab"] {
+  touch-action: manipulation;
+}
+
+button, [role="button"], [role="tab"], summary {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+strong, b {
+  font-weight: 500;
+}
+
+button, a {
+  transition: color var(--fast), background-color var(--fast), border-color var(--fast), opacity var(--fast);
+}
+
+a, .text-button {
+  color: var(--accent-text);
+  text-underline-offset: 4px;
+  text-decoration-skip-ink: auto;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+a:not(.btn):visited {
+  color: var(--visited);
+}
+
+a:not(.btn):active, .text-button:active, summary:active {
+  opacity: 0.78;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ocean);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+img, canvas, svg {
+  display: block;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: var(--text-h1);
+  letter-spacing: -0.03em;
+  font-weight: 500;
+}
+
+h2 {
+  font-size: var(--text-h2);
+}
+
+h3 {
+  font-size: var(--text-h3);
+  line-height: 1.2;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+code, .mono, pre, kbd, samp {
+  font-family: var(--font-code);
+  font-size: var(--text-caption);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.sr, .skip:not(:focus) {
+  white-space: nowrap;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  position: absolute !important;
+}
+
+.skip:focus {
+  background: var(--wash);
+  z-index: 20;
+  padding: 8px 16px;
+  position: fixed;
+  top: 8px;
+  left: 8px;
+}
+
+.wrap {
+  width: min(
+    calc(100% - max(var(--page-pad), env(safe-area-inset-left, 0px)) - max(var(--page-pad), env(safe-area-inset-right, 0px))),
+    var(--container-content)
+  );
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+.inverse {
+  background: var(--ocean);
+  color: var(--wash);
+}
+
+.inverse a:not(.btn),
+.inverse a:not(.btn):is(:visited, :hover),
+.inverse .text-button,
+.inverse .text-button:hover {
+  color: var(--wash);
+}
+
+.inverse :focus-visible {
+  outline-color: var(--wash);
+}
+
+.btn {
+  min-height: var(--tap);
+  padding: 8px var(--gutter);
+  font-size: var(--button-text);
+  background: var(--ocean);
+  color: var(--wash);
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-decoration: none;
+  display: inline-flex;
+  text-align: left;
+}
+
+.btn:active {
+  background: var(--pine);
+}
+
+.inverse .btn {
+  color: var(--ocean);
+  background: var(--wash);
+}
+
+.inverse .btn:active {
+  color: var(--pine);
+  background: var(--foam);
+}
+
+.text-button, .with-icon {
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  display: inline-flex;
+}
+
+[role="tablist"] {
+  align-items: end;
+  display: flex;
+}
+
+[role="tab"] {
+  min-height: var(--tap);
+  font-size: var(--text-caption);
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  display: inline-flex;
+}
+
+[role="tab"]:focus-visible {
+  outline-offset: -4px;
+}
+
+[role="tab"][aria-selected="true"] {
+  font-weight: 500;
+}
+
+summary {
+  min-height: 48px;
+  color: var(--accent-text);
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  list-style: none;
+  display: flex;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a:hover, .text-button:hover {
+    color: var(--accent-hover);
+    text-decoration-thickness: 2px;
+  }
+
+  .btn:hover {
+    background: var(--tide);
+    color: var(--wash);
+  }
+
+  .inverse .btn:hover {
+    color: var(--tide);
+    background: var(--mist);
+  }
+
+  summary:hover {
+    text-underline-offset: 4px;
+    text-decoration: underline;
+  }
+}
+
+@media (pointer: coarse), (max-width: 767px) {
+  input:not([type="range"]):not([type="checkbox"]),
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+details.is-expanded > summary .summary-icon {
+  transform: rotate(180deg);
+}
+
+@media (scripting: none) {
+  details[open] > summary .summary-icon {
+    transform: rotate(180deg);
+  }
+}
+
+.icon {
+  flex: none;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+}
+
+.caption {
+  font-size: var(--text-caption);
+}
+
+.low {
+  color: var(--low);
+}
+
+.mobile {
+  display: inline-flex;
+}
+
+.desktop {
+  display: none !important;
+}
+
+@media (min-width: 768px) {
+  .mobile {
+    display: none !important;
+  }
+
+  .desktop {
+    display: inline-flex !important;
+  }
+}
+
+@media (pointer: coarse), (max-width: 640px) {
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}

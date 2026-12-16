@@ -1,0 +1,139 @@
+/* One shared notebook dialog for credits, notes and legal pages. */
+
+.manual {
+  width: min(calc(100% - var(--page-pad) * 2), var(--container-text));
+  max-height: min(85dvh, 760px);
+  background: var(--wash);
+  color: var(--deep);
+  text-align: left;
+  border: 0;
+  padding: 16px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.manual::backdrop {
+  background: var(--deep);
+}
+
+.manual-title {
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  display: flex;
+  position: sticky;
+  top: 0;
+  background: var(--wash);
+  z-index: 1;
+}
+
+.manual-title h2 {
+  font-size: var(--text-h3);
+}
+
+.manual-title button {
+  min-width: 48px;
+  min-height: 48px;
+  color: var(--accent-text);
+  place-items: center;
+  display: grid;
+  flex: none;
+}
+
+.manual-title button:active {
+  background: var(--mist);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .manual-title button:hover {
+    background: var(--mist);
+  }
+}
+
+.manual-body {
+  gap: 12px;
+  display: grid;
+  padding-bottom: 8px;
+}
+
+.manual-body h3 {
+  font-size: var(--text-body);
+  font-family: var(--font-text);
+  font-weight: 500;
+  letter-spacing: 0;
+  margin-top: 4px;
+}
+
+.manual-body p {
+  max-width: 64ch;
+}
+
+.manual-body ul {
+  gap: 6px;
+  padding-left: 1.2em;
+  list-style: disc;
+  display: grid;
+}
+
+.manual-body li {
+  padding-left: 2px;
+}
+
+.manual-body a {
+  text-underline-offset: 4px;
+}
+
+.manual-mark {
+  align-items: center;
+  gap: 16px;
+  display: flex;
+}
+
+.manual-mark img {
+  width: 64px;
+  height: auto;
+  image-rendering: pixelated;
+  flex: none;
+}
+
+.manual-mark strong {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.manual-note {
+  color: var(--low);
+  font-size: var(--text-caption);
+}
+
+@media (max-width: 640px) {
+  .manual {
+    inset: auto 0 0 0;
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 85dvh;
+    padding: 12px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .manual-title {
+    top: -12px;
+    margin: -12px -16px 8px;
+    padding: 18px 16px 8px;
+    touch-action: pan-x;
+  }
+
+  .manual-title::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 36px;
+    height: 4px;
+    transform: translateX(-50%);
+    background: var(--control-border);
+  }
+}

@@ -1,0 +1,400 @@
+/* Closing pier with a light switch, then the notebook footer. */
+
+.a-cta {
+  isolation: isolate;
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  background: var(--ocean);
+  color: var(--wash);
+}
+
+.a-cta-grid {
+  z-index: 1;
+  pointer-events: none;
+  grid-area: 1 / 1;
+  align-self: start;
+  align-items: start;
+  gap: 16px;
+  padding-top: 48px;
+  padding-bottom: calc(130px + 24px);
+  display: grid;
+}
+
+.a-cta-grid > * {
+  pointer-events: auto;
+}
+
+.a-cta h2 {
+  color: var(--wash);
+}
+
+.a-cta .a-lead {
+  text-wrap: balance;
+  margin-top: 8px;
+}
+
+.a-cta-act {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+  display: flex;
+}
+
+.a-cta-act .install {
+  width: 100%;
+  max-width: var(--container-text);
+}
+
+.a-cta .install-line {
+  color: var(--wash);
+}
+
+.a-cta .install-line .next-step {
+  color: var(--wash);
+}
+
+.a-jetty {
+  grid-area: 1 / 1;
+  align-self: end;
+  position: relative;
+  overflow: hidden;
+  min-height: 130px;
+}
+
+.install-notes {
+  font-size: var(--text-caption);
+  margin-top: 8px;
+  display: grid;
+  gap: 2px;
+}
+
+.install-notes .text-button {
+  color: var(--wash);
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.jetty-art {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% bottom;
+  image-rendering: pixelated;
+}
+
+.jetty-lit {
+  opacity: 0;
+}
+
+.a-flot.is-on .jetty-lit {
+  opacity: 1;
+}
+
+.jetty-action {
+  width: 100%;
+  height: min(100%, calc(var(--ch) * 14));
+  cursor: pointer;
+  z-index: 1;
+  position: absolute;
+  inset: auto 0 0;
+}
+
+.jetty-action:focus-visible {
+  outline-offset: -4px;
+  outline-color: var(--wash);
+}
+
+.a-cta.wide .btn {
+  margin-top: 8px;
+}
+
+@media (min-width: 768px) {
+  .a-cta-grid {
+    row-gap: 24px;
+    padding-bottom: clamp(170px, 22vw, 264px);
+  }
+
+  .a-cta .a-lead {
+    margin-top: 16px;
+  }
+
+  .a-cta-act {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: center;
+  }
+
+  .a-cta.wide .a-cta-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 48px;
+  }
+
+  .a-cta:not(.wide) .a-cta-grid {
+    grid-template-columns: 3fr 5fr;
+    gap: 24px;
+  }
+
+  .a-jetty {
+    min-height: clamp(170px, 22vw, 240px);
+  }
+
+  .jetty-art {
+    object-position: center bottom;
+  }
+}
+
+/* Footer */
+
+.a-foot {
+  padding-top: 48px;
+}
+
+.a-foot-grid {
+  font-size: var(--text-caption);
+  align-items: start;
+  gap: 32px;
+  padding-bottom: 48px;
+  display: grid;
+}
+
+.foot-top {
+  width: fit-content;
+  align-items: center;
+  gap: 12px;
+  color: var(--deep);
+  font: 400 24px/1 var(--font-display);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  display: inline-flex;
+}
+
+.foot-top:focus-visible {
+  color: var(--deep);
+  text-decoration: none;
+}
+
+.a-foot-logo {
+  width: auto;
+  height: 48px;
+}
+
+.a-foot-cols {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  display: grid;
+}
+
+.a-foot-col,
+.a-foot-compare > div {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  display: flex;
+}
+
+.a-foot-h {
+  color: var(--deep);
+  align-items: center;
+  min-height: 32px;
+  margin-bottom: 8px;
+  font-weight: 500;
+  display: flex;
+}
+
+.a-foot a.t-rev,
+.a-foot button.t-rev {
+  align-items: center;
+  min-height: 32px;
+  display: flex;
+}
+
+.a-foot-grid a.t-rev {
+  color: var(--accent-text);
+}
+
+.a-foot button.t-rev {
+  color: var(--accent-text);
+  font-size: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.a-foot-grid a.t-rev:visited {
+  color: var(--visited);
+}
+
+.a-foot-compare > div {
+  display: block;
+}
+
+.compare-head {
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  display: flex;
+  gap: 12px;
+}
+
+.compare-head a {
+  gap: 4px;
+  font-weight: 400;
+}
+
+.compare-links {
+  grid-template-columns: repeat(2, minmax(max-content, 1fr));
+  justify-items: start;
+  display: grid;
+}
+
+.compare-links button {
+  white-space: nowrap;
+}
+
+.a-status {
+  background: var(--ocean);
+  color: var(--wash);
+  font: 400 var(--text-caption)/1.4 var(--font-code);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.a-status-in {
+  white-space: pre;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  display: flex;
+}
+
+.a-status-s {
+  background: var(--wash);
+  color: var(--ocean);
+  padding: 4px 8px;
+}
+
+.a-status a.t-rev {
+  color: var(--wash);
+  text-decoration: none;
+}
+
+.a-status a.t-rev:visited {
+  color: var(--wash);
+}
+
+.a-status :focus-visible {
+  outline-color: var(--wash);
+}
+
+.a-status-r {
+  margin-left: auto;
+}
+
+@media (min-width: 768px) {
+  .a-foot-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .a-foot-compare {
+    grid-column: span 2;
+  }
+
+  .compare-links {
+    grid-template-columns: repeat(5, minmax(max-content, 1fr));
+  }
+}
+
+@media (min-width: 1440px) {
+  .a-foot-grid {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr);
+  }
+
+  .a-foot-compare {
+    grid-column: auto;
+  }
+
+  .compare-links {
+    grid-template-columns: repeat(3, minmax(max-content, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .foot-top {
+    margin-left: 8px;
+  }
+
+  .a-foot-col a,
+  .a-foot-col button {
+    overflow-wrap: anywhere;
+  }
+
+  .a-status-in {
+    gap: 12px;
+  }
+
+  .a-status .s3 {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .a-status .s0 {
+    display: none;
+  }
+}
+
+@media (max-width: 389px) {
+  .a-foot-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) fit-content(40%);
+  }
+
+  .a-status-in {
+    gap: 8px;
+  }
+
+  .clock-label {
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+  }
+}
+
+@media (pointer: coarse), (max-width: 767px) {
+  .a-foot a.t-rev,
+  .a-foot button.t-rev,
+  .install-notes .text-button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .install-notes .text-button:hover {
+    color: var(--wash);
+    text-decoration-thickness: 2px;
+  }
+
+  .foot-top:hover {
+    color: var(--deep);
+    text-decoration: none;
+  }
+
+  .a-foot-grid a.t-rev:hover,
+  .a-foot button.t-rev:hover {
+    color: var(--accent-hover);
+    text-decoration-thickness: 2px;
+  }
+
+  .a-status a.t-rev:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 2px;
+  }
+}

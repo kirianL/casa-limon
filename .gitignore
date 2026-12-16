@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.vercel/
+_research/
+qa-final/
+.DS_Store
+*.log
+
+.vercel

@@ -1,0 +1,178 @@
+import { $, $$, formatColones as money, plural } from "./helpers.js";
+import {
+  LODGING, PLACES, RHYTHMS, FOOD, STOP, PRESETS, daysTotal, tierForStops,
+} from "./pricing-data.js";
+
+const fmt = money;
+
+export function initDays(onChange) {
+  const panel = $('[data-calc="days"]');
+  if (!panel) return;
+
+  const state = { days: 3, lodging: "cabana", place: "limon", rhythm: "equilibrado" };
+  const slider = $("[data-days-range]", panel);
+  const daysValue = $("[data-days-value]", panel);
+  const totalEl = $("[data-days-total]", panel);
+  const totalNote = $("[data-days-total-note]", panel);
+  const calc = $("[data-days-calc]", panel);
+  const explain = $("[data-days-explain]", panel);
+  const head = $("[data-days-head]", panel);
+  const presetsNote = $("[data-presets-note]", panel);
+  const choices = $$("[data-choice]", panel);
+  const picks = $$("[data-pick]", panel);
+  const rows = $$("[data-lodging-row]", panel);
+  const presetButtons = $$("[data-preset]", panel);
+  const fleet = $('[data-fleet="days"]', panel);
+
+  const differenceFor = (button) => button.parentElement.querySelector(".difference");
+
+  const collapse = () => {
+    presetButtons.forEach((button) => {
+      button.setAttribute("aria-expanded", "false");
+      const difference = differenceFor(button);
+      if (difference) {
+        difference.classList.remove("is-open");
+        difference.setAttribute("aria-hidden", "true");
+      }
+    });
+  };
+
+  const expand = (button, previous) => {
+    const preset = PRESETS.find((item) => item.key === button.dataset.preset);
+    const total = daysTotal({
+      days: state.days, lodging: preset.lodging, place: preset.place, rhythm: preset.rhythm,
+    });
+    const delta = total - previous;
+    const difference = differenceFor(button);
+    if (!difference) return;
+    const strong = document.createElement("strong");
+    strong.textContent = delta === 0 ? "Sin cambio" : delta > 0 ? `+${fmt(delta)}` : `${fmt(-delta)} menos`;
+    const note = document.createElement("p");
+    note.textContent = `${preset.why} Total: ${fmt(total)}.`;
+    const wrapper = document.createElement("div");
+    wrapper.append(strong, note);
+    difference.replaceChildren(wrapper);
+    difference.classList.add("is-open");
+    difference.setAttribute("aria-hidden", "false");
+    button.setAttribute("aria-expanded", "true");
+  };
+
+  const render = () => {
+    const lodging = LODGING[state.lodging];
+    const place = PLACES[state.place];
+    const rhythm = RHYTHMS[state.rhythm];
+    const totalStops = rhythm.stops * state.days;
+    const total = daysTotal(state);
+
+    slider.value = String(state.days);
+    daysValue.textContent = plural(state.days, "día", "días");
+    totalEl.textContent = fmt(total);
+    totalNote.textContent = `por ${plural(state.days, "día", "días")} en ${place.name}`;
+    calc.textContent = `${fmt(lodging.night)} × ${state.days} + ${fmt(FOOD)} × ${state.days} + ${fmt(STOP)} × ${totalStops} + ${fmt(place.base)} × ${state.days}`;
+    explain.textContent = `${lodging.name} en ${place.name}, ${plural(state.days, "día", "días")} de comida y transporte base, ${plural(totalStops, "parada", "paradas")} a ₡2.500.`;
+    head.textContent = `Por ${plural(state.days, "día", "días")}`;
+
+    choices.forEach((button) => {
+      const group = button.dataset.choice;
+      button.setAttribute("aria-pressed", String(state[group] === button.dataset.value));
+    });
+    picks.forEach((select) => {
+      select.value = state[select.dataset.pick];
+    });
+    rows.forEach((row) => {
+      row.setAttribute("aria-pressed", String(row.dataset.lodgingRow === state.lodging));
+      const nightTotal = $("[data-night-total]", row);
+      if (nightTotal) nightTotal.textContent = fmt(LODGING[row.dataset.lodgingRow].night * state.days);
+    });
+    fleet.dataset.tier = String(tierForStops(rhythm.stops));
+
+    const totals = PRESETS.map((preset) => ({
+      preset,
+      total: daysTotal({
+        days: state.days, lodging: preset.lodging, place: preset.place, rhythm: preset.rhythm,
+      }),
+    }));
+    const max = Math.max(...totals.map((item) => item.total), 1);
+    totals.forEach(({ preset, total: presetTotal }) => {
+      const button = presetButtons.find((item) => item.dataset.preset === preset.key);
+      if (!button) return;
+      const rail = $(".bar-rail > span", button);
+      const value = $(".bar-value", button);
+      rail?.style.setProperty("--w", `${((presetTotal / max) * 100).toFixed(1)}%`);
+      if (value) value.textContent = fmt(presetTotal);
+      button.classList.toggle(
+        "mine",
+        preset.lodging === state.lodging && preset.place === state.place && preset.rhythm === state.rhythm
+      );
+    });
+    presetsNote.textContent = `Para ${plural(state.days, "día", "días")}, con hospedaje, comida, base y paradas. Primero los más económicos.`;
+  };
+
+  slider.addEventListener("input", () => {
+    collapse();
+    state.days = Number(slider.value);
+    render();
+  });
+
+  choices.forEach((button) => {
+    button.addEventListener("click", () => {
+      collapse();
+      state[button.dataset.choice] = button.dataset.value;
+      render();
+      if (button.dataset.choice === "lodging" || button.dataset.choice === "place") {
+        onChange?.({ lodging: state.lodging, place: state.place });
+      }
+    });
+  });
+
+  picks.forEach((select) => {
+    select.addEventListener("change", () => {
+      collapse();
+      state[select.dataset.pick] = select.value;
+      render();
+      if (select.dataset.pick === "lodging" || select.dataset.pick === "place") {
+        onChange?.({ lodging: state.lodging, place: state.place });
+      }
+    });
+  });
+
+  rows.forEach((row) => {
+    row.addEventListener("click", () => {
+      collapse();
+      state.lodging = row.dataset.lodgingRow;
+      render();
+      onChange?.({ lodging: state.lodging, place: state.place });
+    });
+  });
+
+  fleet?.addEventListener("click", () => {
+    collapse();
+    const keys = Object.keys(RHYTHMS);
+    state.rhythm = keys[(keys.indexOf(state.rhythm) + 1) % keys.length];
+    render();
+  });
+
+  presetButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (button.getAttribute("aria-expanded") === "true") {
+        collapse();
+        return;
+      }
+      const previous = daysTotal(state);
+      collapse();
+      const preset = PRESETS.find((item) => item.key === button.dataset.preset);
+      state.lodging = preset.lodging;
+      state.place = preset.place;
+      state.rhythm = preset.rhythm;
+      render();
+      expand(button, previous);
+      onChange?.({ lodging: state.lodging, place: state.place });
+    });
+  });
+
+  render();
+
+  return {
+    getState: () => ({ lodging: state.lodging, place: state.place }),
+  };
+}

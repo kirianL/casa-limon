@@ -1,0 +1,944 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_metadata": {
+    "title": "Directorio Curado de Hospedajes en Puerto Viejo de Talamanca, Limón",
+    "destination": "Puerto Viejo de Talamanca",
+    "canton": "Talamanca",
+    "province": "Limón",
+    "country": "Costa Rica",
+    "language": "es",
+    "last_verified_date": "2026-12-15",
+    "verification_source": "Google Maps (datos de negocio, calificaciones, reseñas, teléfonos y sitios oficiales)",
+    "currency": "USD",
+    "seasonal_pricing_context": {
+      "low_season_months": [
+        "Mayo",
+        "Junio",
+        "Noviembre"
+      ],
+      "high_season_months": [
+        "Diciembre",
+        "Enero",
+        "Febrero",
+        "Marzo",
+        "Abril",
+        "Septiembre",
+        "Octubre"
+      ],
+      "note": "Las tarifas en pricing_usd son rangos de referencia aproximados por noche y varían según temporada, tipo de habitación y disponibilidad en tiempo real."
+    },
+    "ai_agent_instructions": [
+      "Utiliza únicamente los enlaces incluidos en 'links.official_website' (cuando no es null) y 'links.google_maps_url' como referencias verificables.",
+      "No inventes precios exactos para fechas específicas; presenta 'pricing_usd' como rango orientativo y recomienda confirmar tarifa final en el sitio oficial.",
+      "Respeta la clasificación de 'category' ('hostel', 'cabana_bungalow', 'casa_villa', 'hotel') y 'adults_only' al filtrar recomendaciones para familias o adultos.",
+      "Las calificaciones en 'reputation' corresponden a datos verificados en Google Maps a la fecha de 'last_verified_date'."
+    ]
+  },
+  "summary": {
+    "total_listings": 19,
+    "counts_by_category": {
+      "hostel": 5,
+      "cabana_bungalow": 4,
+      "casa_villa": 5,
+      "hotel": 5
+    },
+    "overall_price_range_usd": {
+      "min": 15,
+      "max": 260
+    }
+  },
+  "listings": [
+    {
+      "id": "pagalu-hostel",
+      "name": "Pagalú Hostel",
+      "category": "hostel",
+      "category_label_es": "Hostel",
+      "price_tier": "budget",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 16,
+        "max": 65,
+        "breakdown": {
+          "dorm_bed": {
+            "min": 16,
+            "max": 25
+          },
+          "private_room": {
+            "min": 44,
+            "max": 65
+          }
+        }
+      },
+      "location": {
+        "zone": "Centro de Puerto Viejo",
+        "address": "M64W+26F, Av. 69, Limón, Puerto Viejo de Talamanca"
+      },
+      "reputation": {
+        "google_rating": 4.5,
+        "rating_scale": 5.0,
+        "review_count_display": "388",
+        "review_count_approx": 388
+      },
+      "contact": {
+        "phone": "+506 2750 1930"
+      },
+      "links": {
+        "official_website": "http://www.pagalu.com/",
+        "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJw4rn4wxQpo8RR5bkcebYJuY"
+      },
+      "profile": {
+        "summary_es": "Hostel céntrico y práctico valorado por su limpieza, aire acondicionado y acceso inmediato a supermercados y restaurantes.",
+        "ideal_for": [
+          "presupuesto_ajustado",
+          "viajeros_solos",
+          "ambiente_relajado"
+        ],
+        "highlights": [
+          "Ubicación céntrica",
+          "Aire acondicionado",
+          "Cocina compartida amplia",
+          "Lockers seguros"
+        ],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "la-ruka-hostel",
+      "name": "La Ruka Hostel",
+      "category": "hostel",
+      "category_label_es": "Hostel",
+      "price_tier": "budget",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 15,
+        "max": 75,
+        "breakdown": {
+          "dorm_bed": {
+            "min": 15,
+            "max": 28
+          },
+          "private_room": {
+            "min": 50,
+            "max": 75
+          }
+        }
+      },
+      "location": {
+        "zone": "Camino a Cocles / Salsa Brava",
+        "address": "300 m sur de Salsa Brava, Ruta Nacional Secundaria 256, Limón, Puerto Viejo de Talamanca"
+      },
+      "reputation": {
+        "google_rating": 4.6,
+        "rating_scale": 5.0,
+        "review_count_display": "371",
+        "review_count_approx": 371
+      },
+      "contact": {
+        "phone": "+506 2750 0617"
+      },
+      "links": {
+        "official_website": "http://larukahostel.com/",
+        "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJ9afB2A9Qpo8RXC13F9VJVsA"
+      },
+      "profile": {
+        "summary_es": "Equilibrio entre ambiente social y descanso, a pocos minutos del centro rumbo a Cocles, con terraza y alquiler de bicicletas.",
+        "ideal_for": [
+          "viajeros_solos",
+          "nomadas_digitales",
+          "presupuesto_ajustado"
+        ],
+        "highlights": [
+          "Buen Wi-Fi",
+          "Áreas comunes techadas",
+          "Clases de yoga",
+          "Alquiler económico de bicicletas"
+        ],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "el-clan-hostel",
+      "name": "El Clan Hostel",
+      "category": "hostel",
+      "category_label_es": "Hostel",
+      "price_tier": "budget",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 18,
+        "max": 70,
+        "breakdown": {
+          "dorm_bed": {
+            "min": 18,
+            "max": 30
+          },
+          "private_room": {
+            "min": 50,
+            "max": 70
+          }
+        }
+      },
+      "location": {
+        "zone": "Centro de Puerto Viejo",
+        "address": "Detrás de Koki Beach Restaurant, Avenida 69 entre calles 217 y 219, Limón, Puerto Viejo de Talamanca, 70403"
+      },
+      "reputation": {
+        "google_rating": 4.6,
+        "rating_scale": 5.0,
+        "review_count_display": "100",
+        "review_count_approx": 100
+      },
+      "contact": {
+        "phone": "+506 6374 1221"
+      },
+      "links": {
+        "official_website": "http://www.elclanhostel.com/",
+        "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJba3Lv1ZRpo8RUat8oO8TMEg"
+      },
+      "profile": {
+        "summary_es": "Ambiente joven y muy sociable en el corazón del pueblo, a pasos de la playa, restaurantes y vida nocturna.",
+        "ideal_for": [
+          "mochileros",
+          "ambiente_social",
+          "vida_nocturna"
+        ],
+        "highlights": [
+          "Ubicación en el epicentro gastronómico",
+          "Ambiente social para conocer viajeros"
+        ],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "rocking-js-beach-front-hostel",
+      "name": "Rocking J's Beach Front Hostel",
+      "category": "hostel",
+      "category_label_es": "Hostel",
+      "price_tier": "budget",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 15,
+        "max": 110,
+        "breakdown": {
+          "dorm_or_tent": {
+            "min": 15,
+            "max": 30
+          },
+          "private_or_studio": {
+            "min": 55,
+            "max": 110
+          }
+        }
+      },
+      "location": {
+        "zone": "Sector Salsa Brava (Frente al mar)",
+        "address": "Ruta 256, Limón, Puerto Viejo de Talamanca, 70403"
+      },
+      "reputation": {
+        "google_rating": 4.0,
+        "rating_scale": 5.0,
+        "review_count_display": "1.3K",
+        "review_count_approx": 1300
+      },
+      "contact": {
+        "phone": "+506 2750 0665"
+      },
+      "links": {
+        "official_website": "http://www.rockingjs.com/",
+        "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJofjrHBBQpo8RAcl4Uzz3iSc"
+      },
+      "profile": {
+        "summary_es": "Hostel icónico frente al mar reconocido por su arquitectura artística con mosaicos, hamacas, restaurante-bar y ambiente bohemio.",
+        "ideal_for": [
+          "mochileros",
+          "frente_al_mar",
+          "ambiente_bohemio"
+        ],
+        "highlights": [
+          "Acceso directo a la playa",
+          "Restaurante y bar en sitio",
+          "Múltiples formatos desde hamacas hasta estudios"
+        ],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "club-dub-hostel",
+      "name": "Club Dub Hostel",
+      "category": "hostel",
+      "category_label_es": "Hostel",
+      "price_tier": "budget",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 18,
+        "max": 35,
+        "breakdown": null
+      },
+      "location": {
+        "zone": "Playa Cocles",
+        "address": "Playa Cocles contiguo a Cariblue, Limón, Puerto Viejo de Talamanca, 70403"
+      },
+      "reputation": {
+        "google_rating": 4.6,
+        "rating_scale": 5.0,
+        "review_count_display": "16",
+        "review_count_approx": 16
+      },
+      "contact": {
+        "phone": "+506 8549 1662"
+      },
+      "links": {
+        "official_website": null,
+        "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJZQwibwFQpo8R5fLmimrXbsM"
+      },
+      "profile": {
+        "summary_es": "Alternativa íntima orientada a la cultura de playa y surf en Playa Cocles, alejada del bullicio del centro.",
+        "ideal_for": [
+          "surfistas",
+          "viajeros_playa",
+          "ambiente_tranquilo"
+        ],
+        "highlights": [
+          "Cercanía a las olas de Playa Cocles",
+          "Formato pequeño y relajado"
+        ],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "cabinas-talamanca",
+      "name": "Cabinas Talamanca",
+      "category": "cabana_bungalow",
+      "category_label_es": "Cabaña / Cabinas",
+      "price_tier": "budget_mid",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 45,
+        "max": 75,
+        "breakdown": null
+      },
+      "location": {
+        "zone": "Camino a Cocles / Salsa Brava",
+        "address": "200 mts camino Cocles y 25 mts a la derecha del Bar Salsa Brava, Limón, Puerto Viejo de Talamanca, 70403"
+      },
+      "reputation": {
+        "google_rating": 4.1,
+        "rating_scale": 5.0,
+        "review_count_display": "189",
+        "review_count_approx": 189
+      },
+      "contact": {
+        "phone": "+506 2750 0425"
+      },
+      "links": {
+        "official_website": "http://www.cabinastalamanca.com/",
+        "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJl6qq6gxQpo8RBAXZjCg4wxQ"
+      },
+      "profile": {
+        "summary_es": "Cabinas tradicionales sencillas, funcionales y bien ubicadas para quienes buscan privacidad básica a precio accesible.",
+        "ideal_for": [
+          "parejas",
+          "presupuesto_economico",
+          "acceso_caminando"
+        ],
+        "highlights": [
+          "Privacidad económica",
+          "Distancia caminable al centro y la playa"
+        ],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "caribe-town-bungalows-and-suites",
+      "name": "Caribe Town Bungalows & Suites",
+      "category": "cabana_bungalow",
+      "category_label_es": "Cabaña / Bungalow",
+      "price_tier": "mid_range",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 95,
+        "max": 160,
+        "breakdown": null
+      },
+      "location": {
+        "zone": "Playa Cocles",
+        "address": "Playa Cocles, Puerto Viejo de Talamanca, Limón"
+      },
+      "reputation": {
+        "google_rating": 4.8,
+        "rating_scale": 5.0,
+        "review_count_display": "304",
+        "review_count_approx": 304
+      },
+      "contact": {
+        "phone": "+506 6408 1202"
+      },
+      "links": {
+        "official_website": "http://www.caribetown.com/",
+        "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJX63RkVZFpo8RuYllZHZNSeA"
+      },
+      "profile": {
+        "summary_es": "Cabañas rústicas con comodidades boutique en jardines tropicales donde es frecuente observar perezosos, tucanes y monos.",
+        "ideal_for": [
+          "familias",
+          "parejas",
+          "naturaleza"
+        ],
+        "highlights": [
+          "Piscina de agua salada",
+          "Terraza con hamacas",
+          "Avistamiento de fauna",
+          "Cerca de Playa Cocles"
+        ],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "finca-chica",
+      "name": "Finca Chica",
+      "category": "cabana_bungalow",
+      "category_label_es": "Cabaña / Bungalow",
+      "price_tier": "mid_range",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 100,
+        "max": 155,
+        "breakdown": null
+      },
+      "location": {
+        "zone": "Playa Cocles",
+        "address": "Cocles, Limón, Puerto Viejo de Talamanca, 70403"
+      },
+      "reputation": {
+        "google_rating": 4.8,
+        "rating_scale": 5.0,
+        "review_count_display": "162",
+        "review_count_approx": 162
+      },
+      "contact": {
+        "phone": "+506 2750 1919"
+      },
+      "links": {
+        "official_website": "https://www.fincachica.com/",
+        "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJC7adlFRFpo8RbSEMva5OW9k"
+      },
+      "profile": {
+        "summary_es": "Cabañas y bungalows privados rodeados de selva, equipados con cocineta y Wi-Fi para estancias independientes.",
+        "ideal_for": [
+          "parejas",
+          "familias_pequenas",
+          "desconexion_selva"
+        ],
+        "highlights": [
+          "Cocineta equipada",
+          "Entorno selvático tranquilo",
+          "Cerca de Playa Cocles"
+        ],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "bungalows-punta-uva",
+      "name": "Bungalows Punta Uva",
+      "category": "cabana_bungalow",
+      "category_label_es": "Cabaña / Bungalow",
+      "price_tier": "upper_mid",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 140,
+        "max": 260,
+        "breakdown": null
+      },
+      "location": {
+        "zone": "Punta Uva",
+        "address": "Punta Uva, Limón, Puerto Viejo de Talamanca, 70403"
+      },
+      "reputation": {
+        "google_rating": 4.4,
+        "rating_scale": 5.0,
+        "review_count_display": "129",
+        "review_count_approx": 129
+      },
+      "contact": {
+        "phone": "+506 6122 6876"
+      },
+      "links": {
+        "official_website": "https://bungalowspuntauva.com/",
+        "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJjf0nqeVFpo8RIN4hmhMaQN0"
+      },
+      "profile": {
+        "summary_es": "Bungalows amplios de estilo caribeño en Punta Uva con piscina, jacuzzis y cocina equipada cerca de aguas calmas.",
+        "ideal_for": [
+          "familias",
+          "grupos",
+          "playa_calma"
+        ],
+        "highlights": [
+          "Bungalows de 2 a 3 dormitorios disponibles",
+          "Piscina y jacuzzis",
+          "Cercanía a Playa Punta Uva"
+        ],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "villas-al-caribe-sur",
+      "name": "Villas al Caribe Sur",
+      "category": "casa_villa",
+      "category_label_es": "Casa / Villa",
+      "price_tier": "mid_range",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 85,
+        "max": 140,
+        "breakdown": null
+      },
+      "location": {
+        "zone": "Playa Negra",
+        "address": "Playa Negra, Limón, Puerto Viejo de Talamanca, 70403"
+      },
+      "reputation": {
+        "google_rating": 4.9,
+        "rating_scale": 5.0,
+        "review_count_display": "48",
+        "review_count_approx": 48
+      },
+      "contact": {
+        "phone": "+506 7042 6104"
+      },
+      "links": {
+        "official_website": "http://linktr.ee/alcaribesur",
+        "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJqWAAiw1Rpo8R3lPOpzD0lDc"
+      },
+      "profile": {
+        "summary_es": "Villas altamente calificadas en Playa Negra con cocina equipada, ambiente tranquilo y atención cercana.",
+        "ideal_for": [
+          "parejas",
+          "familias_pequenas",
+          "estancias_independientes"
+        ],
+        "highlights": [
+          "Cocina equipada",
+          "Zona tranquila en Playa Negra",
+          "A minutos en bicicleta del centro"
+        ],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "villas-pina",
+      "name": "Villas Pina",
+      "category": "casa_villa",
+      "category_label_es": "Casa / Villa",
+      "price_tier": "mid_range",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 115,
+        "max": 165,
+        "breakdown": null
+      },
+      "location": {
+        "zone": "Playa Negra",
+        "address": "300 mts Oeste y 120 mts Sur del Hotel Banana Azul, Limón, Puerto Viejo de Talamanca, 70401"
+      },
+      "reputation": {
+        "google_rating": 4.9,
+        "rating_scale": 5.0,
+        "review_count_display": "222",
+        "review_count_approx": 222
+      },
+      "contact": {
+        "phone": "+506 2750 3176"
+      },
+      "links": {
+        "official_website": "http://www.villaspina.net/",
+        "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJt4VuRUNRpo8Rgik4NYhmnh4"
+      },
+      "profile": {
+        "summary_es": "Propiedad enfocada en adultos con altísimas calificaciones por su limpieza, diseño acogedor y piscina entre vegetación.",
+        "ideal_for": [
+          "parejas",
+          "solo_adultos",
+          "privacidad"
+        ],
+        "highlights": [
+          "Piscina rodeada de jardines",
+          "Excelente reputación en limpieza",
+          "Silencio y privacidad"
+        ],
+        "adults_only": true
+      }
+    },
+    {
+      "id": "puerto-viejo-club-villas-and-pool",
+      "name": "Puerto Viejo Club Villas & Pool",
+      "category": "casa_villa",
+      "category_label_es": "Casa / Villa",
+      "price_tier": "upper_mid",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 110,
+        "max": 190,
+        "breakdown": null
+      },
+      "location": {
+        "zone": "Playa Negra",
+        "address": "Playa Negra, Limón, Puerto Viejo de Talamanca, 70403"
+      },
+      "reputation": {
+        "google_rating": 4.6,
+        "rating_scale": 5.0,
+        "review_count_display": "112",
+        "review_count_approx": 112
+      },
+      "contact": {
+        "phone": "+506 7226 9712"
+      },
+      "links": {
+        "official_website": "http://www.puertoviejoclub.com/",
+        "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJd-NFpFVRpo8RRv3DRO-RlJY"
+      },
+      "profile": {
+        "summary_es": "Villas espaciosas con áreas verdes, estacionamiento seguro y piscina cerca de la arena volcánica de Playa Negra.",
+        "ideal_for": [
+          "familias",
+          "grupos_amigos",
+          "viajeros_con_vehiculo"
+        ],
+        "highlights": [
+          "Villas amplias",
+          "Piscina",
+          "Estacionamiento seguro",
+          "Cerca de Playa Negra"
+        ],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "villas-serenidad",
+      "name": "Villas Serenidad",
+      "category": "casa_villa",
+      "category_label_es": "Casa / Villa",
+      "price_tier": "upper_mid",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 110,
+        "max": 180,
+        "breakdown": null
+      },
+      "location": {
+        "zone": "Playa Negra / Entrada a Puerto Viejo",
+        "address": "Limón, Puerto Viejo de Talamanca, 70403"
+      },
+      "reputation": {
+        "google_rating": 4.7,
+        "rating_scale": 5.0,
+        "review_count_display": "73",
+        "review_count_approx": 73
+      },
+      "contact": {
+        "phone": "+506 8685 4500"
+      },
+      "links": {
+        "official_website": "http://villasserenidad.com/",
+        "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJd_EY93pQpo8RKlywoqhYirI"
+      },
+      "profile": {
+        "summary_es": "Villas independientes enfocadas en descanso y privacidad en entorno natural con fácil acceso al pueblo.",
+        "ideal_for": [
+          "descanso",
+          "parejas",
+          "familias_pequenas"
+        ],
+        "highlights": [
+          "Espacios independientes",
+          "Entorno natural tranquilo",
+          "Buena relación calidad-precio"
+        ],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "villas-kandulu",
+      "name": "Villas Kandulu",
+      "category": "casa_villa",
+      "category_label_es": "Casa / Villa",
+      "price_tier": "upper_mid",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 130,
+        "max": 220,
+        "breakdown": null
+      },
+      "location": {
+        "zone": "Calle Lunática / Puerto Viejo",
+        "address": "C. Lunática, Limón, Puerto Viejo de Talamanca, 70403"
+      },
+      "reputation": {
+        "google_rating": 4.9,
+        "rating_scale": 5.0,
+        "review_count_display": "61",
+        "review_count_approx": 61
+      },
+      "contact": {
+        "phone": "+506 6425 9581"
+      },
+      "links": {
+        "official_website": "https://www.instagram.com/villaskandulucr/",
+        "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJESGXoIJRpo8RMovyUK_pCrk"
+      },
+      "profile": {
+        "summary_es": "Villas de estética moderna y cuidada que integran arquitectura contemporánea con la selva tropical.",
+        "ideal_for": [
+          "parejas",
+          "diseno_contemporaneo",
+          "privacidad"
+        ],
+        "highlights": [
+          "Arquitectura moderna",
+          "Alta calificación en reseñas",
+          "Entorno exclusivo rodeado de vegetación"
+        ],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "hotel-banana-azul",
+      "name": "Hotel Banana Azul",
+      "category": "hotel",
+      "category_label_es": "Hotel / Boutique",
+      "price_tier": "boutique_upscale",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 100,
+        "max": 240,
+        "breakdown": null
+      },
+      "location": {
+        "zone": "Playa Negra (Frente al mar)",
+        "address": "Playa Negra, Limón, Puerto Viejo de Talamanca, 70401"
+      },
+      "reputation": {
+        "google_rating": 4.5,
+        "rating_scale": 5.0,
+        "review_count_display": "1.6K",
+        "review_count_approx": 1600
+      },
+      "contact": {
+        "phone": "+1 786-574-6156"
+      },
+      "links": {
+        "official_website": "https://www.bananaazul.com/",
+        "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJi8kEdxJQpo8RKrm98lYY0C0"
+      },
+      "profile": {
+        "summary_es": "Emblemático hotel solo para adultos con acceso directo a Playa Negra, restaurante frente al mar y opciones desde habitaciones estándar hasta villas.",
+        "ideal_for": [
+          "parejas",
+          "solo_adultos",
+          "frente_al_mar"
+        ],
+        "highlights": [
+          "Club de playa en Playa Negra",
+          "Restaurante en el sitio",
+          "Amplia trayectoria y volumen de reseñas"
+        ],
+        "adults_only": true
+      }
+    },
+    {
+      "id": "la-prometida-hotel",
+      "name": "La Prometida Hotel",
+      "category": "hotel",
+      "category_label_es": "Hotel / Boutique",
+      "price_tier": "boutique_upscale",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 145,
+        "max": 210,
+        "breakdown": null
+      },
+      "location": {
+        "zone": "Playa Negra",
+        "address": "220 metros de La Perla Negra, Limón, Puerto Viejo de Talamanca"
+      },
+      "reputation": {
+        "google_rating": 5.0,
+        "rating_scale": 5.0,
+        "review_count_display": "177",
+        "review_count_approx": 177
+      },
+      "contact": {
+        "phone": "+506 6094 1610"
+      },
+      "links": {
+        "official_website": "https://www.laprometidahotel.com/",
+        "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJl9LhBTFRpo8RhczW0m4zWJM"
+      },
+      "profile": {
+        "summary_es": "Hotel boutique íntimo con calificación perfecta de 5.0 en Google Maps, destacado por su hospitalidad, desayunos frescos y cercanía a la playa.",
+        "ideal_for": [
+          "parejas",
+          "servicio_personalizado",
+          "ambiente_intimo"
+        ],
+        "highlights": [
+          "Calificación 5.0 en Google Maps",
+          "Desayunos frescos",
+          "A pocos minutos a pie de la playa"
+        ],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "umami-hotel",
+      "name": "Umami Hotel",
+      "category": "hotel",
+      "category_label_es": "Hotel / Boutique",
+      "price_tier": "boutique_upscale",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 160,
+        "max": 260,
+        "breakdown": null
+      },
+      "location": {
+        "zone": "Centro / Calle 219",
+        "address": "C. 219, Limón, Puerto Viejo de Talamanca, 70401"
+      },
+      "reputation": {
+        "google_rating": 4.6,
+        "rating_scale": 5.0,
+        "review_count_display": "473",
+        "review_count_approx": 473
+      },
+      "contact": {
+        "phone": "+506 2750 3200"
+      },
+      "links": {
+        "official_website": "http://www.umamihotel.com/",
+        "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJH4I-dA5Qpo8RccTCEqCqoYY"
+      },
+      "profile": {
+        "summary_es": "Hotel boutique solo para adultos cerca del centro, con piscina de diseño minimalista, spa y oferta gastronómica cuidada.",
+        "ideal_for": [
+          "parejas",
+          "solo_adultos",
+          "confort_4_estrellas"
+        ],
+        "highlights": [
+          "Piscina y spa",
+          "Estética minimalista",
+          "Distancia caminable al centro"
+        ],
+        "adults_only": true
+      }
+    },
+    {
+      "id": "conga-boutique-hotel",
+      "name": "Conga Boutique Hotel",
+      "category": "hotel",
+      "category_label_es": "Hotel / Boutique",
+      "price_tier": "boutique_upscale",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 160,
+        "max": 250,
+        "breakdown": null
+      },
+      "location": {
+        "zone": "Calle Rosa / Acceso a Cocles",
+        "address": "Calle Rosa, Limón, Puerto Viejo de Talamanca"
+      },
+      "reputation": {
+        "google_rating": 4.9,
+        "rating_scale": 5.0,
+        "review_count_display": "165",
+        "review_count_approx": 165
+      },
+      "contact": {
+        "phone": "+506 2750 0681"
+      },
+      "links": {
+        "official_website": "https://www.congahotel.com/",
+        "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJu1omdZRRpo8RQ-jpiQZeQ_c"
+      },
+      "profile": {
+        "summary_es": "Experiencia boutique muy bien valorada con piscina al aire libre, jardines privados y acceso cómodo a Playa Cocles y el centro.",
+        "ideal_for": [
+          "parejas",
+          "arquitectura_tropical",
+          "viajeros_exigentes"
+        ],
+        "highlights": [
+          "Piscina al aire libre",
+          "Jardines privados",
+          "Calificación 4.9 en Google Maps"
+        ],
+        "adults_only": false
+      }
+    },
+    {
+      "id": "olinca-boutique-hotel",
+      "name": "Olinca Boutique Hotel",
+      "category": "hotel",
+      "category_label_es": "Hotel / Boutique",
+      "price_tier": "boutique_upscale",
+      "pricing_usd": {
+        "unit": "per_night",
+        "is_estimated_range": true,
+        "min": 180,
+        "max": 260,
+        "breakdown": null
+      },
+      "location": {
+        "zone": "Centro / Calle 221",
+        "address": "Calle 221, Limón, Puerto Viejo de Talamanca"
+      },
+      "reputation": {
+        "google_rating": 4.6,
+        "rating_scale": 5.0,
+        "review_count_display": "197",
+        "review_count_approx": 197
+      },
+      "contact": {
+        "phone": "+506 2229 5495"
+      },
+      "links": {
+        "official_website": "https://hotelolinca.com/",
+        "google_maps_url": "https://www.google.com/maps/place/?q=place_id:ChIJl3X29aZRpo8RSy06FUSh-_U"
+      },
+      "profile": {
+        "summary_es": "Hotel boutique céntrico que ofrece un oasis privado de piscina y jardines, elogiado por su limpieza y comodidad.",
+        "ideal_for": [
+          "parejas",
+          "confort_centrico",
+          "acceso_caminando"
+        ],
+        "highlights": [
+          "Oasis privado con piscina",
+          "A pasos del centro y Playa Negra",
+          "Alta valoración en limpieza"
+        ],
+        "adults_only": false
+      }
+    }
+  ]
+}
