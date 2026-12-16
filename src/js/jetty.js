@@ -18,6 +18,7 @@ import {
 
 const DUSK_URL = "/assets/art/jetty.png";
 const LIT_URL = "/assets/art/jetty-lit.png";
+const LANDMARKS_BY_ID = new Map(LANDMARKS.map((lm) => [lm.id, lm]));
 
 function hitLandmark(vx, vy) {
   for (const lm of LANDMARKS) {
@@ -72,6 +73,7 @@ export function initJetty() {
     lanchaTargetX: null,
     lanchaDir: -1,
     suppressNextClick: false,
+    bounds: { scale: 1, offsetX: 0, offsetY: 0, maxPan: 0, ready: false },
   };
 
   let painter = createCanvasPainter(context, 0, JETTY_W, JETTY_H);
@@ -93,18 +95,21 @@ export function initJetty() {
     scene.classList.toggle("is-on", state.lit);
   };
 
-  const getPanBounds = () => {
-    const rect = canvas.getBoundingClientRect();
+  const updatePanBounds = (rect = canvas.getBoundingClientRect()) => {
     if (!rect.width || !rect.height) {
-      return { scale: 1, offsetX: 0, offsetY: 0, maxPan: 0 };
+      state.bounds = { scale: 1, offsetX: 0, offsetY: 0, maxPan: 0, ready: false };
+      return state.bounds;
     }
     const scale = Math.max(rect.width / state.canvasW, rect.height / JETTY_H);
     const offsetX = (rect.width - state.canvasW * scale) * 0.5;
     const offsetY = rect.height - JETTY_H * scale;
     const visibleW = rect.width / scale;
     const maxPan = Math.max(0, (JETTY_W - visibleW) * 0.5);
-    return { scale, offsetX, offsetY, maxPan };
+    state.bounds = { scale, offsetX, offsetY, maxPan, ready: true };
+    return state.bounds;
   };
+
+  const getPanBounds = () => state.bounds;
 
   const clampPan = (val) => {
     const { maxPan } = getPanBounds();
@@ -455,7 +460,7 @@ export function initJetty() {
     for (const sp of sprites) sp.render();
     const boxId = state.hoveredId || state.selectedId;
     if (boxId) {
-      const lm = LANDMARKS.find((item) => item.id === boxId);
+      const lm = LANDMARKS_BY_ID.get(boxId);
       if (lm) drawHoverBrackets(painter, lm);
     }
     context.restore();
@@ -475,7 +480,7 @@ export function initJetty() {
       painter = createCanvasPainter(context, -state.worldX, targetW - state.worldX, JETTY_H);
       rebuildBackdrops();
     }
-    const { maxPan } = getPanBounds();
+    const { maxPan } = updatePanBounds();
     if (state.worldX > 0 || maxPan < 4) {
       state.cameraPanX = 0;
       state.targetPanX = 0;
@@ -492,7 +497,7 @@ export function initJetty() {
   };
 
   const loop = GameLoop({
-    fps: 30,
+    fps: 60,
     blur: true,
     clearCanvas: false,
     context,
@@ -516,8 +521,9 @@ export function initJetty() {
           }
         }
       }
-      if (Math.abs(state.targetPanX - state.cameraPanX) > 0.25) {
-        state.cameraPanX += (state.targetPanX - state.cameraPanX) * Math.min(1, dt * 6);
+      const panDiff = state.targetPanX - state.cameraPanX;
+      if (Math.abs(panDiff) > 0.08) {
+        state.cameraPanX += panDiff * (1 - Math.exp(-9 * dt));
       } else {
         state.cameraPanX = state.targetPanX;
       }
@@ -632,7 +638,8 @@ export function initJetty() {
   const pointerToWorld = (event) => {
     const rect = canvas.getBoundingClientRect();
     if (!rect.width || !rect.height) return null;
-    const { scale, offsetX, offsetY } = getPanBounds();
+    if (!state.bounds.ready) updatePanBounds(rect);
+    const { scale, offsetX, offsetY } = state.bounds;
     const vx = (event.clientX - rect.left - offsetX) / scale - state.worldX - state.cameraPanX;
     const vy = (event.clientY - rect.top - offsetY) / scale;
     return { vx, vy };
@@ -642,7 +649,7 @@ export function initJetty() {
   let drag = null;
   canvas.addEventListener("pointerdown", (event) => {
     if (event.button && event.button !== 0) return;
-    const { maxPan, scale } = getPanBounds();
+    const { maxPan, scale } = updatePanBounds();
     drag = {
       pointerId: event.pointerId,
       startX: event.clientX,
@@ -674,7 +681,7 @@ export function initJetty() {
         state.cameraPanX = nextPan;
         state.targetPanX = nextPan;
         syncZoneIndexFromPan(nextPan);
-        renderFrame();
+        if (loop.isStopped) renderFrame();
         return;
       }
     }
@@ -766,6 +773,7 @@ export function initJetty() {
   if (typeof ResizeObserver === "function") {
     new ResizeObserver(syncCanvasWidth).observe(scene);
   }
+  window.addEventListener("resize", syncCanvasWidth, { passive: true });
   document.addEventListener("visibilitychange", syncLoop);
   reducedQuery.addEventListener("change", syncLoop);
 

@@ -196,12 +196,17 @@ export function initDemo() {
       return;
     }
     const started = performance.now();
+    let lastUsageText = usage.textContent;
     const tick = (now) => {
       const progress = Math.min(1, (now - started) / duration);
-      const eased = Math.floor(progress * 12) / 12;
+      const eased = 1 - Math.pow(1 - progress, 3);
       minutes = fromMinutes + (step.minutes - fromMinutes) * eased;
       cost = fromCost + (step.cost - fromCost) * eased;
-      usage.textContent = `${formatDuration(minutes)}, ${formatColones(cost)}`;
+      const nextUsageText = `${formatDuration(minutes)}, ${formatColones(cost)}`;
+      if (nextUsageText !== lastUsageText) {
+        usage.textContent = nextUsageText;
+        lastUsageText = nextUsageText;
+      }
       if (progress < 1) {
         raf = requestAnimationFrame(tick);
       } else {

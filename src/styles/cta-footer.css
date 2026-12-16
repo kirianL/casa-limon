@@ -49,6 +49,7 @@
 .a-jetty {
   position: relative;
   overflow: hidden;
+  contain: layout paint;
   height: 224px;
   background: linear-gradient(to bottom, var(--ocean) 0%, var(--ocean) 64%, var(--tide) 65%, var(--ink) 100%);
 }
