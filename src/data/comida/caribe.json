@@ -177,6 +177,14 @@
     },
     {
       "id": "cahuitas-taste",
+        "image": {
+          "src": "/assets/directory/cahuitas-taste.jpg",
+          "width": 720,
+          "height": 540,
+          "alt_es": "Cocina en vivo en el puesto de Cahuita's Taste",
+          "alt_en": "Live cooking at the Cahuita's Taste stall",
+          "source": "https://cahuitastaste.com/images/ct-hero.png"
+        },
       "name": "Cahuita's Taste Caribbean Soul Food",
       "place": "cahuita",
       "zone": "Barrio El Cacao, Cahuita",
@@ -221,6 +229,14 @@
     },
     {
       "id": "bread-and-chocolate",
+        "image": {
+          "src": "/assets/directory/bread-and-chocolate.jpg",
+          "width": 720,
+          "height": 405,
+          "alt_es": "Mazorca de cacao abierta, materia prima de la panadería",
+          "alt_en": "Cacao pod, the bakery's raw ingredient",
+          "source": "https://images.squarespace-cdn.com/content/v1/58334b7d1b631b9f7922e0bf/1479942147694-FH6H0OBTYOQ2B1EB4DPJ/image-asset.jpeg"
+        },
       "name": "Bread & Chocolate",
       "place": "puerto",
       "zone": "Calle 215, centro de Puerto Viejo",
@@ -265,6 +281,14 @@
     },
     {
       "id": "koki-beach",
+        "image": {
+          "src": "/assets/directory/koki-beach.jpg",
+          "width": 720,
+          "height": 540,
+          "alt_es": "Mar frente a KOKi Beach",
+          "alt_en": "Sea by KOKi Beach",
+          "source": "http://kokibeach.blogspot.com/"
+        },
       "name": "KOKi Beach Restaurant & Bar",
       "place": "puerto",
       "zone": "Avenida 71 entre Calles 217 y 219, Puerto Viejo",
@@ -329,6 +353,14 @@
     },
     {
       "id": "stashus-con-fusion",
+        "image": {
+          "src": "/assets/directory/stashus-con-fusion.jpg",
+          "width": 720,
+          "height": 540,
+          "alt_es": "Fachada iluminada de Stashu's Con Fusion",
+          "alt_en": "Lit facade of Stashu's Con Fusion",
+          "source": "https://stashusconfusion.com/"
+        },
       "name": "Stashu's Con Fusion",
       "place": "puerto",
       "zone": "Avenida 71, segundo piso, Puerto Viejo",

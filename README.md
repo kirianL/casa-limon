@@ -24,6 +24,7 @@ npm run preview  # http://127.0.0.1:4174
 - `src/styles.css`: punto de entrada que importa los estilos de `src/styles/` (tokens, base, hero, features, demo, race, pricing, proof, CTA y footer, diálogo).
 - `src/main.js`: punto de entrada que inicializa los módulos de `src/js/`.
 - `public/assets/art/`: 45 PNG originales generados.
+- `public/assets/directory/`: 24 fotos de hospedajes y lugares de comida, tomadas de los sitios oficiales de cada negocio y citadas en su ficha (`image.source`); el directorio las muestra cuando existen.
 - `public/assets/fonts/`: Bricolage Grotesque, Instrument Sans, IBM Plex Mono y Silkscreen (SIL Open Font License 1.1, textos en `docs/licenses/`).
 - `public/manifest.webmanifest`, `public/icons/`: instalación como app (iconos generados con `npm run icons`).
 - `public/404.html`, `public/robots.txt`, `public/sitemap.xml`: páginas y rastreo de producción.

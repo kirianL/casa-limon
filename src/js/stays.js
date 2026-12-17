@@ -1,6 +1,7 @@
 import { $, $$ } from "./helpers.js";
 import { isEn, t } from "./i18n.js";
 import { animateHeight, reconcileList } from "./height.js";
+import { appendRow, photoCell } from "./directory-photo.js";
 import {
   CATEGORY_MAP,
   CATEGORY_LABELS,
@@ -46,6 +47,7 @@ function createNotebookButton(item, destShort) {
 function buildStayRow(item, showCategory, destShort) {
   const row = document.createElement("li");
   row.className = "stay-row";
+  const photo = photoCell(item);
 
   const copy = getStayCopy(item);
 
@@ -139,7 +141,7 @@ function buildStayRow(item, showCategory, destShort) {
   links.appendChild(noteBtn);
   side.appendChild(links);
 
-  row.append(main, side);
+  appendRow(row, photo, main, side);
   return row;
 }
 
