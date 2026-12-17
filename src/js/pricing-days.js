@@ -6,11 +6,16 @@ import {
 
 const fmt = money;
 
-export function initDays(onChange) {
+export function initDays(onChange, initial = null) {
   const panel = $('[data-calc="days"]');
   if (!panel) return;
 
-  const state = { days: 3, lodging: "cabana", place: "limon", rhythm: "equilibrado" };
+  const state = {
+    days: initial?.d ?? 3,
+    lodging: initial?.l ?? "cabana",
+    place: initial?.p ?? "limon",
+    rhythm: initial?.r ?? "equilibrado",
+  };
   const slider = $("[data-days-range]", panel);
   const daysValue = $("[data-days-value]", panel);
   const totalEl = $("[data-days-total]", panel);
@@ -189,6 +194,12 @@ export function initDays(onChange) {
 
   return {
     getState: () => ({ lodging: state.lodging, place: state.place }),
+    getTrip: () => ({
+      days: state.days,
+      lodging: state.lodging,
+      place: state.place,
+      rhythm: state.rhythm,
+    }),
     getSummary: () => ({
       mode: "days",
       summary: t(

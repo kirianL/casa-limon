@@ -8,6 +8,11 @@
   <meta name="theme-color" content="#164a2b">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="application-name" content="Casa Limón">
+  <meta name="apple-mobile-web-app-title" content="Casa Limón">
+  <meta name="mobile-web-app-capable" content="yes">
   <link rel="alternate" hreflang="es" href="https://casa-limon-rosy.vercel.app/es">
   <link rel="alternate" hreflang="en" href="https://casa-limon-rosy.vercel.app/en">
   <link rel="alternate" hreflang="x-default" href="https://casa-limon-rosy.vercel.app/">
@@ -19,20 +24,24 @@
   <link rel="preload" as="image" href="/assets/art/hero-desktop.png" media="(min-width: 1100px)">
   <link rel="preload" as="image" href="/assets/art/hero-tablet.png" media="(min-width: 768px) and (max-width: 1099px)">
   <link rel="preload" as="image" href="/assets/art/hero-mobile.png" media="(max-width: 767px)">
+  <link rel="canonical" href="https://casa-limon-rosy.vercel.app/es">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CR">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:site_name" content="Casa Limón">
+  <meta property="og:url" content="https://casa-limon-rosy.vercel.app/es">
   <meta property="og:title" content="Casa Limón, guía de campo del Caribe costarricense">
   <meta property="og:description" content="Rutas, oficios, cocina y presupuesto real para recorrer Limón sin apuro.">
-  <meta property="og:image" content="/og.jpg">
+  <meta property="og:image" content="https://casa-limon-rosy.vercel.app/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Ilustración pixelada del puerto de Limón al amanecer, con grúa, faro y veleros.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Casa Limón, guía de campo del Caribe costarricense">
   <meta name="twitter:description" content="Rutas, oficios, cocina y presupuesto real para recorrer Limón sin apuro.">
-  <meta name="twitter:image" content="/og.jpg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Casa Limón","description":"Guía de campo ilustrada del Caribe costarricense.","inLanguage":"es-CR"}</script>
+  <meta name="twitter:image" content="https://casa-limon-rosy.vercel.app/og.jpg">
+  <meta name="twitter:image:alt" content="Ilustración pixelada del puerto de Limón al amanecer.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://casa-limon-rosy.vercel.app/#website","url":"https://casa-limon-rosy.vercel.app/","name":"Casa Limón","description":"Guía de campo ilustrada del Caribe costarricense.","inLanguage":"es-CR"},{"@type":"WebPage","@id":"https://casa-limon-rosy.vercel.app/es#webpage","url":"https://casa-limon-rosy.vercel.app/es","name":"Casa Limón, guía de campo del Caribe costarricense","description":"Rutas, oficios, cocina y presupuesto real para recorrer Limón sin apuro.","inLanguage":"es-CR","isPartOf":{"@id":"https://casa-limon-rosy.vercel.app/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://casa-limon-rosy.vercel.app/og.jpg","width":1200,"height":630}}]}</script>
   <script>
     (() => {
       try {
@@ -1120,6 +1129,13 @@
           </div>
         </div>
         </div>
+        <p class="plan-share" data-plan-share hidden>
+          <button class="plan-copy text-button" type="button" data-plan-copy>
+            <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-copy"/></svg>
+            <span class="copy-word">Copiar enlace</span>
+          </button>
+          <span class="plan-share-note" data-plan-note>Copia el enlace para guardar este plan o pasárselo a alguien.</span>
+        </p>
         <div class="stays directory" data-directory>
           <div class="field-index">
             <div role="tablist" aria-label="Directorio de campo">

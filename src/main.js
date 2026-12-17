@@ -21,6 +21,7 @@ import { initSmoothScroll } from "./js/scroll.js";
 import { initTheme } from "./js/theme.js";
 import { initDetails } from "./js/details.js";
 import { initMotionIdle } from "./js/motion-idle.js";
+import { initPwa } from "./js/pwa.js";
 import { onIdle, preload } from "./js/media.js";
 
 initImages();
@@ -56,6 +57,7 @@ notebook.syncButtons(document);
 initJetty();
 initClock();
 initMotionIdle();
+initPwa();
 
 onIdle(() => {
   preload(
