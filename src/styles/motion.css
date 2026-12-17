@@ -1,5 +1,13 @@
 /* Micro-interactions: small, fast and only on transform or opacity. */
 
+/* Looping sprite animations (weather cells, hero drift, pixel scenes) are paused
+   by motion-idle.js while their section is offscreen: same look when visible,
+   no main-thread style recalc for sections nobody is looking at. */
+[data-motion="off"],
+[data-motion="off"] * {
+  animation-play-state: paused !important;
+}
+
 .icon {
   transition:
     transform var(--duration-quick) var(--ease-out),

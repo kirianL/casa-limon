@@ -20,6 +20,7 @@ import { initImages } from "./js/images.js";
 import { initSmoothScroll } from "./js/scroll.js";
 import { initTheme } from "./js/theme.js";
 import { initDetails } from "./js/details.js";
+import { initMotionIdle } from "./js/motion-idle.js";
 import { onIdle, preload } from "./js/media.js";
 
 initImages();
@@ -54,6 +55,7 @@ notebook = initNotebook({
 notebook.syncButtons(document);
 initJetty();
 initClock();
+initMotionIdle();
 
 onIdle(() => {
   preload(
