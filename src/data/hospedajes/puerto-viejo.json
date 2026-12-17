@@ -55,7 +55,10 @@
             "pixel": {
               "frames": ["/assets/directory/pixel/pagalu-hostel-1.png","/assets/directory/pixel/pagalu-hostel-2.png","/assets/directory/pixel/pagalu-hostel-3.png","/assets/directory/pixel/pagalu-hostel-4.png"],
               "width": 88,
-              "height": 66
+              "height": 66,
+              "frames2x": ["/assets/directory/pixel/2x/pagalu-hostel-1.png","/assets/directory/pixel/2x/pagalu-hostel-2.png","/assets/directory/pixel/2x/pagalu-hostel-3.png","/assets/directory/pixel/2x/pagalu-hostel-4.png"],
+              "width2x": 176,
+              "height2x": 132
             },
           "width": 720,
           "height": 480,
@@ -123,7 +126,10 @@
             "pixel": {
               "frames": ["/assets/directory/pixel/la-ruka-hostel-1.png","/assets/directory/pixel/la-ruka-hostel-2.png","/assets/directory/pixel/la-ruka-hostel-3.png","/assets/directory/pixel/la-ruka-hostel-4.png"],
               "width": 88,
-              "height": 66
+              "height": 66,
+              "frames2x": ["/assets/directory/pixel/2x/la-ruka-hostel-1.png","/assets/directory/pixel/2x/la-ruka-hostel-2.png","/assets/directory/pixel/2x/la-ruka-hostel-3.png","/assets/directory/pixel/2x/la-ruka-hostel-4.png"],
+              "width2x": 176,
+              "height2x": 132
             },
           "width": 720,
           "height": 480,
@@ -191,7 +197,10 @@
             "pixel": {
               "frames": ["/assets/directory/pixel/el-clan-hostel-1.png","/assets/directory/pixel/el-clan-hostel-2.png","/assets/directory/pixel/el-clan-hostel-3.png","/assets/directory/pixel/el-clan-hostel-4.png"],
               "width": 88,
-              "height": 66
+              "height": 66,
+              "frames2x": ["/assets/directory/pixel/2x/el-clan-hostel-1.png","/assets/directory/pixel/2x/el-clan-hostel-2.png","/assets/directory/pixel/2x/el-clan-hostel-3.png","/assets/directory/pixel/2x/el-clan-hostel-4.png"],
+              "width2x": 176,
+              "height2x": 132
             },
           "width": 720,
           "height": 403,
@@ -257,7 +266,10 @@
             "pixel": {
               "frames": ["/assets/directory/pixel/rocking-js-beach-front-hostel-1.png","/assets/directory/pixel/rocking-js-beach-front-hostel-2.png","/assets/directory/pixel/rocking-js-beach-front-hostel-3.png","/assets/directory/pixel/rocking-js-beach-front-hostel-4.png"],
               "width": 88,
-              "height": 66
+              "height": 66,
+              "frames2x": ["/assets/directory/pixel/2x/rocking-js-beach-front-hostel-1.png","/assets/directory/pixel/2x/rocking-js-beach-front-hostel-2.png","/assets/directory/pixel/2x/rocking-js-beach-front-hostel-3.png","/assets/directory/pixel/2x/rocking-js-beach-front-hostel-4.png"],
+              "width2x": 176,
+              "height2x": 132
             },
           "width": 720,
           "height": 303,
@@ -412,7 +424,10 @@
             "pixel": {
               "frames": ["/assets/directory/pixel/caribe-town-bungalows-and-suites-1.png","/assets/directory/pixel/caribe-town-bungalows-and-suites-2.png","/assets/directory/pixel/caribe-town-bungalows-and-suites-3.png","/assets/directory/pixel/caribe-town-bungalows-and-suites-4.png"],
               "width": 88,
-              "height": 66
+              "height": 66,
+              "frames2x": ["/assets/directory/pixel/2x/caribe-town-bungalows-and-suites-1.png","/assets/directory/pixel/2x/caribe-town-bungalows-and-suites-2.png","/assets/directory/pixel/2x/caribe-town-bungalows-and-suites-3.png","/assets/directory/pixel/2x/caribe-town-bungalows-and-suites-4.png"],
+              "width2x": 176,
+              "height2x": 132
             },
           "width": 720,
           "height": 540,
@@ -471,7 +486,10 @@
             "pixel": {
               "frames": ["/assets/directory/pixel/finca-chica-1.png","/assets/directory/pixel/finca-chica-2.png","/assets/directory/pixel/finca-chica-3.png","/assets/directory/pixel/finca-chica-4.png"],
               "width": 88,
-              "height": 66
+              "height": 66,
+              "frames2x": ["/assets/directory/pixel/2x/finca-chica-1.png","/assets/directory/pixel/2x/finca-chica-2.png","/assets/directory/pixel/2x/finca-chica-3.png","/assets/directory/pixel/2x/finca-chica-4.png"],
+              "width2x": 176,
+              "height2x": 132
             },
           "width": 720,
           "height": 598,
@@ -529,7 +547,10 @@
             "pixel": {
               "frames": ["/assets/directory/pixel/bungalows-punta-uva-1.png","/assets/directory/pixel/bungalows-punta-uva-2.png","/assets/directory/pixel/bungalows-punta-uva-3.png","/assets/directory/pixel/bungalows-punta-uva-4.png"],
               "width": 88,
-              "height": 66
+              "height": 66,
+              "frames2x": ["/assets/directory/pixel/2x/bungalows-punta-uva-1.png","/assets/directory/pixel/2x/bungalows-punta-uva-2.png","/assets/directory/pixel/2x/bungalows-punta-uva-3.png","/assets/directory/pixel/2x/bungalows-punta-uva-4.png"],
+              "width2x": 176,
+              "height2x": 132
             },
           "width": 720,
           "height": 540,
@@ -632,7 +653,10 @@
             "pixel": {
               "frames": ["/assets/directory/pixel/villas-pina-1.png","/assets/directory/pixel/villas-pina-2.png","/assets/directory/pixel/villas-pina-3.png","/assets/directory/pixel/villas-pina-4.png"],
               "width": 88,
-              "height": 66
+              "height": 66,
+              "frames2x": ["/assets/directory/pixel/2x/villas-pina-1.png","/assets/directory/pixel/2x/villas-pina-2.png","/assets/directory/pixel/2x/villas-pina-3.png","/assets/directory/pixel/2x/villas-pina-4.png"],
+              "width2x": 176,
+              "height2x": 132
             },
           "width": 720,
           "height": 540,
@@ -690,7 +714,10 @@
             "pixel": {
               "frames": ["/assets/directory/pixel/puerto-viejo-club-villas-and-pool-1.png","/assets/directory/pixel/puerto-viejo-club-villas-and-pool-2.png","/assets/directory/pixel/puerto-viejo-club-villas-and-pool-3.png","/assets/directory/pixel/puerto-viejo-club-villas-and-pool-4.png"],
               "width": 88,
-              "height": 66
+              "height": 66,
+              "frames2x": ["/assets/directory/pixel/2x/puerto-viejo-club-villas-and-pool-1.png","/assets/directory/pixel/2x/puerto-viejo-club-villas-and-pool-2.png","/assets/directory/pixel/2x/puerto-viejo-club-villas-and-pool-3.png","/assets/directory/pixel/2x/puerto-viejo-club-villas-and-pool-4.png"],
+              "width2x": 176,
+              "height2x": 132
             },
           "width": 720,
           "height": 473,
@@ -749,7 +776,10 @@
             "pixel": {
               "frames": ["/assets/directory/pixel/villas-serenidad-1.png","/assets/directory/pixel/villas-serenidad-2.png","/assets/directory/pixel/villas-serenidad-3.png","/assets/directory/pixel/villas-serenidad-4.png"],
               "width": 88,
-              "height": 66
+              "height": 66,
+              "frames2x": ["/assets/directory/pixel/2x/villas-serenidad-1.png","/assets/directory/pixel/2x/villas-serenidad-2.png","/assets/directory/pixel/2x/villas-serenidad-3.png","/assets/directory/pixel/2x/villas-serenidad-4.png"],
+              "width2x": 176,
+              "height2x": 132
             },
           "width": 720,
           "height": 405,
@@ -852,7 +882,10 @@
             "pixel": {
               "frames": ["/assets/directory/pixel/hotel-banana-azul-1.png","/assets/directory/pixel/hotel-banana-azul-2.png","/assets/directory/pixel/hotel-banana-azul-3.png","/assets/directory/pixel/hotel-banana-azul-4.png"],
               "width": 88,
-              "height": 66
+              "height": 66,
+              "frames2x": ["/assets/directory/pixel/2x/hotel-banana-azul-1.png","/assets/directory/pixel/2x/hotel-banana-azul-2.png","/assets/directory/pixel/2x/hotel-banana-azul-3.png","/assets/directory/pixel/2x/hotel-banana-azul-4.png"],
+              "width2x": 176,
+              "height2x": 132
             },
           "width": 720,
           "height": 378,
@@ -910,7 +943,10 @@
             "pixel": {
               "frames": ["/assets/directory/pixel/la-prometida-hotel-1.png","/assets/directory/pixel/la-prometida-hotel-2.png","/assets/directory/pixel/la-prometida-hotel-3.png","/assets/directory/pixel/la-prometida-hotel-4.png"],
               "width": 88,
-              "height": 66
+              "height": 66,
+              "frames2x": ["/assets/directory/pixel/2x/la-prometida-hotel-1.png","/assets/directory/pixel/2x/la-prometida-hotel-2.png","/assets/directory/pixel/2x/la-prometida-hotel-3.png","/assets/directory/pixel/2x/la-prometida-hotel-4.png"],
+              "width2x": 176,
+              "height2x": 132
             },
           "width": 720,
           "height": 481,
@@ -968,7 +1004,10 @@
             "pixel": {
               "frames": ["/assets/directory/pixel/umami-hotel-1.png","/assets/directory/pixel/umami-hotel-2.png","/assets/directory/pixel/umami-hotel-3.png","/assets/directory/pixel/umami-hotel-4.png"],
               "width": 88,
-              "height": 66
+              "height": 66,
+              "frames2x": ["/assets/directory/pixel/2x/umami-hotel-1.png","/assets/directory/pixel/2x/umami-hotel-2.png","/assets/directory/pixel/2x/umami-hotel-3.png","/assets/directory/pixel/2x/umami-hotel-4.png"],
+              "width2x": 176,
+              "height2x": 132
             },
           "width": 720,
           "height": 540,
@@ -1026,7 +1065,10 @@
             "pixel": {
               "frames": ["/assets/directory/pixel/conga-boutique-hotel-1.png","/assets/directory/pixel/conga-boutique-hotel-2.png","/assets/directory/pixel/conga-boutique-hotel-3.png","/assets/directory/pixel/conga-boutique-hotel-4.png"],
               "width": 88,
-              "height": 66
+              "height": 66,
+              "frames2x": ["/assets/directory/pixel/2x/conga-boutique-hotel-1.png","/assets/directory/pixel/2x/conga-boutique-hotel-2.png","/assets/directory/pixel/2x/conga-boutique-hotel-3.png","/assets/directory/pixel/2x/conga-boutique-hotel-4.png"],
+              "width2x": 176,
+              "height2x": 132
             },
           "width": 720,
           "height": 405,
@@ -1084,7 +1126,10 @@
             "pixel": {
               "frames": ["/assets/directory/pixel/olinca-boutique-hotel-1.png","/assets/directory/pixel/olinca-boutique-hotel-2.png","/assets/directory/pixel/olinca-boutique-hotel-3.png","/assets/directory/pixel/olinca-boutique-hotel-4.png"],
               "width": 88,
-              "height": 66
+              "height": 66,
+              "frames2x": ["/assets/directory/pixel/2x/olinca-boutique-hotel-1.png","/assets/directory/pixel/2x/olinca-boutique-hotel-2.png","/assets/directory/pixel/2x/olinca-boutique-hotel-3.png","/assets/directory/pixel/2x/olinca-boutique-hotel-4.png"],
+              "width2x": 176,
+              "height2x": 132
             },
           "width": 720,
           "height": 405,

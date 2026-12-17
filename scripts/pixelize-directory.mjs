@@ -11,12 +11,18 @@ import { mkdirSync, readFileSync, readdirSync } from "node:fs";
 import sharp from "sharp";
 import { bayer, rng } from "./pixel.mjs";
 
-const GRID_W = 88;
-const GRID_H = 66;
+const args = process.argv.slice(2);
+const scaleArg = args.find((arg) => arg.startsWith("--scale="));
+const SCALE = scaleArg ? Number(scaleArg.split("=")[1]) || 1 : 1;
+const only = args.filter((arg) => !arg.startsWith("--"));
+
+const GRID_W = 88 * SCALE;
+const GRID_H = 66 * SCALE;
 const DITHER = 26; // ordered-dither spread in RGB units, 0 disables it
 const FADE_MS = 420; // frame length used by src/js/directory-photo.js
 const FRAMES = 4; // ping-pong loop: 0, +1, 0, -1
-const DRIFT = [0, 1, 0, -1];
+const DRIFT = [0, 1, 0, -1].map((value) => value * SCALE);
+const OUT_DIR = SCALE === 1 ? "public/assets/directory/pixel" : `public/assets/directory/pixel/${SCALE}x`;
 
 // Same 59-color Limón & Caribe Sur palette as scripts/pixelize-jetty.mjs.
 const HEX_PALETTE = [
@@ -46,7 +52,7 @@ const luminance = (rgb) => 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2];
 
 // Dust in the light for scenes with nothing else moving: 1px motes that
 // drift two steps and come back, over dark pixels only.
-const MOTE_COUNT = 12;
+const MOTE_COUNT = 12 * SCALE;
 const MOTE_COLOR = 40; // #D9D2BF
 const MOTE_STEPS = [0, 1, 2, 1];
 
@@ -176,12 +182,11 @@ async function writeFrame(indices, file) {
     .toFile(file);
 }
 
-const only = process.argv.slice(2);
 const files = readdirSync("public/assets/directory")
   .filter((name) => name.endsWith(".jpg"))
   .filter((name) => !only.length || only.includes(name.replace(/\.jpg$/, "")));
 
-mkdirSync("public/assets/directory/pixel", { recursive: true });
+mkdirSync(OUT_DIR, { recursive: true });
 
 const changedPixels = (a, b) => {
   let count = 0;
@@ -197,7 +202,7 @@ for (const name of files) {
   const motes = motion < 0.015 ? planMotes(indices, seedFrom(id)) : null;
   if (motes) frames = Array.from({ length: FRAMES }, (_, phase) => frame(indices, phase, motes));
   for (const [index, pixels] of frames.entries()) {
-    await writeFrame(pixels, `public/assets/directory/pixel/${id}-${index + 1}.png`);
+    await writeFrame(pixels, `${OUT_DIR}/${id}-${index + 1}.png`);
   }
   const colors = new Set(indices).size;
   console.log(

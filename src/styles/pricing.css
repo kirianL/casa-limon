@@ -739,6 +739,10 @@
   min-width: 0;
 }
 
+.stay-photo picture {
+  display: contents;
+}
+
 .stay-photo img {
   display: block;
   width: 100%;
@@ -1037,7 +1041,7 @@
   }
 
   .stay-photo img {
-    aspect-ratio: 2.4 / 1;
+    aspect-ratio: 16 / 9;
   }
 
   .stay-side {

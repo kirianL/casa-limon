@@ -57,7 +57,10 @@
             "pixel": {
               "frames": ["/assets/directory/pixel/hotel-la-cueva-limon-1.png","/assets/directory/pixel/hotel-la-cueva-limon-2.png","/assets/directory/pixel/hotel-la-cueva-limon-3.png","/assets/directory/pixel/hotel-la-cueva-limon-4.png"],
               "width": 88,
-              "height": 66
+              "height": 66,
+              "frames2x": ["/assets/directory/pixel/2x/hotel-la-cueva-limon-1.png","/assets/directory/pixel/2x/hotel-la-cueva-limon-2.png","/assets/directory/pixel/2x/hotel-la-cueva-limon-3.png","/assets/directory/pixel/2x/hotel-la-cueva-limon-4.png"],
+              "width2x": 176,
+              "height2x": 132
             },
           "width": 720,
           "height": 343,
@@ -214,7 +217,10 @@
             "pixel": {
               "frames": ["/assets/directory/pixel/hotel-puerto-limon-1.png","/assets/directory/pixel/hotel-puerto-limon-2.png","/assets/directory/pixel/hotel-puerto-limon-3.png","/assets/directory/pixel/hotel-puerto-limon-4.png"],
               "width": 88,
-              "height": 66
+              "height": 66,
+              "frames2x": ["/assets/directory/pixel/2x/hotel-puerto-limon-1.png","/assets/directory/pixel/2x/hotel-puerto-limon-2.png","/assets/directory/pixel/2x/hotel-puerto-limon-3.png","/assets/directory/pixel/2x/hotel-puerto-limon-4.png"],
+              "width2x": 176,
+              "height2x": 132
             },
           "width": 720,
           "height": 405,
