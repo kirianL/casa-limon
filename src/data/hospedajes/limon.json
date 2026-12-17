@@ -52,6 +52,14 @@
     },
     {
       "id": "hotel-la-cueva-limon",
+        "image": {
+          "src": "/assets/directory/hotel-la-cueva-limon.jpg",
+          "width": 720,
+          "height": 343,
+          "alt_es": "Piscina iluminada de noche en Hotel La Cueva",
+          "alt_en": "Pool lit at night at Hotel La Cueva",
+          "source": "https://s3-cdn.hotellinksolutions.com/hls/data/10793/website/general/bn/normal_bamer-1-la-cueva.png"
+        },
       "name": "Hotel La Cueva de Limón",
       "category": "casa_villa",
       "category_label_es": "Alojamiento privado",
@@ -196,6 +204,14 @@
     },
     {
       "id": "hotel-puerto-limon",
+        "image": {
+          "src": "/assets/directory/hotel-puerto-limon.jpg",
+          "width": 720,
+          "height": 405,
+          "alt_es": "Fachada del Hotel Puerto Limón al atardecer",
+          "alt_en": "Hotel Puerto Limón facade at dusk",
+          "source": "https://irp.cdn-website.com/2d495096/dms3rep/multi/opt/FACHADA+HOTEL-1920w.png"
+        },
       "name": "Hotel Puerto Limón",
       "category": "hotel",
       "category_label_es": "Hotel",

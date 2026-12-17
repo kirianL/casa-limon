@@ -107,6 +107,14 @@
     },
     {
       "id": "playa-negra-guesthouse",
+        "image": {
+          "src": "/assets/directory/playa-negra-guesthouse.jpg",
+          "width": 720,
+          "height": 480,
+          "alt_es": "Casa de madera y jardín en Playa Negra Guesthouse",
+          "alt_en": "Wooden house and garden at Playa Negra Guesthouse",
+          "source": "https://playanegra.cr/"
+        },
       "name": "Playa Negra Guesthouse",
       "category": "casa_villa",
       "category_label_es": "Casa o estudio",
@@ -207,6 +215,14 @@
     },
     {
       "id": "atlantida-lodge",
+        "image": {
+          "src": "/assets/directory/atlantida-lodge.jpg",
+          "width": 720,
+          "height": 405,
+          "alt_es": "Vista aérea de la costa caribeña frente al Atlántida Lodge",
+          "alt_en": "Aerial view of the Caribbean coast by Atlántida Lodge",
+          "source": "https://web.atlantidalodge.com/images/slideatlantida1.webp"
+        },
       "name": "Atlántida Lodge",
       "category": "hotel",
       "category_label_es": "Hotel",
@@ -255,6 +271,14 @@
     },
     {
       "id": "el-encanto-cahuita",
+        "image": {
+          "src": "/assets/directory/el-encanto-cahuita.jpg",
+          "width": 720,
+          "height": 480,
+          "alt_es": "Habitación de madera con dosel en El Encanto",
+          "alt_en": "Wooden room with a canopy bed at El Encanto",
+          "source": "https://elencantocahuita.com/"
+        },
       "name": "Hotel El Encanto",
       "category": "hotel",
       "category_label_es": "Hotel",

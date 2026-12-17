@@ -50,6 +50,14 @@
   "listings": [
     {
       "id": "pagalu-hostel",
+        "image": {
+          "src": "/assets/directory/pagalu-hostel.jpg",
+          "width": 720,
+          "height": 480,
+          "alt_es": "Sala común con hamaca en Pagalú Hostel",
+          "alt_en": "Common room with a hammock at Pagalú Hostel",
+          "source": "https://pagalu.com/wp-content/uploads/2023/04/common-area.jpg"
+        },
       "name": "Pagalú Hostel",
       "category": "hostel",
       "category_label_es": "Hostel",
@@ -105,6 +113,14 @@
     },
     {
       "id": "la-ruka-hostel",
+        "image": {
+          "src": "/assets/directory/la-ruka-hostel.jpg",
+          "width": 720,
+          "height": 480,
+          "alt_es": "Literas de madera en La Ruka Hostel",
+          "alt_en": "Wooden bunks at La Ruka Hostel",
+          "source": "http://larukahostel.com/"
+        },
       "name": "La Ruka Hostel",
       "category": "hostel",
       "category_label_es": "Hostel",
@@ -160,6 +176,14 @@
     },
     {
       "id": "el-clan-hostel",
+        "image": {
+          "src": "/assets/directory/el-clan-hostel.jpg",
+          "width": 720,
+          "height": 403,
+          "alt_es": "Piscina rodeada de palmeras en El Clan Hostel",
+          "alt_en": "Palm-lined pool at El Clan Hostel",
+          "source": "http://s3-cdn.hotellinksolutions.com/hls/data/6727/website/general/bn/normal_banner-a1.jpg"
+        },
       "name": "El Clan Hostel",
       "category": "hostel",
       "category_label_es": "Hostel",
@@ -213,6 +237,14 @@
     },
     {
       "id": "rocking-js-beach-front-hostel",
+        "image": {
+          "src": "/assets/directory/rocking-js-beach-front-hostel.jpg",
+          "width": 720,
+          "height": 303,
+          "alt_es": "Hamacas de colores en Rocking J's",
+          "alt_en": "Colourful hammocks at Rocking J's",
+          "source": "http://www.rockingjs.com/"
+        },
       "name": "Rocking J's Beach Front Hostel",
       "category": "hostel",
       "category_label_es": "Hostel",
@@ -355,6 +387,14 @@
     },
     {
       "id": "caribe-town-bungalows-and-suites",
+        "image": {
+          "src": "/assets/directory/caribe-town-bungalows-and-suites.jpg",
+          "width": 720,
+          "height": 540,
+          "alt_es": "Clase de yoga en el salón abierto de Caribe Town",
+          "alt_en": "Yoga class on the open deck at Caribe Town",
+          "source": "https://images.squarespace-cdn.com/content/v1/686db466d9ae5161663a16b5/2685b23d-fb77-45b9-b752-2e993801754d/20240527_092613.jpg"
+        },
       "name": "Caribe Town Bungalows & Suites",
       "category": "cabana_bungalow",
       "category_label_es": "Cabaña / Bungalow",
@@ -401,6 +441,14 @@
     },
     {
       "id": "finca-chica",
+        "image": {
+          "src": "/assets/directory/finca-chica.jpg",
+          "width": 720,
+          "height": 598,
+          "alt_es": "Cabaña entre vegetación en Finca Chica",
+          "alt_en": "Cabin in the greenery at Finca Chica",
+          "source": "https://www.fincachica.com/"
+        },
       "name": "Finca Chica",
       "category": "cabana_bungalow",
       "category_label_es": "Cabaña / Bungalow",
@@ -446,6 +494,14 @@
     },
     {
       "id": "bungalows-punta-uva",
+        "image": {
+          "src": "/assets/directory/bungalows-punta-uva.jpg",
+          "width": 720,
+          "height": 540,
+          "alt_es": "Piscina entre palmeras en Bungalows Punta Uva",
+          "alt_en": "Pool among palms at Bungalows Punta Uva",
+          "source": "https://www.bungalowspuntauva.com/wp-content/uploads/2026/05/2024-08-17.webp"
+        },
       "name": "Bungalows Punta Uva",
       "category": "cabana_bungalow",
       "category_label_es": "Cabaña / Bungalow",
@@ -536,6 +592,14 @@
     },
     {
       "id": "villas-pina",
+        "image": {
+          "src": "/assets/directory/villas-pina.jpg",
+          "width": 720,
+          "height": 540,
+          "alt_es": "Terraza entre jardines de Villas Pina",
+          "alt_en": "Veranda in the gardens of Villas Pina",
+          "source": "http://webbox.imgix.net/images/owfirhesreeuggqw/36265eb1-9fef-48a9-9e01-9b4bbce9c810.jpg"
+        },
       "name": "Villas Pina",
       "category": "casa_villa",
       "category_label_es": "Casa / Villa",
@@ -581,6 +645,14 @@
     },
     {
       "id": "puerto-viejo-club-villas-and-pool",
+        "image": {
+          "src": "/assets/directory/puerto-viejo-club-villas-and-pool.jpg",
+          "width": 720,
+          "height": 473,
+          "alt_es": "Piscina de Puerto Viejo Club Villas",
+          "alt_en": "Pool at Puerto Viejo Club Villas",
+          "source": "https://www.puertoviejoclub.com/platform/content/uploads/2020/10/pool-landscaped.jpg"
+        },
       "name": "Puerto Viejo Club Villas & Pool",
       "category": "casa_villa",
       "category_label_es": "Casa / Villa",
@@ -627,6 +699,14 @@
     },
     {
       "id": "villas-serenidad",
+        "image": {
+          "src": "/assets/directory/villas-serenidad.jpg",
+          "width": 720,
+          "height": 405,
+          "alt_es": "Ola en la playa frente a Villas Serenidad",
+          "alt_en": "Wave on the beach by Villas Serenidad",
+          "source": "https://villasserenidad.com/wp-content/uploads/2018/10/drone-ocean-to-villas-4-1600x900.jpg"
+        },
       "name": "Villas Serenidad",
       "category": "casa_villa",
       "category_label_es": "Casa / Villa",
@@ -717,6 +797,14 @@
     },
     {
       "id": "hotel-banana-azul",
+        "image": {
+          "src": "/assets/directory/hotel-banana-azul.jpg",
+          "width": 720,
+          "height": 378,
+          "alt_es": "Hamaca en la terraza de Hotel Banana Azul",
+          "alt_en": "Hammock on the Hotel Banana Azul veranda",
+          "source": "https://cdn.prod.website-files.com/6afd2bcace904c9a428c8104/6b0024ca4ac0557aac60e9a3_banana-azul-og-hm.jpg"
+        },
       "name": "Hotel Banana Azul",
       "category": "hotel",
       "category_label_es": "Hotel / Boutique",
@@ -762,6 +850,14 @@
     },
     {
       "id": "la-prometida-hotel",
+        "image": {
+          "src": "/assets/directory/la-prometida-hotel.jpg",
+          "width": 720,
+          "height": 481,
+          "alt_es": "Habitación con ventanal al bosque en La Prometida",
+          "alt_en": "Room with a jungle window at La Prometida",
+          "source": "https://laprometidahotel.com/wp-content/uploads/2025/07/home-slider-1.webp"
+        },
       "name": "La Prometida Hotel",
       "category": "hotel",
       "category_label_es": "Hotel / Boutique",
@@ -807,6 +903,14 @@
     },
     {
       "id": "umami-hotel",
+        "image": {
+          "src": "/assets/directory/umami-hotel.jpg",
+          "width": 720,
+          "height": 540,
+          "alt_es": "Habitación con muebles de madera en Umami Hotel",
+          "alt_en": "Wood-furnished room at Umami Hotel",
+          "source": "http://www.umamihotel.com/"
+        },
       "name": "Umami Hotel",
       "category": "hotel",
       "category_label_es": "Hotel / Boutique",
@@ -852,6 +956,14 @@
     },
     {
       "id": "conga-boutique-hotel",
+        "image": {
+          "src": "/assets/directory/conga-boutique-hotel.jpg",
+          "width": 720,
+          "height": 405,
+          "alt_es": "Entrada con techo de paja del Conga Boutique Hotel",
+          "alt_en": "Thatched entrance of Conga Boutique Hotel",
+          "source": "https://www.congahotel.com/"
+        },
       "name": "Conga Boutique Hotel",
       "category": "hotel",
       "category_label_es": "Hotel / Boutique",
@@ -897,6 +1009,14 @@
     },
     {
       "id": "olinca-boutique-hotel",
+        "image": {
+          "src": "/assets/directory/olinca-boutique-hotel.jpg",
+          "width": 720,
+          "height": 405,
+          "alt_es": "Piscina y jardines del Olinca Boutique Hotel",
+          "alt_en": "Pool and gardens at Olinca Boutique Hotel",
+          "source": "https://hotelolinca.com/wp-content/uploads/2024/05/Olinca-Boutique-Hotel-Vista-Aerea.webp"
+        },
       "name": "Olinca Boutique Hotel",
       "category": "hotel",
       "category_label_es": "Hotel / Boutique",

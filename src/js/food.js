@@ -1,6 +1,7 @@
 import { $, $$, plural } from "./helpers.js";
 import { isEn, t } from "./i18n.js";
 import { animateHeight, reconcileList } from "./height.js";
+import { appendRow, photoCell } from "./directory-photo.js";
 import { scrollToId } from "./scroll.js";
 import {
   FOOD_PLACE_LABELS,
@@ -34,6 +35,7 @@ function createExternalLink(url, label, placeName) {
 function buildFoodRow(item, showCategory) {
   const row = document.createElement("li");
   row.className = "stay-row food-row";
+  const photo = photoCell(item);
 
   const copy = getFoodCopy(item);
 
@@ -131,7 +133,7 @@ function buildFoodRow(item, showCategory) {
   links.appendChild(noteBtn);
   side.appendChild(links);
 
-  row.append(main, side);
+  appendRow(row, photo, main, side);
   return row;
 }
 

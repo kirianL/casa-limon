@@ -83,6 +83,23 @@ for (const url of refs) {
   if (!existsSync(path)) problems.push(`broken reference: ${url}`);
 }
 
+// Directory photos are referenced from the data files, not from HTML or CSS.
+for (const file of walk("src/data").filter((f) => f.endsWith(".json"))) {
+  let data;
+  try {
+    data = JSON.parse(read(file));
+  } catch {
+    problems.push(`invalid json: ${file}`);
+    continue;
+  }
+  for (const item of data.listings || []) {
+    const src = item.image?.src;
+    if (!src) continue;
+    if (!existsSync(join(root, "public", src.replace(/^\//, "")))) problems.push(`missing photo: ${src} (${item.id})`);
+    if (!item.image.alt_es || !item.image.alt_en) problems.push(`photo without bilingual alt: ${item.id}`);
+  }
+}
+
 console.log(`Checked ${art.length} art files, ${fonts.length} fonts, ${textFiles.length} text files, ${refs.size} local references.`);
 if (problems.length) {
   console.error(`Found ${problems.length} problem(s):`);

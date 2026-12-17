@@ -51,7 +51,7 @@ function pwaPlugin() {
     closeBundle() {
       const precache = walk(outDir)
         .map((file) => relative(outDir, file).replace(/\\/g, "/"))
-        .filter((file) => !skip.has(file))
+        .filter((file) => !skip.has(file) && !file.startsWith("assets/directory/"))
         .map((file) => (file === "index.html" ? "/" : file === "en/index.html" ? "/en" : `/${file}`))
         .sort();
       const version = createHash("sha1").update(precache.join("\n")).digest("hex").slice(0, 10);
