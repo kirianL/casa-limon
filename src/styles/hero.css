@@ -209,49 +209,6 @@
   margin: 16px 0 24px;
 }
 
-.hero-badges {
-  width: min(100%, 30em);
-  list-style: none;
-  margin: 4px 0 0;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 28px;
-}
-
-.hero-badge {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  border: 0;
-  padding: 0;
-  transition: transform var(--duration-fast) var(--ease-out);
-}
-
-.hero-badge img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  object-fit: contain;
-  image-rendering: pixelated;
-  filter: drop-shadow(0 2px 0 rgb(8 19 13 / 0.48));
-}
-
-.hero-badge--shield img {
-  height: 82px;
-  width: auto;
-  max-width: 100%;
-}
-
-.hero-badge--wide img {
-  height: 62px;
-  width: auto;
-  max-width: 150px;
-}
-
 .install {
   text-align: left;
   width: min(100%, 30em);
@@ -682,27 +639,6 @@
     text-wrap: balance;
   }
 
-  .hero-badges {
-    width: 100%;
-    justify-content: flex-start;
-    gap: 18px;
-  }
-
-  .hero-badge {
-    height: auto;
-    padding: 0;
-  }
-
-  .hero-badge--shield img {
-    height: 64px;
-  }
-
-  .hero-badge--wide img {
-    height: 48px;
-    width: auto;
-    max-width: 116px;
-  }
-
   .hero-art {
     height: clamp(250px, 72vw, 380px);
     mask-image: linear-gradient(to bottom, transparent 0, #000 52px);
@@ -805,21 +741,7 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-badge {
-    transition: none;
-  }
-
-  .hero-badge:hover {
-    transform: none;
-  }
-}
-
 @media (hover: hover) and (pointer: fine) {
-  .hero-badge:hover {
-    transform: translateY(-2px);
-  }
-
   .logo:hover {
     color: var(--wash);
     text-decoration: none;
