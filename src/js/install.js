@@ -52,7 +52,16 @@ function lockCommandHeight(install, notes) {
   const note = $("[data-note]", install);
   if (!code || !note) return;
 
+  /* The bitmap face wraps differently from the smooth one, so the tallest of the
+     routes is measured once per width and pinned as min-height. Height changes
+     (including the min-height write below) do not need a new pass: only a new
+     available width, or a font that has just loaded, can change the wrapping. */
+  let lastWidth = 0;
+
   const measure = () => {
+    const width = Math.round(code.clientWidth);
+    if (width === lastWidth) return;
+    lastWidth = width;
     const saved = note.textContent;
     code.style.minHeight = "";
     let maxHeight = code.getBoundingClientRect().height;
@@ -67,12 +76,17 @@ function lockCommandHeight(install, notes) {
     }
   };
 
+  const remeasure = () => {
+    lastWidth = 0;
+    measure();
+  };
+
   measure();
   if (typeof ResizeObserver === "function") {
     const ro = new ResizeObserver(() => measure());
     ro.observe(code);
   }
-  document.fonts?.ready?.then(() => measure());
+  document.fonts?.ready?.then(remeasure);
 }
 
 export function initInstall() {
