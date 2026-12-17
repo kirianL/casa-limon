@@ -3,16 +3,16 @@
 // (pliego tarifario de autobús), effective 2026-10-28.
 
 export const STATIONS = [
-  { id: "san_jose", name: "San José", x: 64, y: 168, label: "top" },
-  { id: "guapiles", name: "Guápiles", x: 240, y: 168, label: "bottom" },
-  { id: "siquirres", name: "Siquirres", x: 400, y: 168, label: "top" },
-  { id: "turrialba", name: "Turrialba", x: 400, y: 296, label: "right" },
-  { id: "limon", name: "Limón", x: 560, y: 168, label: "bottom", hub: true },
-  { id: "cahuita", name: "Cahuita", x: 680, y: 168, label: "top" },
-  { id: "puerto_viejo", name: "Puerto Viejo", x: 800, y: 168, label: "bottom" },
-  { id: "manzanillo", name: "Manzanillo", x: 910, y: 168, label: "left" },
-  { id: "bribri", name: "Bribri", x: 700, y: 296, label: "bottom" },
-  { id: "sixaola", name: "Sixaola", x: 840, y: 296, label: "bottom" },
+  { id: "san_jose", name: "San José", lat: 9.928, lon: -84.09, label: "top" },
+  { id: "guapiles", name: "Guápiles", lat: 10.217, lon: -83.788, label: "top" },
+  { id: "siquirres", name: "Siquirres", lat: 10.1, lon: -83.507, label: "top" },
+  { id: "turrialba", name: "Turrialba", lat: 9.904, lon: -83.683, label: "bottom" },
+  { id: "limon", name: "Limón", lat: 9.991, lon: -83.035, label: "top", hub: true },
+  { id: "cahuita", name: "Cahuita", lat: 9.735, lon: -82.856, label: "right" },
+  { id: "puerto_viejo", name: "Puerto Viejo", lat: 9.656, lon: -82.755, label: "right" },
+  { id: "manzanillo", name: "Manzanillo", lat: 9.633, lon: -82.655, label: "bottom" },
+  { id: "bribri", name: "Bribri", lat: 9.626, lon: -82.835, label: "left" },
+  { id: "sixaola", name: "Sixaola", lat: 9.507, lon: -82.615, label: "bottom" },
 ];
 
 export const LINES = [

@@ -1,29 +1,34 @@
-﻿// Cultural marks, brand emblem and editorial seal. Original pixel art, painted by code.
-import { Raster, P, rgb, mix, savePNG } from '../pixel.mjs';
+﻿// Cultural marks, brand emblem and editorial seal. Original pixel art.
+// Each glyph is authored as line art, then carved by the shared light: a lit
+// upper-left flank, a shaded lower-right flank and a cast shadow.
+import { rgb, savePNG } from '../pixel.mjs';
+import { record, bakeOps } from '../core/lit.mjs';
 
 const OUT = 'public/assets/art';
-const C = Object.fromEntries(Object.entries(P).map(([k, v]) => [k, rgb(v)]));
+const C = rgb;
 const W = rgb('#FFFFFF');
-const B3 = C.blue3, SUN = C.sun, CORAL = C.coral, CREAM = C.cream, OCEAN = C.sea, TIDE = C.tide, NAVY = C.navy, B4 = C.blue4;
+const CREAM = rgb('#FFF6DE');
+const B3 = rgb('#9CC7A8');
+const SUN = rgb('#FFE6A0');
+const MANGO = rgb('#F3AE4B');
+const CORAL = rgb('#F06B4D');
+const OCEAN = rgb('#164A2B');
+const TIDE = rgb('#103A22');
+const NAVY = rgb('#0A2817');
 
-function G(r) {
-  return {
-    px: (x, y, c) => r.set(x, y, c),
-    rect: (x, y, w, h, c) => r.rect(x, y, w, h, c),
-    hl: (x0, x1, y, c) => r.hline(x0, x1, y, c),
-    vl: (x, y0, y1, c) => r.vline(x, y0, y1, c),
-    ln: (x0, y0, x1, y1, c) => r.line(x0, y0, x1, y1, c),
-    el: (cx, cy, rx, ry, c) => r.ellipse(cx, cy, rx, ry, c),
-    poly: (pts, c) => r.poly(pts, c),
-  };
-}
-function ring(g, cx, cy, rad, c, thick = 1) {
-  for (let y = Math.floor(cy - rad - 1); y <= Math.ceil(cy + rad + 1); y++)
-    for (let x = Math.floor(cx - rad - 1); x <= Math.ceil(cx + rad + 1); x++) {
-      const d = Math.hypot(x - cx, y - cy);
-      if (d <= rad + 0.35 && d >= rad - thick + 0.25) g.px(x, y, c);
-    }
-}
+// Colour name to material. The palette is the lede; light makes the rest.
+const MAT = new Map([
+  [W.join(), 'chalk'],
+  [CREAM.join(), 'canvas'],
+  [B3.join(), 'leaf'],
+  [SUN.join(), 'sun'],
+  [MANGO.join(), 'sun'],
+  [CORAL.join(), 'coral'],
+  [OCEAN.join(), 'sea'],
+  [TIDE.join(), 'deep'],
+  [NAVY.join(), 'deep'],
+]);
+const matOf = (c) => MAT.get(c.join()) || 'chalk';
 
 const MARKS = {
   // Cahuita: cangrejo
@@ -111,46 +116,41 @@ const LOGO = [
   '..#.##..#.#.',
 ];
 function drawLogo(fill, sun, accent) {
-  const r = new Raster(12, 12);
+  const g = record(matOf);
   LOGO.forEach((row, y) => [...row].forEach((ch, x) => {
-    if (ch === '#') r.set(x, y, fill);
-    else if (ch === '*') r.set(x, y, sun);
-    else if (ch === '+') r.set(x, y, accent);
+    if (ch === '#') g.px(x, y, fill);
+    else if (ch === '*') g.px(x, y, sun);
+    else if (ch === '+') g.px(x, y, accent);
   }));
-  return r;
+  return bakeOps(g.ops, 12, 12);
 }
 
 function drawSeal() {
   // 18x18 editorial seal: frame, rising sun, waves, little roof.
-  const r = new Raster(18, 18);
-  const g = G(r);
-  // square frame with notched corners
+  const g = record(matOf);
   g.hl(2, 15, 0, W); g.hl(2, 15, 17, W); g.vl(0, 2, 15, W); g.vl(17, 2, 15, W);
   g.hl(1, 16, 1, B3); g.hl(1, 16, 16, B3); g.vl(1, 1, 16, B3); g.vl(16, 1, 16, B3);
-  // sun
   g.el(9, 7, 3.4, 3.4, CREAM); g.el(9, 7, 1.8, 1.8, W);
   const rays = [[9, 0, 9, 2], [3, 2, 4, 4], [15, 2, 14, 4], [2, 7, 4, 7], [14, 7, 16, 7]];
   for (const [a, b, c, d] of rays) g.ln(a, b, c, d, CORAL);
-  // waves
   for (let x = 2; x <= 15; x++) {
     const y = 12 + Math.round(Math.sin((x - 2) * 0.95) * 1.2);
     g.px(x, y, W); if (x % 3 !== 0) g.px(x, y + 1, W);
   }
   g.hl(4, 13, 15, B3);
-  // roof hint / gable
   g.ln(5, 10, 9, 9, SUN); g.ln(9, 9, 13, 10, SUN);
-  return r;
+  return bakeOps(g.ops, 18, 18);
 }
 
 export async function buildMarks() {
   const names = Object.keys(MARKS);
   for (let i = 0; i < names.length; i++) {
-    const r = new Raster(16, 16);
-    MARKS[names[i]](G(r));
-    await savePNG(r, `${OUT}/mark-${String(i + 1).padStart(2, '0')}.png`, 4);
+    const g = record(matOf);
+    MARKS[names[i]](g);
+    await savePNG(bakeOps(g.ops, 16, 16), `${OUT}/mark-${String(i + 1).padStart(2, '0')}.png`, 4);
   }
   await savePNG(drawLogo(W, SUN, CORAL), `${OUT}/logo-light.png`, 4);
-  await savePNG(drawLogo(OCEAN, C.mango, CORAL), `${OUT}/logo-dark.png`, 4);
+  await savePNG(drawLogo(OCEAN, MANGO, CORAL), `${OUT}/logo-dark.png`, 4);
   await savePNG(drawSeal(), `${OUT}/seal.png`, 5);
   console.log('marks, logos and seal written');
 }
