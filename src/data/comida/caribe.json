@@ -179,6 +179,11 @@
       "id": "cahuitas-taste",
         "image": {
           "src": "/assets/directory/cahuitas-taste.jpg",
+            "pixel": {
+              "frames": ["/assets/directory/pixel/cahuitas-taste-1.png","/assets/directory/pixel/cahuitas-taste-2.png","/assets/directory/pixel/cahuitas-taste-3.png","/assets/directory/pixel/cahuitas-taste-4.png"],
+              "width": 88,
+              "height": 66
+            },
           "width": 720,
           "height": 540,
           "alt_es": "Cocina en vivo en el puesto de Cahuita's Taste",
@@ -231,6 +236,11 @@
       "id": "bread-and-chocolate",
         "image": {
           "src": "/assets/directory/bread-and-chocolate.jpg",
+            "pixel": {
+              "frames": ["/assets/directory/pixel/bread-and-chocolate-1.png","/assets/directory/pixel/bread-and-chocolate-2.png","/assets/directory/pixel/bread-and-chocolate-3.png","/assets/directory/pixel/bread-and-chocolate-4.png"],
+              "width": 88,
+              "height": 66
+            },
           "width": 720,
           "height": 405,
           "alt_es": "Mazorca de cacao abierta, materia prima de la panadería",
@@ -283,6 +293,11 @@
       "id": "koki-beach",
         "image": {
           "src": "/assets/directory/koki-beach.jpg",
+            "pixel": {
+              "frames": ["/assets/directory/pixel/koki-beach-1.png","/assets/directory/pixel/koki-beach-2.png","/assets/directory/pixel/koki-beach-3.png","/assets/directory/pixel/koki-beach-4.png"],
+              "width": 88,
+              "height": 66
+            },
           "width": 720,
           "height": 540,
           "alt_es": "Mar frente a KOKi Beach",
@@ -355,6 +370,11 @@
       "id": "stashus-con-fusion",
         "image": {
           "src": "/assets/directory/stashus-con-fusion.jpg",
+            "pixel": {
+              "frames": ["/assets/directory/pixel/stashus-con-fusion-1.png","/assets/directory/pixel/stashus-con-fusion-2.png","/assets/directory/pixel/stashus-con-fusion-3.png","/assets/directory/pixel/stashus-con-fusion-4.png"],
+              "width": 88,
+              "height": 66
+            },
           "width": 720,
           "height": 540,
           "alt_es": "Fachada iluminada de Stashu's Con Fusion",

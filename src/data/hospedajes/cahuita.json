@@ -109,6 +109,11 @@
       "id": "playa-negra-guesthouse",
         "image": {
           "src": "/assets/directory/playa-negra-guesthouse.jpg",
+            "pixel": {
+              "frames": ["/assets/directory/pixel/playa-negra-guesthouse-1.png","/assets/directory/pixel/playa-negra-guesthouse-2.png","/assets/directory/pixel/playa-negra-guesthouse-3.png","/assets/directory/pixel/playa-negra-guesthouse-4.png"],
+              "width": 88,
+              "height": 66
+            },
           "width": 720,
           "height": 480,
           "alt_es": "Casa de madera y jardín en Playa Negra Guesthouse",
@@ -217,6 +222,11 @@
       "id": "atlantida-lodge",
         "image": {
           "src": "/assets/directory/atlantida-lodge.jpg",
+            "pixel": {
+              "frames": ["/assets/directory/pixel/atlantida-lodge-1.png","/assets/directory/pixel/atlantida-lodge-2.png","/assets/directory/pixel/atlantida-lodge-3.png","/assets/directory/pixel/atlantida-lodge-4.png"],
+              "width": 88,
+              "height": 66
+            },
           "width": 720,
           "height": 405,
           "alt_es": "Vista aérea de la costa caribeña frente al Atlántida Lodge",
@@ -273,6 +283,11 @@
       "id": "el-encanto-cahuita",
         "image": {
           "src": "/assets/directory/el-encanto-cahuita.jpg",
+            "pixel": {
+              "frames": ["/assets/directory/pixel/el-encanto-cahuita-1.png","/assets/directory/pixel/el-encanto-cahuita-2.png","/assets/directory/pixel/el-encanto-cahuita-3.png","/assets/directory/pixel/el-encanto-cahuita-4.png"],
+              "width": 88,
+              "height": 66
+            },
           "width": 720,
           "height": 480,
           "alt_es": "Habitación de madera con dosel en El Encanto",
