@@ -14,6 +14,39 @@ const CTA_ROUTES = isEn
       "cta-tab-bici": "bici: Limón a Moín por la ciclovía del tren, 20 min, 7 km",
     };
 
+const CRC = "\u20A1";
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+/* The bitmap face has no colon sign, so that one mark is drawn from the sprite
+   sheet. The character itself stays in an .sr span: the panel still reads and
+   copies as plain text, while the visible glyph sits on the same pixel grid as
+   the letters around it. */
+function renderNote(note, text) {
+  if (!note) return;
+  if (!text.includes(CRC)) {
+    note.textContent = text;
+    return;
+  }
+  const parts = text.split(CRC);
+  const nodes = [];
+  parts.forEach((part, index) => {
+    if (index > 0) {
+      const svg = document.createElementNS(SVG_NS, "svg");
+      svg.setAttribute("class", "px-crc");
+      svg.setAttribute("aria-hidden", "true");
+      const use = document.createElementNS(SVG_NS, "use");
+      use.setAttribute("href", "#px-crc");
+      svg.append(use);
+      const mark = document.createElement("span");
+      mark.className = "sr";
+      mark.textContent = CRC;
+      nodes.push(svg, mark);
+    }
+    if (part) nodes.push(document.createTextNode(part));
+  });
+  note.replaceChildren(...nodes);
+}
+
 function lockCommandHeight(install, notes) {
   const code = $(".a-cmd code", install);
   const note = $("[data-note]", install);
@@ -24,11 +57,11 @@ function lockCommandHeight(install, notes) {
     code.style.minHeight = "";
     let maxHeight = code.getBoundingClientRect().height;
     Object.values(notes).forEach((text) => {
-      note.textContent = text;
+      renderNote(note, text);
       const h = code.getBoundingClientRect().height;
       if (h > maxHeight) maxHeight = h;
     });
-    note.textContent = saved;
+    renderNote(note, saved);
     if (maxHeight > 0) {
       code.style.minHeight = `${Math.ceil(maxHeight)}px`;
     }
@@ -58,7 +91,7 @@ export function initInstall() {
       const note = $("[data-note]", install);
       const word = $(".copy-word", command);
       if (note) {
-        note.textContent = text;
+        renderNote(note, text);
         note.classList.remove("is-swapping");
         void note.offsetWidth;
         note.classList.add("is-swapping");

@@ -1,0 +1,369 @@
+/* The closing region drawn on a 2 px grid.
+   Everything here is bitmap: one pixel face at integer sizes, hard 2 px frames,
+   stepped corners and dithered rules. The `px-edges` filter thresholds the
+   render, so no anti-aliased pixel survives. */
+
+#voces,
+#instalar,
+.a-foot {
+  font-family: var(--font-pixel);
+  letter-spacing: 0;
+}
+
+/* Threshold the composited layer: alpha becomes 0 or 1, so every glyph, icon
+   and lit pixel lands on whole pixels. */
+#voces .wrap,
+#instalar .a-cta-grid,
+.a-foot > .wrap {
+  filter: url(#px-edges);
+}
+
+#voces :is(p, span, button, figcaption),
+#instalar :is(h2, p, code, button, span, a),
+.a-foot :is(a, button, span, p) {
+  letter-spacing: 0;
+}
+
+/* Only paragraphs rebalance. `text-wrap` shares its longhands with
+   `white-space`, so applying it to inline bits would undo their nowrap. */
+#voces .a-quote p,
+#instalar h2,
+#instalar .a-lead,
+#instalar .install-notes p,
+.a-foot .a-foot-h {
+  text-wrap: pretty;
+}
+
+/* Quote ---------------------------------------------------------------- */
+
+#voces .a-quote p {
+  font-family: var(--font-pixel);
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+#voces .a-quote-name {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 400;
+}
+
+#voces .a-quote-site,
+#voces .a-mark {
+  font-size: 16px;
+  text-decoration: none;
+  box-shadow: inset 0 -2px 0 currentColor;
+  padding-bottom: 2px;
+}
+
+/* Eight marks --------------------------------------------------------- */
+
+#voces .a-mark {
+  gap: 8px;
+  line-height: 22px;
+  min-height: 0;
+  white-space: normal;
+  text-align: center;
+}
+
+#voces .a-mark span {
+  padding-bottom: 4px;
+}
+
+/* CTA copy ------------------------------------------------------------ */
+
+#instalar h2 {
+  font-family: var(--font-pixel);
+  font-size: 40px;
+  line-height: 44px;
+  letter-spacing: 0;
+}
+
+#instalar .a-lead {
+  font-size: 16px;
+  line-height: 24px;
+  margin-top: 12px;
+  text-wrap: pretty;
+}
+
+#instalar .btn {
+  font-size: 16px;
+  line-height: 1.5;
+  border-radius: 0;
+  padding: 12px 20px;
+  box-shadow: 4px 4px 0 var(--pine);
+  transition: none;
+}
+
+#instalar .btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--pine);
+}
+
+/* Tabs ---------------------------------------------------------------- */
+
+#instalar [role="tablist"] {
+  border: 2px solid var(--leaf-4);
+  border-radius: 0;
+  width: fit-content;
+}
+
+#instalar [role="tab"] {
+  font-size: 16px;
+  line-height: 1.5;
+  padding: 8px 16px;
+  border-radius: 0;
+}
+
+#instalar [role="tab"][aria-selected="true"] {
+  background: var(--tide);
+  font-weight: 400;
+  box-shadow: inset 0 -4px 0 var(--sun);
+}
+
+#instalar [role="tab"][aria-selected="true"]::before,
+#instalar [role="tab"][aria-selected="true"]::after {
+  display: none;
+}
+
+#instalar [role="tab"]:focus-visible {
+  outline: 2px solid var(--wash);
+  outline-offset: -4px;
+}
+
+/* Terminal card ------------------------------------------------------- */
+
+#instalar .a-cmd {
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--pine);
+  padding: 0 0 0 16px;
+}
+
+#instalar .a-cmd code {
+  padding-block: 12px;
+  gap: 8px;
+}
+
+#instalar .a-cmd::before {
+  border-width: 2px;
+}
+
+#instalar .a-cmd code,
+#instalar .a-cmd .ps {
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+#instalar .copy-action {
+  font-size: 16px;
+  padding-left: 12px;
+  border-left: 2px solid var(--leaf-4);
+}
+
+#instalar .copy-action .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* The colon sign is missing from the bitmap face, so it is drawn from the
+   sprite sheet on the same 2 px grid as the letters beside it. */
+.px-crc {
+  width: 0.5em;
+  height: 0.875em;
+  vertical-align: -0.125em;
+  fill: currentColor;
+  display: inline-block;
+}
+
+/* Notes --------------------------------------------------------------- */
+
+#instalar .install-notes p {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--wash);
+}
+
+#instalar .install-notes .text-button {
+  color: var(--wash);
+  text-decoration: none;
+  box-shadow: inset 0 -2px 0 currentColor;
+  padding-bottom: 2px;
+}
+
+/* Panorama HUD -------------------------------------------------------- */
+
+#instalar .jetty-caption {
+  font-size: 16px;
+  line-height: 1.5;
+  border-radius: 0;
+  background: var(--ink);
+  padding: 4px 8px;
+  text-shadow: none;
+  white-space: nowrap;
+}
+
+#instalar .jetty-btn {
+  font-size: 16px;
+  line-height: 1.25;
+  border-radius: 0;
+  border-width: 2px;
+  transition: none;
+  white-space: nowrap;
+}
+
+#instalar .jetty-btn[aria-pressed="true"] {
+  box-shadow: inset 0 -4px 0 var(--sun);
+}
+
+/* Footer -------------------------------------------------------------- */
+
+.a-foot {
+  position: relative;
+}
+
+/* A two row checker eats the join between the deep green above and the white
+   below, so the seam belongs to the same grid as the type. */
+.a-foot::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 8px;
+  background:
+    repeating-conic-gradient(var(--ocean) 0% 25%, transparent 0% 50%) 0 0 / 8px 8px;
+}
+
+.a-foot .foot-top {
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: 0;
+  gap: 12px;
+}
+
+.a-foot .a-foot-h {
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--deep);
+}
+
+.a-foot a.t-rev,
+.a-foot button.t-rev {
+  font-size: 16px;
+  line-height: 24px;
+  text-decoration: none;
+  box-shadow: inset 0 -2px 0 currentColor;
+  padding-bottom: 2px;
+  min-height: 28px;
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-align: left;
+}
+
+/* The bitmap face runs wider than the smooth one, so the columns are weighted
+   for the longest single word each one has to hold ("Accesibilidad"). */
+@media (min-width: 768px) {
+  .a-foot .a-foot-cols {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr) minmax(0, 1.4fr);
+    gap: 12px;
+  }
+}
+
+.a-foot .a-foot-grid a.t-rev {
+  color: var(--accent-text);
+}
+
+.a-foot .compare-head {
+  font-size: 16px;
+}
+
+.a-foot .compare-head a {
+  gap: 4px;
+  text-decoration: none;
+  box-shadow: inset 0 -2px 0 currentColor;
+}
+
+.a-foot .compare-head .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Focus is a hard 2 px ring, never a soft halo. */
+#voces :focus-visible,
+#instalar :focus-visible,
+.a-foot :focus-visible {
+  outline: 2px solid var(--wash);
+  outline-offset: 2px;
+}
+
+.a-foot :focus-visible {
+  outline-color: var(--deep);
+}
+
+/* Small screens: the same grid at half the display size. */
+@media (max-width: 767px) {
+  /* Two columns of bitmap labels, so no single word has to break mid-letter. */
+  .a-foot .a-foot-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Four columns of bitmap labels will not fit a phone, so the marks stack two
+     by two instead of spilling out of the viewport. */
+  #voces .a-marks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+
+  #voces .a-quote p {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  #instalar h2 {
+    font-size: 32px;
+    line-height: 36px;
+  }
+
+  #voces .a-mark,
+  #instalar .a-cmd code,
+  #instalar .a-cmd .ps {
+    font-size: 16px;
+  }
+
+  #instalar .btn {
+    font-size: 16px;
+    box-shadow: 2px 2px 0 var(--pine);
+  }
+
+  .a-foot .foot-top {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #instalar .btn {
+    transition: none;
+  }
+}
+
+/* Hover is a heavier rule, never a soft glow. */
+@media (hover: hover) and (pointer: fine) {
+  #voces .a-quote-site:hover,
+  #voces .a-mark:hover,
+  #instalar .install-notes .text-button:hover,
+  .a-foot a.t-rev:hover,
+  .a-foot button.t-rev:hover {
+    color: inherit;
+    box-shadow: inset 0 -4px 0 currentColor;
+  }
+
+  #voces .a-quote-site:hover,
+  #instalar .install-notes .text-button:hover {
+    color: var(--wash);
+  }
+}
