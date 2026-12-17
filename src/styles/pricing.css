@@ -44,6 +44,40 @@
   cursor: default;
 }
 
+.plan-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 18px;
+  margin: 18px 0 0;
+  font-size: var(--text-caption);
+}
+
+.plan-share[hidden] {
+  display: none;
+}
+
+.plan-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  line-height: 1.3;
+  text-align: left;
+  text-underline-offset: 4px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.plan-copy .icon {
+  flex: none;
+}
+
+.plan-share-note {
+  color: var(--low);
+}
+
 .calc-shell.is-resizing {
   overflow: hidden;
   transition: height var(--duration-panel) var(--ease-out);

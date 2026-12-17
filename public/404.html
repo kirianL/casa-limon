@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sin puerto, Casa Limón</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#164a2b">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      src: url("/assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+      font-weight: 200 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Silkscreen";
+      src: url("/assets/fonts/silkscreen-latin-400-normal.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light;
+      --page: #fefefe;
+      --ink: #07130d;
+      --low: #455046;
+      --ocean: #164a2b;
+      --mist: #eef5ef;
+      --line: #dce6dc;
+      --accent-text: #164a2b;
+      --display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+      --pixel: "Silkscreen", ui-monospace, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --page: #07110b;
+        --ink: #eef5ef;
+        --low: #a3b5a8;
+        --mist: #0e1d14;
+        --line: #24382a;
+        --accent-text: #8fd3a6;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #07110b;
+      --ink: #eef5ef;
+      --low: #a3b5a8;
+      --mist: #0e1d14;
+      --line: #24382a;
+      --accent-text: #8fd3a6;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 28px 20px calc(28px + env(safe-area-inset-bottom, 0px));
+      background: var(--page);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    main {
+      width: min(100%, 34rem);
+    }
+
+    .mark {
+      display: inline-block;
+      width: 96px;
+      height: 96px;
+      margin-bottom: 24px;
+    }
+
+    .mark svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+      shape-rendering: crispEdges;
+    }
+
+    .code {
+      font-family: var(--pixel);
+      font-size: 15px;
+      letter-spacing: 0.12em;
+      color: var(--low);
+      margin: 0 0 8px;
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(34px, 8vw, 56px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.02;
+      text-wrap: balance;
+      margin: 0 0 20px;
+    }
+
+    p {
+      margin: 0 0 16px;
+      max-width: 42ch;
+      text-wrap: pretty;
+    }
+
+    .lead {
+      color: var(--low);
+      font-size: 18px;
+    }
+
+    .lead[lang="en"] {
+      color: var(--low);
+      font-size: 15px;
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+      margin-top: 4px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 24px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 12px 22px;
+      background: var(--ocean);
+      color: #fefefe;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: #103a22;
+    }
+
+    .text {
+      color: var(--accent-text);
+      text-underline-offset: 4px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-text);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .mark {
+        animation: mark-bob 2.4s steps(2, end) infinite;
+      }
+
+      @keyframes mark-bob {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-6px);
+        }
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="mark" href="/" aria-label="Casa Limón, inicio">
+      <svg viewBox="0 0 16 16" role="img" aria-hidden="true" focusable="false">
+        <rect x="10" y="2" width="4" height="4" fill="#f6c453"/>
+        <rect x="11" y="1" width="2" height="1" fill="#f6c453"/>
+        <rect x="11" y="6" width="2" height="1" fill="#f6c453"/>
+        <rect x="9" y="3" width="1" height="2" fill="#f6c453"/>
+        <rect x="14" y="3" width="1" height="2" fill="#f6c453"/>
+        <rect x="5" y="5" width="5" height="1" fill="#e8623f"/>
+        <rect x="4" y="6" width="7" height="1" fill="#e8623f"/>
+        <rect x="3" y="7" width="9" height="1" fill="#e8623f"/>
+        <rect x="4" y="8" width="7" height="6" fill="#fefefe"/>
+        <rect x="5" y="9" width="2" height="2" fill="#164a2b"/>
+        <rect x="8" y="9" width="2" height="2" fill="#164a2b"/>
+        <rect x="6" y="12" width="3" height="2" fill="#08130d"/>
+        <rect x="3" y="14" width="9" height="1" fill="#08130d"/>
+      </svg>
+    </a>
+    <p class="code">404</p>
+    <h1>Este muelle no existe.</h1>
+    <p class="lead">La página que buscas se movió o nunca estuvo aquí. Vuelve al inicio y retoma la guía desde el puerto.</p>
+    <p class="lead" lang="en">This pier does not exist. The page moved or was never here. Head back and follow the guide from the harbour.</p>
+    <nav>
+      <a class="btn" href="/">Ir a la guía</a>
+      <a class="text" href="/en" hreflang="en" lang="en">Read in English</a>
+    </nav>
+  </main>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("casa-limon-theme");
+        if (saved) document.documentElement.dataset.theme = saved;
+      } catch {}
+    })();
+  </script>
+</body>
+</html>

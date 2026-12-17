@@ -9,6 +9,7 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4174",
     "art": "node scripts/generate-art.mjs && node scripts/generate-extra.mjs",
+    "icons": "node scripts/generate-icons.mjs",
     "qa": "node scripts/qa.mjs"
   },
   "devDependencies": {

@@ -6,11 +6,11 @@ import {
 
 const fmt = money;
 
-export function initBudget(onChange) {
+export function initBudget(onChange, initial = null) {
   const panel = $('[data-calc="budget"]');
   if (!panel) return;
 
-  const state = { budget: 35000, lodging: "hostal" };
+  const state = { budget: initial?.b ?? 35000, lodging: initial?.l ?? "hostal" };
   const slider = $("[data-budget-range]", panel);
   const valueEl = $("[data-budget-value]", panel);
   const stopsEl = $("[data-budget-stops]", panel);
@@ -287,6 +287,7 @@ export function initBudget(onChange) {
 
   return {
     getState: () => ({ lodging: state.lodging }),
+    getTrip: () => ({ budget: state.budget, lodging: state.lodging }),
     getSummary: () => {
       const stops = budgetStops(state.budget, state.lodging);
       const stopsWord = plural(stops, t("parada", "stop"), t("paradas", "stops"));

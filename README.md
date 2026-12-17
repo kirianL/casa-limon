@@ -10,12 +10,13 @@ Todo el contenido, las marcas y el pixel art son originales. No hay afiliación 
 npm install
 npm run dev      # http://127.0.0.1:4173
 npm run art      # regenera todo el pixel art y og.jpg
+npm run icons    # regenera los iconos PNG de la PWA desde el favicon
 npm run qa       # verifica assets, referencias locales y caracteres prohibidos
-npm run build    # salida de producción en dist/
+npm run build    # salida de producción en dist/ (incluye sw.js con la lista real de esa build)
 npm run preview  # http://127.0.0.1:4174
 ```
 
-`npm run art` requiere las dependencias instaladas (`sharp`).
+`npm run art` y `npm run icons` requieren las dependencias instaladas (`sharp`).
 
 ## Estructura
 
@@ -24,7 +25,9 @@ npm run preview  # http://127.0.0.1:4174
 - `src/main.js`: punto de entrada que inicializa los módulos de `src/js/`.
 - `public/assets/art/`: 45 PNG originales generados.
 - `public/assets/fonts/`: Bricolage Grotesque, Instrument Sans, IBM Plex Mono y Silkscreen (SIL Open Font License 1.1, textos en `docs/licenses/`).
-- `scripts/`: generadores de arte (`pixel.mjs`, `generate-art.mjs`, `generate-extra.mjs`, `extra/`) y el chequeo `qa.mjs`.
+- `public/manifest.webmanifest`, `public/icons/`: instalación como app (iconos generados con `npm run icons`).
+- `public/404.html`, `public/robots.txt`, `public/sitemap.xml`: páginas y rastreo de producción.
+- `scripts/`: generadores de arte (`pixel.mjs`, `generate-art.mjs`, `generate-extra.mjs`, `extra/`), iconos (`generate-icons.mjs`), plantilla del service worker (`sw-template.mjs`) y el chequeo `qa.mjs`.
 - `docs/reference-spec.md`: contrato de fidelidad, decisiones de layout y comportamiento.
 
 ## Interacciones
@@ -36,3 +39,12 @@ Las etiquetas cortas que cambian usan slot-text: copiar, estado del demo, paso d
 Las micro-interacciones se limitan a transform y opacity: iconos que se desplazan o giran al hover, feedback de copiado, cruce de flotas, entrada escalonada del menú, paneles y diálogo, y presión en botones. Los hovers con movimiento se activan solo en punteros finos.
 
 Se respeta `prefers-reduced-motion`: Lenis no se inicializa, la carrera no se reproduce sola y las animaciones saltan al estado final. La navegación por teclado cubre pestañas, controles y diálogos.
+
+## Sin señal y enlaces
+
+El build escribe `dist/sw.js` con la lista exacta de ficheros de esa build: documento en español e inglés, fuentes, arte y assets con hash. Las visitas se piden primero a la red y caen a la copia guardada; el resto de assets se sirve desde caché mientras se refresca en segundo plano. El service worker solo se registra en producción sobre https (`src/js/pwa.js`); las peticiones de clima a otros orígenes pasan sin tocarse.
+
+La calculadora guarda el plan en la URL con `?plan=` (JSON en base64url, solo identificadores) y el botón "Copiar enlace" copia el plan visible. Los planes inválidos o incompletos se ignoran y la calculadora arranca con sus valores por defecto.
+
+`public/404.html` es autónoma, con la misma tipografía y paleta, y responde a `prefers-color-scheme` y al tema guardado.
+
