@@ -188,6 +188,22 @@
     },
     {
       "id": "maribu-caribe",
+        "image": {
+          "src": "/assets/directory/maribu-caribe.jpg",
+            "pixel": {
+              "frames": ["/assets/directory/pixel/maribu-caribe-1.png","/assets/directory/pixel/maribu-caribe-2.png","/assets/directory/pixel/maribu-caribe-3.png","/assets/directory/pixel/maribu-caribe-4.png"],
+              "width": 88,
+              "height": 66,
+              "frames2x": ["/assets/directory/pixel/2x/maribu-caribe-1.png","/assets/directory/pixel/2x/maribu-caribe-2.png","/assets/directory/pixel/2x/maribu-caribe-3.png","/assets/directory/pixel/2x/maribu-caribe-4.png"],
+              "width2x": 176,
+              "height2x": 132
+            },
+          "width": 427,
+          "height": 320,
+          "alt_es": "Entrada de techo de paja en Hotel Maribú Caribe",
+          "alt_en": "Thatched entrance at Hotel Maribú Caribe",
+          "source": "https://avatars.mds.yandex.net/i?id=71768dd6881d0ee33d0bc3da113fc20451fd1e4b-10467522-images-thumbs&n=13"
+        },
       "name": "Hotel Maribú Caribe",
       "category": "hotel",
       "category_label_es": "Hotel",
