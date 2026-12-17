@@ -52,6 +52,11 @@
       "id": "pagalu-hostel",
         "image": {
           "src": "/assets/directory/pagalu-hostel.jpg",
+            "pixel": {
+              "frames": ["/assets/directory/pixel/pagalu-hostel-1.png","/assets/directory/pixel/pagalu-hostel-2.png","/assets/directory/pixel/pagalu-hostel-3.png","/assets/directory/pixel/pagalu-hostel-4.png"],
+              "width": 88,
+              "height": 66
+            },
           "width": 720,
           "height": 480,
           "alt_es": "Sala común con hamaca en Pagalú Hostel",
@@ -115,6 +120,11 @@
       "id": "la-ruka-hostel",
         "image": {
           "src": "/assets/directory/la-ruka-hostel.jpg",
+            "pixel": {
+              "frames": ["/assets/directory/pixel/la-ruka-hostel-1.png","/assets/directory/pixel/la-ruka-hostel-2.png","/assets/directory/pixel/la-ruka-hostel-3.png","/assets/directory/pixel/la-ruka-hostel-4.png"],
+              "width": 88,
+              "height": 66
+            },
           "width": 720,
           "height": 480,
           "alt_es": "Literas de madera en La Ruka Hostel",
@@ -178,6 +188,11 @@
       "id": "el-clan-hostel",
         "image": {
           "src": "/assets/directory/el-clan-hostel.jpg",
+            "pixel": {
+              "frames": ["/assets/directory/pixel/el-clan-hostel-1.png","/assets/directory/pixel/el-clan-hostel-2.png","/assets/directory/pixel/el-clan-hostel-3.png","/assets/directory/pixel/el-clan-hostel-4.png"],
+              "width": 88,
+              "height": 66
+            },
           "width": 720,
           "height": 403,
           "alt_es": "Piscina rodeada de palmeras en El Clan Hostel",
@@ -239,6 +254,11 @@
       "id": "rocking-js-beach-front-hostel",
         "image": {
           "src": "/assets/directory/rocking-js-beach-front-hostel.jpg",
+            "pixel": {
+              "frames": ["/assets/directory/pixel/rocking-js-beach-front-hostel-1.png","/assets/directory/pixel/rocking-js-beach-front-hostel-2.png","/assets/directory/pixel/rocking-js-beach-front-hostel-3.png","/assets/directory/pixel/rocking-js-beach-front-hostel-4.png"],
+              "width": 88,
+              "height": 66
+            },
           "width": 720,
           "height": 303,
           "alt_es": "Hamacas de colores en Rocking J's",
@@ -389,6 +409,11 @@
       "id": "caribe-town-bungalows-and-suites",
         "image": {
           "src": "/assets/directory/caribe-town-bungalows-and-suites.jpg",
+            "pixel": {
+              "frames": ["/assets/directory/pixel/caribe-town-bungalows-and-suites-1.png","/assets/directory/pixel/caribe-town-bungalows-and-suites-2.png","/assets/directory/pixel/caribe-town-bungalows-and-suites-3.png","/assets/directory/pixel/caribe-town-bungalows-and-suites-4.png"],
+              "width": 88,
+              "height": 66
+            },
           "width": 720,
           "height": 540,
           "alt_es": "Clase de yoga en el salón abierto de Caribe Town",
@@ -443,6 +468,11 @@
       "id": "finca-chica",
         "image": {
           "src": "/assets/directory/finca-chica.jpg",
+            "pixel": {
+              "frames": ["/assets/directory/pixel/finca-chica-1.png","/assets/directory/pixel/finca-chica-2.png","/assets/directory/pixel/finca-chica-3.png","/assets/directory/pixel/finca-chica-4.png"],
+              "width": 88,
+              "height": 66
+            },
           "width": 720,
           "height": 598,
           "alt_es": "Cabaña entre vegetación en Finca Chica",
@@ -496,6 +526,11 @@
       "id": "bungalows-punta-uva",
         "image": {
           "src": "/assets/directory/bungalows-punta-uva.jpg",
+            "pixel": {
+              "frames": ["/assets/directory/pixel/bungalows-punta-uva-1.png","/assets/directory/pixel/bungalows-punta-uva-2.png","/assets/directory/pixel/bungalows-punta-uva-3.png","/assets/directory/pixel/bungalows-punta-uva-4.png"],
+              "width": 88,
+              "height": 66
+            },
           "width": 720,
           "height": 540,
           "alt_es": "Piscina entre palmeras en Bungalows Punta Uva",
@@ -594,6 +629,11 @@
       "id": "villas-pina",
         "image": {
           "src": "/assets/directory/villas-pina.jpg",
+            "pixel": {
+              "frames": ["/assets/directory/pixel/villas-pina-1.png","/assets/directory/pixel/villas-pina-2.png","/assets/directory/pixel/villas-pina-3.png","/assets/directory/pixel/villas-pina-4.png"],
+              "width": 88,
+              "height": 66
+            },
           "width": 720,
           "height": 540,
           "alt_es": "Terraza entre jardines de Villas Pina",
@@ -647,6 +687,11 @@
       "id": "puerto-viejo-club-villas-and-pool",
         "image": {
           "src": "/assets/directory/puerto-viejo-club-villas-and-pool.jpg",
+            "pixel": {
+              "frames": ["/assets/directory/pixel/puerto-viejo-club-villas-and-pool-1.png","/assets/directory/pixel/puerto-viejo-club-villas-and-pool-2.png","/assets/directory/pixel/puerto-viejo-club-villas-and-pool-3.png","/assets/directory/pixel/puerto-viejo-club-villas-and-pool-4.png"],
+              "width": 88,
+              "height": 66
+            },
           "width": 720,
           "height": 473,
           "alt_es": "Piscina de Puerto Viejo Club Villas",
@@ -701,6 +746,11 @@
       "id": "villas-serenidad",
         "image": {
           "src": "/assets/directory/villas-serenidad.jpg",
+            "pixel": {
+              "frames": ["/assets/directory/pixel/villas-serenidad-1.png","/assets/directory/pixel/villas-serenidad-2.png","/assets/directory/pixel/villas-serenidad-3.png","/assets/directory/pixel/villas-serenidad-4.png"],
+              "width": 88,
+              "height": 66
+            },
           "width": 720,
           "height": 405,
           "alt_es": "Ola en la playa frente a Villas Serenidad",
@@ -799,6 +849,11 @@
       "id": "hotel-banana-azul",
         "image": {
           "src": "/assets/directory/hotel-banana-azul.jpg",
+            "pixel": {
+              "frames": ["/assets/directory/pixel/hotel-banana-azul-1.png","/assets/directory/pixel/hotel-banana-azul-2.png","/assets/directory/pixel/hotel-banana-azul-3.png","/assets/directory/pixel/hotel-banana-azul-4.png"],
+              "width": 88,
+              "height": 66
+            },
           "width": 720,
           "height": 378,
           "alt_es": "Hamaca en la terraza de Hotel Banana Azul",
@@ -852,6 +907,11 @@
       "id": "la-prometida-hotel",
         "image": {
           "src": "/assets/directory/la-prometida-hotel.jpg",
+            "pixel": {
+              "frames": ["/assets/directory/pixel/la-prometida-hotel-1.png","/assets/directory/pixel/la-prometida-hotel-2.png","/assets/directory/pixel/la-prometida-hotel-3.png","/assets/directory/pixel/la-prometida-hotel-4.png"],
+              "width": 88,
+              "height": 66
+            },
           "width": 720,
           "height": 481,
           "alt_es": "Habitación con ventanal al bosque en La Prometida",
@@ -905,6 +965,11 @@
       "id": "umami-hotel",
         "image": {
           "src": "/assets/directory/umami-hotel.jpg",
+            "pixel": {
+              "frames": ["/assets/directory/pixel/umami-hotel-1.png","/assets/directory/pixel/umami-hotel-2.png","/assets/directory/pixel/umami-hotel-3.png","/assets/directory/pixel/umami-hotel-4.png"],
+              "width": 88,
+              "height": 66
+            },
           "width": 720,
           "height": 540,
           "alt_es": "Habitación con muebles de madera en Umami Hotel",
@@ -958,6 +1023,11 @@
       "id": "conga-boutique-hotel",
         "image": {
           "src": "/assets/directory/conga-boutique-hotel.jpg",
+            "pixel": {
+              "frames": ["/assets/directory/pixel/conga-boutique-hotel-1.png","/assets/directory/pixel/conga-boutique-hotel-2.png","/assets/directory/pixel/conga-boutique-hotel-3.png","/assets/directory/pixel/conga-boutique-hotel-4.png"],
+              "width": 88,
+              "height": 66
+            },
           "width": 720,
           "height": 405,
           "alt_es": "Entrada con techo de paja del Conga Boutique Hotel",
@@ -1011,6 +1081,11 @@
       "id": "olinca-boutique-hotel",
         "image": {
           "src": "/assets/directory/olinca-boutique-hotel.jpg",
+            "pixel": {
+              "frames": ["/assets/directory/pixel/olinca-boutique-hotel-1.png","/assets/directory/pixel/olinca-boutique-hotel-2.png","/assets/directory/pixel/olinca-boutique-hotel-3.png","/assets/directory/pixel/olinca-boutique-hotel-4.png"],
+              "width": 88,
+              "height": 66
+            },
           "width": 720,
           "height": 405,
           "alt_es": "Piscina y jardines del Olinca Boutique Hotel",

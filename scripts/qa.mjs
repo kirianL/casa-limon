@@ -97,6 +97,9 @@ for (const file of walk("src/data").filter((f) => f.endsWith(".json"))) {
     if (!src) continue;
     if (!existsSync(join(root, "public", src.replace(/^\//, "")))) problems.push(`missing photo: ${src} (${item.id})`);
     if (!item.image.alt_es || !item.image.alt_en) problems.push(`photo without bilingual alt: ${item.id}`);
+    for (const frame of item.image.pixel?.frames || []) {
+      if (!existsSync(join(root, "public", frame.replace(/^\//, "")))) problems.push(`missing pixel frame: ${frame} (${item.id})`);
+    }
   }
 }
 
