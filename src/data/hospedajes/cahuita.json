@@ -112,7 +112,10 @@
             "pixel": {
               "frames": ["/assets/directory/pixel/playa-negra-guesthouse-1.png","/assets/directory/pixel/playa-negra-guesthouse-2.png","/assets/directory/pixel/playa-negra-guesthouse-3.png","/assets/directory/pixel/playa-negra-guesthouse-4.png"],
               "width": 88,
-              "height": 66
+              "height": 66,
+              "frames2x": ["/assets/directory/pixel/2x/playa-negra-guesthouse-1.png","/assets/directory/pixel/2x/playa-negra-guesthouse-2.png","/assets/directory/pixel/2x/playa-negra-guesthouse-3.png","/assets/directory/pixel/2x/playa-negra-guesthouse-4.png"],
+              "width2x": 176,
+              "height2x": 132
             },
           "width": 720,
           "height": 480,
@@ -172,6 +175,22 @@
     },
     {
       "id": "cabinas-algebra",
+        "image": {
+          "src": "/assets/directory/cabinas-algebra.jpg",
+            "pixel": {
+              "frames": ["/assets/directory/pixel/cabinas-algebra-1.png","/assets/directory/pixel/cabinas-algebra-2.png","/assets/directory/pixel/cabinas-algebra-3.png","/assets/directory/pixel/cabinas-algebra-4.png"],
+              "width": 88,
+              "height": 66,
+              "frames2x": ["/assets/directory/pixel/2x/cabinas-algebra-1.png","/assets/directory/pixel/2x/cabinas-algebra-2.png","/assets/directory/pixel/2x/cabinas-algebra-3.png","/assets/directory/pixel/2x/cabinas-algebra-4.png"],
+              "width2x": 176,
+              "height2x": 132
+            },
+          "width": 720,
+          "height": 330,
+          "alt_es": "Terraza cubierta con hamacas y mesas en Cabinas Algebra",
+          "alt_en": "Covered terrace with hammocks and tables at Cabinas Algebra",
+          "source": "https://www.cabinasalgebra.net/images/resta_8.jpg"
+        },
       "name": "Cabinas Algebra",
       "category": "cabana_bungalow",
       "category_label_es": "Cabaña",
@@ -225,7 +244,10 @@
             "pixel": {
               "frames": ["/assets/directory/pixel/atlantida-lodge-1.png","/assets/directory/pixel/atlantida-lodge-2.png","/assets/directory/pixel/atlantida-lodge-3.png","/assets/directory/pixel/atlantida-lodge-4.png"],
               "width": 88,
-              "height": 66
+              "height": 66,
+              "frames2x": ["/assets/directory/pixel/2x/atlantida-lodge-1.png","/assets/directory/pixel/2x/atlantida-lodge-2.png","/assets/directory/pixel/2x/atlantida-lodge-3.png","/assets/directory/pixel/2x/atlantida-lodge-4.png"],
+              "width2x": 176,
+              "height2x": 132
             },
           "width": 720,
           "height": 405,
@@ -286,7 +308,10 @@
             "pixel": {
               "frames": ["/assets/directory/pixel/el-encanto-cahuita-1.png","/assets/directory/pixel/el-encanto-cahuita-2.png","/assets/directory/pixel/el-encanto-cahuita-3.png","/assets/directory/pixel/el-encanto-cahuita-4.png"],
               "width": 88,
-              "height": 66
+              "height": 66,
+              "frames2x": ["/assets/directory/pixel/2x/el-encanto-cahuita-1.png","/assets/directory/pixel/2x/el-encanto-cahuita-2.png","/assets/directory/pixel/2x/el-encanto-cahuita-3.png","/assets/directory/pixel/2x/el-encanto-cahuita-4.png"],
+              "width2x": 176,
+              "height2x": 132
             },
           "width": 720,
           "height": 480,

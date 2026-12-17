@@ -97,6 +97,22 @@
     },
     {
       "id": "restaurante-cocori",
+        "image": {
+          "src": "/assets/directory/restaurante-cocori.jpg",
+            "pixel": {
+              "frames": ["/assets/directory/pixel/restaurante-cocori-1.png","/assets/directory/pixel/restaurante-cocori-2.png","/assets/directory/pixel/restaurante-cocori-3.png","/assets/directory/pixel/restaurante-cocori-4.png"],
+              "width": 88,
+              "height": 66,
+              "frames2x": ["/assets/directory/pixel/2x/restaurante-cocori-1.png","/assets/directory/pixel/2x/restaurante-cocori-2.png","/assets/directory/pixel/2x/restaurante-cocori-3.png","/assets/directory/pixel/2x/restaurante-cocori-4.png"],
+              "width2x": 176,
+              "height2x": 132
+            },
+          "width": 720,
+          "height": 407,
+          "alt_es": "Pescado frito con patacones en Restaurante Cocori",
+          "alt_en": "Fried fish with patacones at Restaurante Cocori",
+          "source": "https://static.wixstatic.com/media/ea1f3b_3aa5ca08bb254395bd4be71e4cc3f97a~mv2.jpg/v1/fill/w_756,h_427,al_c,q_80,enc_avif,quality_auto/ea1f3b_3aa5ca08bb254395bd4be71e4cc3f97a~mv2.jpg"
+        },
       "name": "Restaurante Cocori",
       "place": "limon",
       "zone": "Playa Bonita, 500 m al sur, Limón",
@@ -182,7 +198,10 @@
             "pixel": {
               "frames": ["/assets/directory/pixel/cahuitas-taste-1.png","/assets/directory/pixel/cahuitas-taste-2.png","/assets/directory/pixel/cahuitas-taste-3.png","/assets/directory/pixel/cahuitas-taste-4.png"],
               "width": 88,
-              "height": 66
+              "height": 66,
+              "frames2x": ["/assets/directory/pixel/2x/cahuitas-taste-1.png","/assets/directory/pixel/2x/cahuitas-taste-2.png","/assets/directory/pixel/2x/cahuitas-taste-3.png","/assets/directory/pixel/2x/cahuitas-taste-4.png"],
+              "width2x": 176,
+              "height2x": 132
             },
           "width": 720,
           "height": 540,
@@ -239,7 +258,10 @@
             "pixel": {
               "frames": ["/assets/directory/pixel/bread-and-chocolate-1.png","/assets/directory/pixel/bread-and-chocolate-2.png","/assets/directory/pixel/bread-and-chocolate-3.png","/assets/directory/pixel/bread-and-chocolate-4.png"],
               "width": 88,
-              "height": 66
+              "height": 66,
+              "frames2x": ["/assets/directory/pixel/2x/bread-and-chocolate-1.png","/assets/directory/pixel/2x/bread-and-chocolate-2.png","/assets/directory/pixel/2x/bread-and-chocolate-3.png","/assets/directory/pixel/2x/bread-and-chocolate-4.png"],
+              "width2x": 176,
+              "height2x": 132
             },
           "width": 720,
           "height": 405,
@@ -296,7 +318,10 @@
             "pixel": {
               "frames": ["/assets/directory/pixel/koki-beach-1.png","/assets/directory/pixel/koki-beach-2.png","/assets/directory/pixel/koki-beach-3.png","/assets/directory/pixel/koki-beach-4.png"],
               "width": 88,
-              "height": 66
+              "height": 66,
+              "frames2x": ["/assets/directory/pixel/2x/koki-beach-1.png","/assets/directory/pixel/2x/koki-beach-2.png","/assets/directory/pixel/2x/koki-beach-3.png","/assets/directory/pixel/2x/koki-beach-4.png"],
+              "width2x": 176,
+              "height2x": 132
             },
           "width": 720,
           "height": 540,
@@ -373,7 +398,10 @@
             "pixel": {
               "frames": ["/assets/directory/pixel/stashus-con-fusion-1.png","/assets/directory/pixel/stashus-con-fusion-2.png","/assets/directory/pixel/stashus-con-fusion-3.png","/assets/directory/pixel/stashus-con-fusion-4.png"],
               "width": 88,
-              "height": 66
+              "height": 66,
+              "frames2x": ["/assets/directory/pixel/2x/stashus-con-fusion-1.png","/assets/directory/pixel/2x/stashus-con-fusion-2.png","/assets/directory/pixel/2x/stashus-con-fusion-3.png","/assets/directory/pixel/2x/stashus-con-fusion-4.png"],
+              "width2x": 176,
+              "height2x": 132
             },
           "width": 720,
           "height": 540,

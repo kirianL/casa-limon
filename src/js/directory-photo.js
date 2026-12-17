@@ -1,28 +1,36 @@
 // Photo cell shared by the stays and food directory rows. The data files carry
 // one image per listing (src, size, bilingual alt, source) plus, when it exists,
-// a 4-frame pixel-art version that animates on hover. Rows without an image
-// simply keep the text layout.
+// a 4-frame pixel-art version in two grids: 88x66 and 176x132 for small screens.
+// The pixel version animates on hover; rows without an image keep the text layout.
 import { isEn } from "./i18n.js";
 import { reducedMotion } from "./helpers.js";
 
 const FRAME_MS = 420;
+const SMALL_SCREEN = "(max-width: 672px)";
 
-function playOnHover(img, frames) {
+function playOnHover(img, source, pixel) {
+  const frames = pixel.frames;
+  const frames2x = pixel.frames2x?.length ? pixel.frames2x : frames;
   if (frames.length < 2 || reducedMotion()) return;
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   let timer = 0;
   let index = 0;
   let warmed = false;
+  const show = (next) => {
+    img.src = frames[next];
+    if (source) source.srcset = frames2x[next];
+  };
   const stop = () => {
     window.clearInterval(timer);
     timer = 0;
     index = 0;
-    img.src = frames[0];
+    show(0);
   };
   const start = () => {
     if (!warmed) {
       warmed = true;
-      frames.slice(1).forEach((src) => {
+      const active = source && window.matchMedia(source.media).matches ? frames2x : frames;
+      active.slice(1).forEach((src) => {
         const preload = new Image();
         preload.src = src;
       });
@@ -34,7 +42,7 @@ function playOnHover(img, frames) {
         return;
       }
       index = (index + 1) % frames.length;
-      img.src = frames[index];
+      show(index);
     }, FRAME_MS);
   };
   img.addEventListener("pointerenter", start);
@@ -49,14 +57,27 @@ export function photoCell(item) {
   const wrap = document.createElement("div");
   wrap.className = "stay-photo";
   const img = document.createElement("img");
-  img.src = pixel ? pixel.frames[0] : image.src;
   img.alt = (isEn ? image.alt_en : image.alt_es) || "";
-  img.width = pixel ? pixel.width : image.width || 720;
-  img.height = pixel ? pixel.height : image.height || 480;
   img.loading = "lazy";
   img.decoding = "async";
-  if (pixel) playOnHover(img, pixel.frames);
-  wrap.appendChild(img);
+
+  if (pixel) {
+    const source = document.createElement("source");
+    source.media = SMALL_SCREEN;
+    source.srcset = pixel.frames2x?.[0] || pixel.frames[0];
+    img.src = pixel.frames[0];
+    img.width = pixel.width;
+    img.height = pixel.height;
+    const picture = document.createElement("picture");
+    picture.append(source, img);
+    wrap.appendChild(picture);
+    playOnHover(img, source, pixel);
+  } else {
+    img.src = image.src;
+    img.width = image.width || 720;
+    img.height = image.height || 480;
+    wrap.appendChild(img);
+  }
   return wrap;
 }
 
