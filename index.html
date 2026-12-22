@@ -21,9 +21,6 @@
   <link rel="preload" href="/assets/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="/assets/art/hero-desktop.png" media="(min-width: 1100px)">
-  <link rel="preload" as="image" href="/assets/art/hero-tablet.png" media="(min-width: 768px) and (max-width: 1099px)">
-  <link rel="preload" as="image" href="/assets/art/hero-mobile.png" media="(max-width: 767px)">
   <link rel="canonical" href="https://casa-limon-rosy.vercel.app/es">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CR">
@@ -115,16 +112,10 @@
         <p class="subtitle">Una guía de campo del Caribe costarricense: rutas, cocina, ritmo y presupuesto real para recorrer Limón sin apuro.</p>
       </div>
     </div>
-    <div class="a-lake" tabindex="0" role="group" aria-label="Aguas del puerto. Pulsa o presiona Enter para sumar una lancha; mueve la última con las flechas y enciende las luces con la tecla F." data-lit="false">
-      <div class="lake-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-      <span class="lake-hint" aria-hidden="true"><svg class="icon" width="12" height="12"><use href="#i-plus"/></svg><span data-lake-hint>Toca el agua</span></span>
+    <div class="a-lake" tabindex="0" role="group" aria-label="Escena costera de Limón en pixel art. Toca el agua para añadir una lancha y ondas; presiona F para las luces o T para cambiar la hora del día." data-lit="true" data-sky="day">
+      <canvas class="hero-canvas" aria-hidden="true"></canvas>
       <p class="sr" aria-live="polite" data-lake-live></p>
     </div>
-    <picture class="hero-art" aria-hidden="true">
-      <source media="(min-width: 1100px)" srcset="/assets/art/hero-desktop.png">
-      <source media="(min-width: 768px)" srcset="/assets/art/hero-tablet.png">
-      <img src="/assets/art/hero-mobile.png" alt="" width="390" height="810" fetchpriority="high" decoding="async">
-    </picture>
   </header>
 
   <main id="contenido">

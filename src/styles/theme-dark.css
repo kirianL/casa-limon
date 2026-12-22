@@ -1,5 +1,12 @@
 /* Dark theme: deep forest surfaces, light text and a brighter leaf accent. */
 
+/* Silky GPU-composited theme crossfade (zero layout reflow / hitch) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.28s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 :root[data-theme="dark"] {
   color-scheme: dark;
   --page: #07110b;

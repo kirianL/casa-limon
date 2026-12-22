@@ -1,4 +1,4 @@
-import { $ } from "./helpers.js";
+import { $, reducedMotion } from "./helpers.js";
 import { t } from "./i18n.js";
 
 const KEY = "casa-limon-theme";
@@ -9,29 +9,6 @@ export function initTheme() {
   const root = document.documentElement;
   const media = window.matchMedia("(prefers-color-scheme: dark)");
   const metas = document.querySelectorAll('meta[name="theme-color"]');
-  let suppressRaf = 0;
-
-  const clearSuppress = () => {
-    cancelAnimationFrame(suppressRaf);
-    suppressRaf = 0;
-    delete root.dataset.themeFreeze;
-  };
-
-  const withoutTransitions = (fn) => {
-    clearSuppress();
-    root.dataset.themeFreeze = "true";
-    try {
-      fn();
-      void root.offsetHeight;
-    } finally {
-      suppressRaf = requestAnimationFrame(() => {
-        suppressRaf = requestAnimationFrame(() => {
-          delete root.dataset.themeFreeze;
-          suppressRaf = 0;
-        });
-      });
-    }
-  };
 
   const setTheme = (theme, persist) => {
     root.dataset.theme = theme;
@@ -44,7 +21,7 @@ export function initTheme() {
         : t("Activar modo oscuro", "Switch to dark mode")
     );
     metas.forEach((m) => {
-      m.setAttribute("content", "#164a2b");
+      m.setAttribute("content", dark ? "#061326" : "#0F5E8E");
     });
     if (persist) {
       try {
@@ -53,22 +30,26 @@ export function initTheme() {
         /* storage can be unavailable; the theme still applies */
       }
     }
+    window.dispatchEvent(new CustomEvent("casa-limon:theme", { detail: { theme, dark } }));
   };
 
-  const apply = (theme, persist = false, { suppressTransitions = false } = {}) => {
-    if (suppressTransitions) {
-      withoutTransitions(() => setTheme(theme, persist));
+  const applySmooth = (theme, persist = false) => {
+    const canVT =
+      typeof document.startViewTransition === "function" &&
+      !reducedMotion();
+    if (canVT) {
+      document.startViewTransition(() => {
+        setTheme(theme, persist);
+      });
     } else {
       setTheme(theme, persist);
     }
   };
 
-  apply(root.dataset.theme === "dark" ? "dark" : "light");
+  setTheme(root.dataset.theme === "dark" ? "dark" : "light", false);
 
   button.addEventListener("click", () => {
-    apply(root.dataset.theme === "dark" ? "light" : "dark", true, {
-      suppressTransitions: true,
-    });
+    applySmooth(root.dataset.theme === "dark" ? "light" : "dark", true);
   });
 
   media.addEventListener("change", (event) => {
@@ -79,7 +60,7 @@ export function initTheme() {
       saved = null;
     }
     if (!saved) {
-      apply(event.matches ? "dark" : "light", false, { suppressTransitions: true });
+      applySmooth(event.matches ? "dark" : "light", false);
     }
   });
 }

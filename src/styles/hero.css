@@ -10,7 +10,7 @@
 
 .hero::before {
   content: "";
-  background: var(--ocean);
+  background: var(--hero-bg, #0F5E8E);
   z-index: -2;
   position: absolute;
   inset: 0 0 32px;
@@ -424,6 +424,7 @@
   inset: auto 0 0;
   height: clamp(240px, 24vw, 350px);
   overflow: hidden;
+  contain: layout paint;
   mask-image: linear-gradient(to bottom, transparent 0, #000 44px);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 44px);
 }
@@ -436,36 +437,27 @@
   image-rendering: pixelated;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    .hero-art {
-      animation: hero-drift linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 900px;
-    }
-
-    @keyframes hero-drift {
-      from {
-        transform: none;
-      }
-      to {
-        transform: translateY(calc(var(--water) * var(--ch) * -0.1));
-      }
-    }
-  }
-}
-
 .a-lake {
   touch-action: pan-y;
   -webkit-user-select: none;
   user-select: none;
   isolation: isolate;
+  contain: layout paint;
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: clamp(200px, 20vw, 240px);
+  height: clamp(240px, 23vw, 330px);
   overflow: hidden;
+  cursor: pointer;
+}
+
+.hero-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
 
 .a-lake:focus-visible {
@@ -473,29 +465,20 @@
   outline-offset: -4px;
 }
 
-.lake-boat {
-  pointer-events: none;
-  position: absolute;
-  width: 56px;
-  height: auto;
-  transform: translate(-50%, -50%);
-  image-rendering: pixelated;
-  filter: drop-shadow(0 1px 0 rgb(8 18 46 / 0.35));
-}
-
 .lake-hint {
   pointer-events: none;
   position: absolute;
   right: var(--page-pad);
-  bottom: 10px;
+  bottom: 14px;
   min-width: 11ch;
   justify-content: flex-end;
   align-items: center;
   gap: 6px;
-  color: var(--leaf-3);
-  font: 400 10px/1.4 var(--font-pixel);
+  padding: 4px 8px;
+  background: rgb(8 19 13 / 0.55);
+  color: var(--cream);
+  font: 500 12px/1.2 var(--font-pixel);
   letter-spacing: 0.02em;
-  text-shadow: 0 1px 0 var(--pine);
   display: flex;
 }
 
@@ -540,13 +523,14 @@
 
 @media (max-width: 767px) {
   .hero {
+    height: 100svh;
     min-height: 100svh;
-    min-height: 100dvh;
+    max-height: 100svh;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    background: var(--ocean);
-    padding-bottom: clamp(232px, 60vw, 300px);
+    background: var(--hero-bg, #0F5E8E);
+    padding-bottom: 0;
   }
 
   .hero::before {
@@ -580,7 +564,7 @@
     background: none;
     border: 0;
     padding: 0 0 calc(24px + env(safe-area-inset-bottom, 0px));
-    max-height: calc(100dvh - 88px);
+    max-height: calc(100svh - 88px);
     overflow-y: auto;
     overscroll-behavior: contain;
   }
@@ -639,23 +623,13 @@
     text-wrap: balance;
   }
 
-  .hero-art {
-    height: clamp(250px, 72vw, 380px);
-    mask-image: linear-gradient(to bottom, transparent 0, #000 52px);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 52px);
-  }
-
   .a-lake {
-    height: clamp(210px, 56vw, 290px);
-  }
-
-  .lake-boat {
-    width: 44px;
+    height: 54%;
   }
 
   .lake-hint {
-    font-size: 10px;
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    font-size: 11px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
   }
 }
 
