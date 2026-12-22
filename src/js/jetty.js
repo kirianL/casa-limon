@@ -18,6 +18,7 @@ import {
 
 const DUSK_URL = "/assets/art/jetty.png";
 const LIT_URL = "/assets/art/jetty-lit.png";
+const SCENE_URL = "/assets/art/scene/scene.json";
 const LANDMARKS_BY_ID = new Map(LANDMARKS.map((lm) => [lm.id, lm]));
 
 function hitLandmark(vx, vy) {
@@ -73,6 +74,7 @@ export function initJetty() {
     lanchaTargetX: null,
     lanchaDir: -1,
     suppressNextClick: false,
+    sceneParts: [],
     bounds: { scale: 1, offsetX: 0, offsetY: 0, maxPan: 0, ready: false },
   };
 
@@ -344,11 +346,8 @@ export function initJetty() {
       const cahSurf = Math.floor(t * 0.7) % 3;
       painter.hline(788 + cahSurf * 12, 789 + cahSurf * 12, 105, "surfHi");
 
-      // 10) Rotulo Welcome to WOLABA - Puerto Viejo: wind ripple on 3-stripe rasta flag + subtle spotlights
-      const flagCrest = Math.sin(t * 3.8) > 0;
-      painter.set(flagCrest ? 895 : 896, 58, flagCrest ? "blue4" : "rastaGreen");
-      painter.set(flagCrest ? 896 : 897, 60, flagCrest ? "sun" : "rastaGold");
-      painter.set(flagCrest ? 897 : 898, 62, flagCrest ? "coral" : "rastaRed");
+      // 10) Rotulo Welcome to WOLABA - Puerto Viejo: the rasta flag wave is a real
+      //     spritesheet part now (see partsSprite), so only the sign spotlights stay.
       if (lit) {
         const spotXs = [914, 932, 950];
         painter.set(spotXs[pulse % spotXs.length], 84, "paper");
@@ -374,6 +373,33 @@ export function initJetty() {
       const ffX = Math.round(1112 + Math.sin(t * 0.85) * 4);
       const ffY = Math.round(62 + Math.cos(t * 1.15) * 2);
       painter.set(ffX, ffY, "sun");
+    },
+  });
+
+  // Animatable parts extracted by scripts/trace-jetty.mjs into scene.json. They are
+  // purely additive: the base composite is already drawn, each part only redraws its
+  // tiny box with the current frame, so the scene looks identical until parts load.
+  const partsSprite = Sprite({
+    x: 0,
+    y: 0,
+    t: 0,
+    context,
+    update(dt) {
+      if (!reducedQuery.matches) this.t += dt;
+    },
+    render() {
+      if (!state.sceneParts.length) return;
+      const lit = state.lit;
+      for (const part of state.sceneParts) {
+        const { meta, box, sheets } = part;
+        if (meta.mode === "lit" && !lit) continue;
+        if (meta.mode === "hover" && state.hoveredId !== box.id && state.selectedId !== box.id) continue;
+        const sheet = lit && sheets.lit ? sheets.lit : sheets.dusk;
+        if (!sheet) continue;
+        const frame = reducedQuery.matches ? 0 : Math.floor(this.t * meta.fps) % meta.frames;
+        // Integer destination and source: pixel art stays crisp at every pan offset.
+        context.drawImage(sheet, frame * meta.w, 0, meta.w, meta.h, box.x, box.y, meta.w, meta.h);
+      }
     },
   });
 
@@ -434,7 +460,7 @@ export function initJetty() {
     },
   });
 
-  const sprites = [starsSprite, firefliesSprite, wavesSprite, microDetailsSprite, lanchaSprite, pelicansSprite];
+  const sprites = [partsSprite, starsSprite, firefliesSprite, wavesSprite, microDetailsSprite, lanchaSprite, pelicansSprite];
 
   const rebuildBackdrops = () => {
     if (state.duskImg) state.offBackdrop = buildWideBackdrop(state.canvasW, state.duskImg);
@@ -779,6 +805,40 @@ export function initJetty() {
 
   syncButtons();
 
+  // Parts load lazily after the base panorama: a late or failed fetch never blocks
+  // the scene, and nothing is drawn until a sheet is ready.
+  const loadSceneParts = () => {
+    fetch(SCENE_URL)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || !Array.isArray(data.landmarks)) return;
+        const jobs = [];
+        for (const lm of data.landmarks) {
+          for (const meta of lm.parts || []) {
+            // scene.json part x/y are landmark-local, so offset them by the landmark
+            // origin: the sheet is then drawn in panorama space like the backdrop.
+            const part = { meta, box: { id: lm.id, x: lm.x + meta.x, y: lm.y + meta.y }, sheets: {} };
+            for (const variant of ["dusk", "lit"]) {
+              const file = meta[variant];
+              if (!file) continue;
+              jobs.push(
+                loadImage(`/assets/art/scene/${file}`)
+                  .then((img) => { part.sheets[variant] = img; })
+                  .catch(() => {})
+              );
+            }
+            state.sceneParts.push(part);
+          }
+        }
+        return Promise.all(jobs).then(() => {
+          if (loop.isStopped) renderFrame();
+        });
+      })
+      .catch(() => {
+        /* scene parts are optional: the base panorama already renders everything */
+      });
+  };
+
   Promise.all([loadImage(DUSK_URL), loadImage(LIT_URL)])
     .then(([duskImg, litImg]) => {
       state.duskImg = duskImg;
@@ -787,6 +847,7 @@ export function initJetty() {
       rebuildBackdrops();
       renderFrame();
       scene.classList.add("has-canvas");
+      loadSceneParts();
     })
     .catch(() => {
       /* static PNG fallback remains visible cleanly */

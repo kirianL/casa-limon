@@ -1,0 +1,220 @@
+{
+  "width": 1152,
+  "height": 144,
+  "background": {
+    "dusk": "background.png",
+    "lit": "background-lit.png"
+  },
+  "landmarks": [
+    {
+      "id": "isla_uvita",
+      "x": 6,
+      "y": 78,
+      "w": 80,
+      "h": 32,
+      "dusk": "isla_uvita.png",
+      "lit": "isla_uvita-lit.png",
+      "parts": [
+        {
+          "name": "surf",
+          "x": 10,
+          "y": 23,
+          "w": 12,
+          "h": 2,
+          "frames": 3,
+          "fps": 5,
+          "mode": "always",
+          "dusk": "isla_uvita-surf.png",
+          "lit": "isla_uvita-surf-lit.png"
+        }
+      ]
+    },
+    {
+      "id": "playa_bonita",
+      "x": 92,
+      "y": 60,
+      "w": 66,
+      "h": 48,
+      "dusk": "playa_bonita.png",
+      "lit": "playa_bonita-lit.png",
+      "parts": [
+        {
+          "name": "surf",
+          "x": 0,
+          "y": 45,
+          "w": 16,
+          "h": 2,
+          "frames": 3,
+          "fps": 5,
+          "mode": "always",
+          "dusk": "playa_bonita-surf.png",
+          "lit": "playa_bonita-surf-lit.png"
+        }
+      ]
+    },
+    {
+      "id": "muelle_limon",
+      "x": 160,
+      "y": 66,
+      "w": 102,
+      "h": 42,
+      "dusk": "muelle_limon.png",
+      "lit": "muelle_limon-lit.png",
+      "parts": [
+        {
+          "name": "beacon",
+          "x": 63,
+          "y": 25,
+          "w": 23,
+          "h": 5,
+          "frames": 2,
+          "fps": 2,
+          "mode": "lit",
+          "dusk": null,
+          "lit": "muelle_limon-beacon-lit.png"
+        }
+      ]
+    },
+    {
+      "id": "parque_vargas",
+      "x": 266,
+      "y": 34,
+      "w": 118,
+      "h": 74,
+      "dusk": "parque_vargas.png",
+      "lit": "parque_vargas-lit.png",
+      "parts": []
+    },
+    {
+      "id": "edificio_correos",
+      "x": 388,
+      "y": 34,
+      "w": 94,
+      "h": 72,
+      "dusk": "edificio_correos.png",
+      "lit": "edificio_correos-lit.png",
+      "parts": []
+    },
+    {
+      "id": "black_star_line",
+      "x": 484,
+      "y": 36,
+      "w": 96,
+      "h": 70,
+      "dusk": "black_star_line.png",
+      "lit": "black_star_line-lit.png",
+      "parts": []
+    },
+    {
+      "id": "estadio_juan_goban",
+      "x": 582,
+      "y": 8,
+      "w": 92,
+      "h": 98,
+      "dusk": "estadio_juan_goban.png",
+      "lit": "estadio_juan_goban-lit.png",
+      "parts": [
+        {
+          "name": "floodlights",
+          "x": 8,
+          "y": 1,
+          "w": 71,
+          "h": 7,
+          "frames": 2,
+          "fps": 3,
+          "mode": "lit",
+          "dusk": null,
+          "lit": "estadio_juan_goban-floodlights-lit.png"
+        }
+      ]
+    },
+    {
+      "id": "pollos_cyros_roosevelt",
+      "x": 676,
+      "y": 50,
+      "w": 68,
+      "h": 56,
+      "dusk": "pollos_cyros_roosevelt.png",
+      "lit": "pollos_cyros_roosevelt-lit.png",
+      "parts": []
+    },
+    {
+      "id": "parque_nacional_cahuita",
+      "x": 746,
+      "y": 28,
+      "w": 116,
+      "h": 80,
+      "dusk": "parque_nacional_cahuita.png",
+      "lit": "parque_nacional_cahuita-lit.png",
+      "parts": []
+    },
+    {
+      "id": "rotulo_wolaba",
+      "x": 864,
+      "y": 40,
+      "w": 96,
+      "h": 66,
+      "dusk": "rotulo_wolaba.png",
+      "lit": "rotulo_wolaba-lit.png",
+      "parts": [
+        {
+          "name": "flag",
+          "x": 29,
+          "y": 16,
+          "w": 8,
+          "h": 9,
+          "frames": 4,
+          "fps": 6,
+          "mode": "always",
+          "dusk": "rotulo_wolaba-flag.png",
+          "lit": "rotulo_wolaba-flag-lit.png"
+        },
+        {
+          "name": "sign_glow",
+          "x": 46,
+          "y": 22,
+          "w": 19,
+          "h": 3,
+          "frames": 2,
+          "fps": 2,
+          "mode": "lit",
+          "dusk": null,
+          "lit": "rotulo_wolaba-sign_glow-lit.png"
+        }
+      ]
+    },
+    {
+      "id": "puerto_viejo_costa",
+      "x": 962,
+      "y": 42,
+      "w": 96,
+      "h": 82,
+      "dusk": "puerto_viejo_costa.png",
+      "lit": "puerto_viejo_costa-lit.png",
+      "parts": []
+    },
+    {
+      "id": "punta_uva_y_manzanillo",
+      "x": 1058,
+      "y": 34,
+      "w": 78,
+      "h": 74,
+      "dusk": "punta_uva_y_manzanillo.png",
+      "lit": "punta_uva_y_manzanillo-lit.png",
+      "parts": [
+        {
+          "name": "yicel_water",
+          "x": 40,
+          "y": 63,
+          "w": 21,
+          "h": 3,
+          "frames": 3,
+          "fps": 5,
+          "mode": "always",
+          "dusk": "punta_uva_y_manzanillo-yicel_water.png",
+          "lit": "punta_uva_y_manzanillo-yicel_water-lit.png"
+        }
+      ]
+    }
+  ]
+}

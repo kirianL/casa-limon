@@ -11,6 +11,7 @@
     "art": "node scripts/generate-art.mjs && node scripts/generate-extra.mjs",
     "icons": "node scripts/generate-icons.mjs",
     "pixels": "node scripts/pixelize-directory.mjs",
+    "trace": "node scripts/trace-jetty.mjs",
     "qa": "node scripts/qa.mjs"
   },
   "devDependencies": {
