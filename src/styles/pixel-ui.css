@@ -120,7 +120,8 @@
   100%   { background-position-x: 0%; }
 }
 
-#voces .a-mark.is-animated:focus-visible .a-mark-sprite {
+#voces .a-mark.is-animated:focus-visible .a-mark-sprite,
+#voces .a-mark.is-animated.is-idle-playing .a-mark-sprite {
   animation: mark-sprite-play 0.96s steps(1, end) infinite;
   transform: translateY(-2px);
 }

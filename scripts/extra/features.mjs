@@ -1,8 +1,65 @@
 ﻿// Feature card art: 6 original scenes (130x72 cells, scaled x3 = 390x216).
-import { Raster, rgb, rgba, mix, rng, clamp, smooth, bayer, SKY_RAMP, WATER_RAMP, pickRamp, savePNG } from '../pixel.mjs';
-import { C, X, paintSky, paintSea, glint, cloudBand, disc, palm, broadleaf, sail, dashes } from './common.mjs';
+import { Raster, rgb, rgba, mix, rng, clamp, smooth, bayer, pickRamp, savePNG } from '../pixel.mjs';
+import { X, glint, cloudBand, disc, palm, broadleaf, sail, dashes } from './common.mjs';
 
 const OUT = 'public/assets/art';
+
+// Caribbean blue & turquoise palette matching the live hero scene
+const C = {
+  ink: rgb('#061522'),
+  navy: rgb('#0A253A'),
+  tide: rgb('#0F3E58'),
+  sea: rgb('#145B78'),
+  blue6: rgb('#197996'),
+  blue5: rgb('#249FB0'),
+  blue4: rgb('#4BC5C9'),
+  blue3: rgb('#8CE2E4'),
+  blue2: rgb('#CCF3F5'),
+  mist: rgb('#EBF8F9'),
+  paper: rgb('#FEFEFE'),
+  cream: rgb('#FFF6DE'),
+  sun: rgb('#FFE6A0'),
+  coral: rgb('#F06B4D'),
+  coralDark: rgb('#C94A36'),
+  mango: rgb('#F3AE4B'),
+  green: rgb('#2F6B3A'),
+  greenDark: rgb('#1B4426'),
+  teal: rgb('#35C9C8'),
+  wood: rgb('#5C4A46'),
+};
+
+const CARIB_SKY_RAMP = [
+  '#081E33', '#0B2B47', '#0F3B5E', '#134D75', '#18618C', '#1F76A3',
+  '#2C8EBA', '#42A7CE', '#62BFDE', '#88D4EA', '#B4E6F2', '#DCF4F9', '#FFF6DE',
+];
+const CARIB_WATER_RAMP = [
+  '#062133', '#082E45', '#0B3E59', '#0F526E', '#136A85', '#18849C',
+  '#1F9EB0', '#2CB6BE', '#43C9C9', '#67DAD4', '#94E8DF', '#C9F6F0',
+];
+
+function paintSky(r, yMax, { top = 0.2, bottom = 0.62, exp = 1.15, glow = null, dither = 0.85 } = {}) {
+  for (let y = 0; y < yMax; y++) for (let x = 0; x < r.w; x++) {
+    let t = top + (bottom - top) * Math.pow(y / Math.max(1, yMax - 1), exp);
+    if (glow) {
+      const dx = (x - glow.x) / glow.rx, dy = (y - glow.y) / glow.ry;
+      t += (glow.amt ?? 0.4) * Math.exp(-(dx * dx + dy * dy));
+    }
+    r.set(x, y, pickRamp(CARIB_SKY_RAMP, clamp(t), x, y, dither));
+  }
+}
+
+function paintSea(r, y0, { top = 0.44, bottom = 0.22, glow = null, dither = 0.85 } = {}) {
+  const H = r.h;
+  for (let y = y0; y < H; y++) for (let x = 0; x < r.w; x++) {
+    const d = (y - y0) / Math.max(1, H - y0);
+    let t = top - (top - bottom) * Math.pow(d, 1.15) + 0.16 * Math.exp(-(y - y0) / 3);
+    if (glow) {
+      const dx = (x - glow.x) / glow.rx;
+      t += (glow.amt ?? 0.32) * Math.exp(-(dx * dx)) * Math.exp(-d * 1.5);
+    }
+    r.set(x, y, pickRamp(CARIB_WATER_RAMP, clamp(t), x, y, dither));
+  }
+}
 
 /* ---------------- Feature 1: puerto y faro ---------------- */
 function container(r, x, y, wd, c) {

@@ -10,7 +10,6 @@ const walk = (dir) => readdirSync(join(root, dir)).flatMap((name) => {
 });
 
 const art = [
-  "hero-desktop.png", "hero-tablet.png", "hero-mobile.png",
   "feature-1a.png", "feature-1b.png", "feature-2a.png", "feature-2b.png", "feature-3a.png", "feature-3b.png",
   "demo-1.png", "demo-2.png", "demo-3.png",
   "fleet-0.png", "fleet-1.png", "fleet-2.png", "fleet-3.png",
@@ -20,7 +19,6 @@ const art = [
   ...Array.from({ length: 8 }, (_, i) => `mark-${String(i + 1).padStart(2, "0")}-sheet.png`),
   "logo-light.png", "logo-dark.png", "seal.png",
   "logo-muni-limon.png", "logo-wolaba.png", "logo-muni-talamanca.png",
-  "lake-1.png", "lake-2.png", "lake-3.png",
 ];
 const fonts = [
   "bricolage-grotesque-latin.woff2", "instrument-sans-latin.woff2",

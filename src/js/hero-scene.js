@@ -239,10 +239,11 @@ export function initHeroScene() {
     bgCtx.imageSmoothingEnabled = false;
     const { horizonY, sunX, sunY, sunR } = layout;
 
-    // 1. Dithered Caribbean sky gradient
+    // 1. Dithered Caribbean sky gradient (with smooth top feather into --hero-bg)
     const skyStops = C.sky;
     for (let y = 0; y < horizonY; y++) {
-      const u = Math.pow(y / Math.max(1, horizonY - 1), 1.35);
+      const feather = y < 10 ? y / 10 : 1;
+      const u = Math.pow(y / Math.max(1, horizonY - 1), 1.35) * feather;
       const scaled = u * (skyStops.length - 1);
       const i = Math.min(skyStops.length - 2, Math.floor(scaled));
       const frac = scaled - i;
@@ -303,33 +304,46 @@ export function initHeroScene() {
     }
 
     // 3b. Unified-grid pixel-art APM Terminals Moín crane & cargo ship on far left bay
+    // (The coral shipping container animates smoothly up & down in the dynamic pass!)
     if (W >= 180) {
       const gx = Math.round(W * 0.14);
       const gy = horizonY;
-      bp(gx, gy - 11, "#2E8BC0", 1, 11);
-      bp(gx + 3, gy - 11, "#2E8BC0", 1, 11);
-      bp(gx - 2, gy - 10, "#F4F8FA", 10, 1);
-      bp(gx + 1, gy - 14, "#6BC4F0", 2, 4);
-      bp(gx + 6, gy - 8, SHARED.coral, 3, 2);
-      bp(gx - 3, gy - 2, "#1A5276", 14, 2);
-      bp(gx - 2, gy - 4, SHARED.coral, 3, 2);
-      bp(gx + 2, gy - 4, "#F3AE4B", 3, 2);
-      bp(gx + 6, gy - 5, "#F4F8FA", 3, 3);
+      bp(gx, gy - 13, "#2E8BC0", 1, 13);
+      bp(gx + 4, gy - 13, "#2E8BC0", 1, 13);
+      bp(gx + 1, gy - 8, "#E9F5EE", 3, 1);
+      bp(gx - 3, gy - 12, "#F4F8FA", 13, 1);
+      bp(gx - 3, gy - 11, "#2E8BC0", 13, 1);
+      bp(gx + 1, gy - 16, "#6BC4F0", 2, 4);
+      bp(gx - 4, gy - 2, "#1A5276", 16, 2);
+      bp(gx - 3, gy - 4, SHARED.coral, 3, 2);
+      bp(gx + 1, gy - 4, "#F3AE4B", 3, 2);
+      bp(gx + 7, gy - 5, "#F4F8FA", 3, 3);
     }
 
-    // 3c. Unified-grid pixel-art GREEN Black Star Line building on right headland
-    const bsX = Math.round(W * 0.78);
-    const bsY = horizonY - 10;
-    for (const sx of [0, 6, 12, 18]) bp(bsX + sx, bsY + 8, SHARED.woodDk, 1, 3);
-    bp(bsX - 1, bsY, "#2E8B57", 21, 9);
-    bp(bsX + 15, bsY, "#1F633D", 5, 9);
-    bp(bsX - 2, bsY + 4, "#E9F5EE", 23, 1);
-    bp(bsX - 2, bsY + 8, "#164A2B", 23, 1);
-    bp(bsX - 3, bsY - 1, "#7F938D", 25, 1);
-    bp(bsX - 2, bsY - 2, "#A8BBB5", 23, 1);
-    bp(bsX, bsY - 3, "#6D827B", 19, 1);
-    bp(bsX + 6, bsY - 4, "#2E8B57", 7, 1);
-    bp(bsX + 8, bsY - 5, "#A8BBB5", 3, 1);
+    // 3c. Unified-grid pixel-art GREEN Black Star Line building (~25% bigger + outer stairs!)
+    const bsX = Math.round(W * 0.77);
+    const bsY = horizonY - 13;
+    // Wooden stilts foundation anchored to the headland
+    for (const sx of [0, 6, 12, 18, 24]) bp(bsX + sx, bsY + 11, SHARED.woodDk, 1, 3);
+    // Iconic heritage emerald-green two-story wooden facade
+    bp(bsX - 1, bsY, "#2E8B57", 27, 11);
+    bp(bsX + 20, bsY, "#1F633D", 6, 11);
+    // White Victorian double veranda railings & vertical posts
+    bp(bsX - 2, bsY + 5, "#E9F5EE", 29, 1);
+    bp(bsX - 2, bsY + 10, "#164A2B", 29, 1);
+    for (const px of [0, 8, 16, 24]) bp(bsX + px, bsY, "#D5E8DC", 1, 10);
+    // External wooden staircase on the right side
+    for (let st = 0; st < 6; st++) {
+      bp(bsX + 26 + st, bsY + 5 + st, "#7D5B45", 2, 1);
+      bp(bsX + 26 + st, bsY + 6 + st, SHARED.woodDk, 1, 1);
+    }
+    // Corrugated silver-grey zinc gabled roof + central crest
+    bp(bsX - 3, bsY - 1, "#7F938D", 31, 1);
+    bp(bsX - 2, bsY - 2, "#A8BBB5", 29, 1);
+    bp(bsX, bsY - 3, "#6D827B", 25, 1);
+    bp(bsX + 8, bsY - 4, "#2E8B57", 9, 1);
+    bp(bsX + 10, bsY - 5, "#A8BBB5", 5, 1);
+    bp(bsX + 12, bsY - 6, "#E9F5EE", 1, 1);
 
     // 4. Vivid turquoise Caribbean Sea base & horizon highlight
     const seaH = Math.max(1, H - horizonY);
@@ -465,29 +479,41 @@ export function initHeroScene() {
       p(x, botY + foamOffset, foamOffset > 0 ? C.foamW : C.foam);
     }
 
-    // Unified-grid pixel-art YELLOW octagonal Quiosco del Parque Vargas on waterfront
-    const kx = Math.max(10, Math.round(beachEnd * 0.28));
-    const ky = waterLine - 15;
-    p(kx - 2, ky + 9, "#E5E7E3", 20, 2);
-    p(kx - 1, ky + 8, "#C6CBC4", 18, 1);
-    p(kx + 1, ky + 3, lightsOn ? SHARED.winWarm : "#2F584A", 14, 5);
-    if (lightsOn) p(kx + 5, ky + 4, SHARED.winGlow, 6, 3);
-    for (const cx of [kx, kx + 5, kx + 10, kx + 15]) p(cx, ky + 2, "#F4C542", 1, 6);
-    p(kx - 1, ky + 7, "#F4F8FA", 18, 1);
-    p(kx - 2, ky + 1, "#F4C542", 20, 2);
-    p(kx - 1, ky + 1, "#FFE48A", 18, 1);
-    p(kx, ky, "#D9A426", 16, 1);
-    p(kx + 2, ky - 1, "#F4C542", 12, 1);
-    p(kx + 4, ky - 2, "#FFE48A", 8, 1);
-    p(kx + 7, ky - 3, "#F4C542", 2, 1);
+    // Unified-grid pixel-art YELLOW octagonal Quiosco del Parque Vargas (~25% bigger + steps & bench!)
+    const kx = Math.max(10, Math.round(beachEnd * 0.25));
+    const ky = waterLine - 18;
+    // Stepped white concrete octagonal platform + front stairs
+    p(kx - 2, ky + 12, "#E5E7E3", 24, 2);
+    p(kx - 1, ky + 11, "#C6CBC4", 22, 1);
+    p(kx + 7, ky + 13, "#FFFFFF", 6, 1);
+    // Open neoclassical arched interior + warm glow at night
+    p(kx + 1, ky + 4, lightsOn ? SHARED.winWarm : "#2F584A", 18, 6);
+    if (lightsOn) p(kx + 6, ky + 5, SHARED.winGlow, 8, 4);
+    // Iconic tropical yellow corner columns & white balustrade
+    for (const cx of [kx, kx + 6, kx + 12, kx + 18]) p(cx, ky + 3, "#F4C542", 1, 7);
+    p(kx - 1, ky + 9, "#F4F8FA", 22, 2);
+    p(kx + 7, ky + 9, "#2F584A", 6, 2);
+    // Neoclassical yellow entablature frieze & stepped dome roof
+    p(kx - 3, ky + 2, "#F4C542", 26, 2);
+    p(kx - 2, ky + 2, "#FFE48A", 24, 1);
+    p(kx - 1, ky + 1, "#D9A426", 22, 1);
+    p(kx + 1, ky, "#F4C542", 18, 1);
+    p(kx + 3, ky - 1, "#FFE48A", 14, 1);
+    p(kx + 6, ky - 2, "#F4C542", 8, 1);
+    p(kx + 9, ky - 3, "#FFE48A", 2, 2);
+    // Little wooden park bench beside the kiosk
+    p(kx + 24, waterLine - 5, SHARED.woodMid, 6, 1);
+    p(kx + 24, waterLine - 6, SHARED.woodLit, 6, 1);
+    p(kx + 24, waterLine - 4, SHARED.woodDk, 1, 2);
+    p(kx + 29, waterLine - 4, SHARED.woodDk, 1, 2);
     if (lightsOn) {
-      const rx = kx + 4 + Math.round(Math.sin(sec * 2.4) * 1);
-      p(rx, waterLine + 5, SHARED.winWarm, 5, 1);
+      const rx = kx + 6 + Math.round(Math.sin(sec * 2.4) * 1);
+      p(rx, waterLine + 5, SHARED.winWarm, 6, 1);
       p(rx + 2, waterLine + 7, SHARED.winGlow, 3, 1);
     }
 
-    drawPalm(kx - 5, waterLine - 4, 21, -4, sec, 0.2);
-    drawPalm(kx + 21, waterLine - 3, 18, 5, sec, 1.8);
+    drawPalm(kx - 6, waterLine - 4, 22, -4, sec, 0.2);
+    drawPalm(kx + 27, waterLine - 3, 19, 5, sec, 1.8);
 
     const pierStart = Math.round(W * 0.72);
     const pierY = waterLine + 4;
@@ -509,17 +535,22 @@ export function initHeroScene() {
       p(lx - 1 + Math.round(Math.cos(sec * 2.0) * 1.1), pierY + 15, SHARED.winWarm, 2, 1);
     }
 
-    // Warm glowing windows on the GREEN Black Star Line building
-    const bsX = Math.round(W * 0.78);
-    const bsY = horizonY - 10;
+    // Warm glowing windows on the enlarged GREEN Black Star Line building
+    const bsX = Math.round(W * 0.77);
+    const bsY = horizonY - 13;
     const bsWin = lightsOn ? SHARED.winGlow : "#0D2F1D";
-    for (const wx of [2, 7, 12]) {
-      p(bsX + wx, bsY + 1, bsWin, 2, 2);
-      p(bsX + wx, bsY + 5, bsWin, 2, 2);
+    for (const wx of [3, 11, 19]) {
+      p(bsX + wx, bsY + 1, bsWin, 2, 3);
+      p(bsX + wx, bsY + 6, bsWin, 2, 3);
     }
+    // Animated hoisting coral shipping container on APM Terminals Moín crane!
     if (W >= 180) {
       const gx = Math.round(W * 0.14);
-      if (Math.sin(sec * 3.0) > 0) p(gx + 1, horizonY - 15, SHARED.coral);
+      const lift = Math.round((Math.sin(sec * 1.1) * 0.5 + 0.5) * 4);
+      p(gx + 7, horizonY - 11, "#E5E7E3", 1, 2 + lift);
+      p(gx + 6, horizonY - 9 + lift, SHARED.coral, 3, 2);
+      p(gx + 6, horizonY - 9 + lift, "#FF9D7D", 3, 1);
+      if (Math.sin(sec * 3.0) > 0) p(gx + 1, horizonY - 17, SHARED.coral);
     }
 
     drawPalm(W - 8, waterLine + 1, 22, -6, sec, 3.1);
@@ -635,10 +666,11 @@ export function initHeroScene() {
     if (!document.hidden && inView) startLoop();
   });
 
-  // Sync smoothly via custom theme event (runs inside startViewTransition callback!)
+  // Sync smoothly via custom theme event (respects real Costa Rica hour when returning to light!)
   window.addEventListener("casa-limon:theme", (event) => {
     const isDark = Boolean(event.detail?.dark);
-    const targetMode = isDark ? "night" : "day";
+    const realMode = modeForHour(getCostaRicaHour());
+    const targetMode = isDark ? "night" : (realMode === "sunset" ? "sunset" : "day");
     if (mode !== targetMode) applyMode(targetMode);
   });
 
