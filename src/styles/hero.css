@@ -52,9 +52,66 @@
   text-decoration: none;
 }
 
-.logo img {
+.logo img,
+.logo .cl-logo {
   width: auto;
-  height: 48px;
+  height: 44px;
+  display: block;
+}
+
+.cl-logo {
+  transition: transform 0.18s ease;
+}
+
+.logo:hover .cl-logo,
+.foot-top:hover .cl-logo {
+  transform: translateY(-2px);
+}
+
+.cl-sun {
+  animation: cl-sun-pulse 2.6s steps(2, end) infinite;
+}
+
+.cl-ray {
+  animation: cl-ray-twinkle 1.8s steps(2, end) infinite;
+}
+
+.cl-ray-b {
+  animation-delay: -0.9s;
+}
+
+.cl-win {
+  animation: cl-win-glow 3.4s steps(2, end) infinite;
+}
+
+.cl-win-b {
+  animation-delay: -1.7s;
+}
+
+@keyframes cl-sun-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.78; }
+}
+
+@keyframes cl-ray-twinkle {
+  0%, 100% { opacity: 0; }
+  50%      { opacity: 1; }
+}
+
+@keyframes cl-win-glow {
+  0%, 100% { fill: #ffe6a0; }
+  50%      { fill: #164a2b; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-sun,
+  .cl-ray,
+  .cl-win {
+    animation: none;
+  }
+  .cl-ray {
+    opacity: 0;
+  }
 }
 
 .menu {
@@ -94,14 +151,14 @@
   min-width: 44px;
   min-height: 44px;
   padding: 0 8px;
-  border: 1px solid rgba(254, 254, 254, 0.35);
-  font: 400 11px/1 var(--font-pixel);
+  border: 0;
+  background: none;
+  font: 600 12px/1 var(--font-pixel);
   letter-spacing: 0.06em;
   text-decoration: none;
   transition:
     color var(--fast),
-    background-color var(--fast),
-    border-color var(--fast),
+    opacity var(--fast),
     transform var(--duration-quick) var(--ease-out);
 }
 
@@ -522,10 +579,12 @@
 }
 
 @media (max-width: 767px) {
+  /* 100lvh extends cleanly behind iOS Safari's translucent floating bottom bar
+     so #features never peeks through on entry, and never jumps on scroll. */
   .hero {
-    height: 100svh;
     min-height: 100svh;
-    max-height: 100svh;
+    min-height: 100lvh;
+    height: 100lvh;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -722,8 +781,7 @@
   }
 
   .lang-switch:hover {
-    background: var(--tide);
-    border-color: var(--wash);
+    opacity: 0.78;
     color: var(--wash);
     text-decoration: none;
   }

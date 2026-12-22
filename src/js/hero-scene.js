@@ -188,12 +188,20 @@ export function initHeroScene() {
   let C = PALETTES[mode];
   let lightsOn = C.lightsDefault;
 
+  const syncTopChrome = (hex) => {
+    hero.style.setProperty("--hero-bg", hex);
+    document.documentElement.style.setProperty("--hero-bg", hex);
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+      m.setAttribute("content", hex);
+    });
+  };
+
   const applyMode = (nextMode, syncLights = true) => {
     if (!PALETTES[nextMode]) return;
     mode = nextMode;
     C = PALETTES[mode];
     if (syncLights) lightsOn = C.lightsDefault;
-    hero.style.setProperty("--hero-bg", C.topBg);
+    syncTopChrome(C.topBg);
     host.dataset.sky = mode;
     host.dataset.lit = String(lightsOn);
     bgDirty = true;
@@ -675,7 +683,7 @@ export function initHeroScene() {
   });
 
   resize();
-  hero.style.setProperty("--hero-bg", C.topBg);
+  syncTopChrome(C.topBg);
   host.dataset.sky = mode;
   host.dataset.lit = String(lightsOn);
   render(performance.now());
