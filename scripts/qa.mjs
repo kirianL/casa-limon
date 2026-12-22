@@ -17,6 +17,7 @@ const art = [
   "jetty.png", "jetty-lit.png",
   ...Array.from({ length: 13 }, (_, i) => `racer-${String(i + 1).padStart(2, "0")}.png`),
   ...Array.from({ length: 8 }, (_, i) => `mark-${String(i + 1).padStart(2, "0")}.png`),
+  ...Array.from({ length: 8 }, (_, i) => `mark-${String(i + 1).padStart(2, "0")}-sheet.png`),
   "logo-light.png", "logo-dark.png", "seal.png",
   "logo-muni-limon.png", "logo-wolaba.png", "logo-muni-talamanca.png",
   "lake-1.png", "lake-2.png", "lake-3.png",
@@ -25,6 +26,7 @@ const fonts = [
   "bricolage-grotesque-latin.woff2", "instrument-sans-latin.woff2",
   "ibm-plex-mono-400.woff2", "ibm-plex-mono-500.woff2",
   "silkscreen-latin-400-normal.woff2", "silkscreen-latin-700-normal.woff2",
+  "pixelify-sans-latin.woff2", "pixelify-sans-latin-ext.woff2",
 ];
 
 for (const file of art) if (!existsSync(join(root, "public/assets/art", file))) problems.push(`missing art: ${file}`);

@@ -33,7 +33,7 @@ const DIALOGS = isEn
         <li>Bricolage Grotesque, SIL Open Font License 1.1.</li>
         <li>Instrument Sans, SIL Open Font License 1.1.</li>
         <li>IBM Plex Mono, SIL Open Font License 1.1.</li>
-        <li>Silkscreen, SIL Open Font License 1.1.</li>
+        <li>Pixelify Sans, SIL Open Font License 1.1.</li>
       </ul>
       <p>Full font licenses live inside <code>docs/licenses/</code> in the repository.</p>
       <h3>Art and cartography</h3>
@@ -117,7 +117,7 @@ const DIALOGS = isEn
         <li>Bricolage Grotesque, SIL Open Font License 1.1.</li>
         <li>Instrument Sans, SIL Open Font License 1.1.</li>
         <li>IBM Plex Mono, SIL Open Font License 1.1.</li>
-        <li>Silkscreen, SIL Open Font License 1.1.</li>
+        <li>Pixelify Sans, SIL Open Font License 1.1.</li>
       </ul>
       <p>Las licencias completas viven en <code>docs/licenses/</code> dentro del proyecto.</p>
       <h3>Arte y cartografía</h3>

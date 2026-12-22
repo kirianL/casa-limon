@@ -15,6 +15,7 @@ import { initPricing } from "./js/pricing.js";
 import { initDialogs } from "./js/dialogs.js";
 import { initNotebook } from "./js/notebook.js";
 import { initJetty } from "./js/jetty.js";
+import { initMarks } from "./js/marks.js";
 import { initClock } from "./js/clock.js";
 import { initImages } from "./js/images.js";
 import { initSmoothScroll } from "./js/scroll.js";
@@ -55,6 +56,7 @@ notebook = initNotebook({
 });
 notebook.syncButtons(document);
 initJetty();
+initMarks();
 initClock();
 initMotionIdle();
 initPwa();

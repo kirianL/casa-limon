@@ -10,12 +10,13 @@
   letter-spacing: 0;
 }
 
-/* Threshold the composited layer: alpha becomes 0 or 1, so every glyph, icon
-   and lit pixel lands on whole pixels. */
+/* Pixelify Sans renders on crisp native pixel strokes; the old Silkscreen
+   alpha-threshold filter (#px-edges) thins out its stems on white backgrounds
+   and breaks glyph legibility, so keep only crisp pixelated rendering on art. */
 #voces .wrap,
 #instalar .a-cta-grid,
 .a-foot > .wrap {
-  filter: url(#px-edges);
+  filter: none;
 }
 
 #voces :is(p, span, button, figcaption),
@@ -40,22 +41,23 @@
   font-family: var(--font-pixel);
   font-size: 32px;
   line-height: 40px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0;
   text-wrap: balance;
 }
 
 #voces .a-quote-name {
-  font-size: 16px;
+  font-size: 17px;
   line-height: 22px;
-  font-weight: 400;
+  font-weight: 600;
 }
 
 #voces .a-quote-site,
 #voces .a-mark {
   font-size: 16px;
+  font-weight: 500;
   text-decoration: none;
-  box-shadow: inset 0 -2px 0 currentColor;
+  box-shadow: inset 0 -1px 0 currentColor;
   padding-bottom: 2px;
 }
 
@@ -69,8 +71,62 @@
   text-align: center;
 }
 
-#voces .a-mark span {
+#voces .a-mark span:not(.a-mark-sprite) {
   padding-bottom: 4px;
+}
+
+/* Crisp 4-frame animated pixel sprite sheets on hover/focus.
+   Sizes match .a-mark img across container breakpoints. */
+#voces .a-mark.is-animated img {
+  display: none;
+}
+
+#voces .a-mark-sprite {
+  display: block;
+  width: 64px;
+  height: 64px;
+  background-image: var(--mark-sheet);
+  background-repeat: no-repeat;
+  background-size: 800% 100%;
+  background-position: 0% 0%;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+  transition: transform 0.16s ease;
+}
+
+@container customers (min-width: 320px) {
+  #voces .a-mark-sprite {
+    width: calc(var(--cw) * 10);
+    height: calc(var(--cw) * 10);
+  }
+}
+
+@container customers (min-width: 390px) {
+  #voces .a-mark-sprite {
+    width: calc(var(--cw) * 12);
+    height: calc(var(--cw) * 12);
+  }
+}
+
+@keyframes mark-sprite-play {
+  0%     { background-position-x: 0%; }
+  12.5%  { background-position-x: 14.2857%; }
+  25%    { background-position-x: 28.5714%; }
+  37.5%  { background-position-x: 42.8571%; }
+  50%    { background-position-x: 57.1429%; }
+  62.5%  { background-position-x: 71.4286%; }
+  75%    { background-position-x: 85.7143%; }
+  87.5%  { background-position-x: 100%; }
+  100%   { background-position-x: 0%; }
+}
+
+#voces .a-mark.is-animated:focus-visible .a-mark-sprite {
+  animation: mark-sprite-play 0.96s steps(1, end) infinite;
+  transform: translateY(-2px);
+}
+
+#voces .a-mark.is-animated:active .a-mark-sprite {
+  transform: translateY(0);
 }
 
 /* CTA copy ------------------------------------------------------------ */
@@ -238,26 +294,27 @@
 
 .a-foot .foot-top {
   font-family: var(--font-pixel);
-  font-weight: 400;
-  font-size: 24px;
+  font-weight: 700;
+  font-size: 26px;
   line-height: 1;
   letter-spacing: 0;
   gap: 12px;
 }
 
 .a-foot .a-foot-h {
-  font-size: 16px;
-  font-weight: 400;
-  letter-spacing: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   color: var(--deep);
 }
 
 .a-foot a.t-rev,
 .a-foot button.t-rev {
-  font-size: 16px;
+  font-size: 17px;
+  font-weight: 500;
   line-height: 24px;
   text-decoration: none;
-  box-shadow: inset 0 -2px 0 currentColor;
+  box-shadow: inset 0 -1px 0 currentColor;
   padding-bottom: 2px;
   min-height: 28px;
   white-space: normal;
@@ -265,12 +322,10 @@
   text-align: left;
 }
 
-/* The bitmap face runs wider than the smooth one, so the columns are weighted
-   for the longest single word each one has to hold ("Accesibilidad"). */
 @media (min-width: 768px) {
   .a-foot .a-foot-cols {
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr) minmax(0, 1.4fr);
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1.35fr);
+    gap: 20px;
   }
 }
 
@@ -349,6 +404,12 @@
   #instalar .btn {
     transition: none;
   }
+
+  #voces .a-mark.is-animated:hover .a-mark-sprite,
+  #voces .a-mark.is-animated:focus-visible .a-mark-sprite {
+    animation: none;
+    transform: none;
+  }
 }
 
 /* Hover is a heavier rule, never a soft glow. */
@@ -360,6 +421,11 @@
   .a-foot button.t-rev:hover {
     color: inherit;
     box-shadow: inset 0 -4px 0 currentColor;
+  }
+
+  #voces .a-mark.is-animated:hover .a-mark-sprite {
+    animation: mark-sprite-play 0.96s steps(1, end) infinite;
+    transform: translateY(-2px);
   }
 
   #voces .a-quote-site:hover,
