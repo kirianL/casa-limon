@@ -579,12 +579,12 @@
 }
 
 @media (max-width: 767px) {
-  /* 100lvh extends cleanly behind iOS Safari's translucent floating bottom bar
-     so #features never peeks through on entry, and never jumps on scroll. */
+  /* Extend behind both the notch and iOS 26 Safari's translucent floating bottom bar
+     so no green strip appears at top and #features never peeks through on entry. */
   .hero {
     min-height: 100svh;
-    min-height: 100lvh;
-    height: 100lvh;
+    min-height: calc(100lvh + env(safe-area-inset-bottom, 0px));
+    height: calc(100lvh + env(safe-area-inset-bottom, 0px));
     display: flex;
     flex-direction: column;
     justify-content: flex-start;

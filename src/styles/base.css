@@ -12,7 +12,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
-  background: var(--ocean);
+  background: var(--hero-bg, #0f5e8e);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -41,7 +41,7 @@ html.lenis body {
 body {
   margin: 0;
   font: 400 var(--text-body)/1.4 var(--font-text);
-  background: var(--ocean);
+  background: var(--hero-bg, #0f5e8e);
   color: var(--deep);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
