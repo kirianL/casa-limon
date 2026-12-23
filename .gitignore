@@ -5,5 +5,6 @@ _research/
 qa-final/
 .DS_Store
 *.log
+.blood/
 
 .vercel

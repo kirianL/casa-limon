@@ -1,0 +1,5 @@
+Package {
+    name: "casa_limon_kernels"
+    version: "0.1.0"
+    ffi: Ffi { symbols: ["cl_palette_lock", "cl_halo_pass", "cl_metrics", "cl_cutout", "cl_orphans_in", "cl_island_pass"] }
+}

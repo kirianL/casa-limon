@@ -1,0 +1,411 @@
+namespace casa_limon_kernels
+
+// Pixel kernels shared with scripts/trace-jetty.mjs.
+//
+// Colors are packed 0xRRGGBB u32 values, exactly like the JS pipeline. Every
+// function here must produce bit-identical results to its JS counterpart: the
+// trace pipeline is checked by comparing md5 hashes of its PNG outputs.
+
+const W_R: f64 = 0.299
+const W_G: f64 = 0.587
+const W_B: f64 = 0.114
+
+fn r_of(k: u32) -> f64 { ((k >> 16) & 255).to_f64() }
+fn g_of(k: u32) -> f64 { ((k >> 8) & 255).to_f64() }
+fn b_of(k: u32) -> f64 { (k & 255).to_f64() }
+
+// Same expression order as `dist` in trace-jetty.mjs, so the f64 result matches.
+fn dist(a: u32, b: u32) -> f64 {
+    let dr = r_of(a) - r_of(b)
+    let dg = g_of(a) - g_of(b)
+    let db = b_of(a) - b_of(b)
+    std.f64.sqrt(dr * dr * W_R + dg * dg * W_G + db * db * W_B)
+}
+
+fn same(a: u32, b: u32) -> bool { a == b }
+
+fn is_sky(k: u32) -> bool { k == 0x164A2B }
+
+fn is_sea(k: u32) -> bool {
+    let r = (k >> 16) & 255
+    let g = (k >> 8) & 255
+    let b = k & 255
+    (r == 60 && g == 136 && b == 114) ||
+        (r == 40 && g == 108 && b == 91) ||
+        (r == 26 && g == 83 && b == 70) ||
+        (r == 19 && g == 66 && b == 52) ||
+        (r == 16 && g == 58 && b == 34) ||
+        (r == 10 && g == 40 && b == 23)
+}
+
+fn nearest_palette(k: u32, pal: [u32]) -> u32 {
+    let best = pal[0]
+    let bd = dist(k, best)
+    let i: u64 = 1
+    while (i < pal.len()) {
+        let p = pal[i]
+        let d = dist(k, p)
+        if (d < bd) { bd = d; best = p }
+        i += 1
+    }
+    best
+}
+
+// 1) palette lock: snap every pixel to its nearest palette color, in place.
+// Matches the `for (let i...) set(i, nearestPalette(unpack(out[i])))` loop.
+@export("cl_palette_lock")
+pub fn palette_lock(mut px: [u32], pal: [u32]) {
+    for i in 0..px.len() {
+        px[i] = nearest_palette(px[i], pal)
+    }
+}
+
+// 3) halo snap, one pass: edge pixels that are a blend of their two dominant
+// neighbors snap to the nearer one. Writes the snapped colors back into `px`
+// and returns how many pixels changed (the JS stops when it is zero).
+//
+// The JS builds `snap` as a copy, decides every pixel from that copy, and only
+// then applies it; a local copy keeps the same order and the same result.
+@export("cl_halo_pass")
+pub fn halo_pass(mut px: [u32], w: u32, h: u32) -> u32 {
+    let ww = w.to_u64()
+    let hh = h.to_u64()
+    if (ww < 2 || hh < 2) { return 0 }
+    let snap = Vec.with_capacity<u32>(px.len())
+    for v in px { snap.push(v) }
+
+    let changed: u32 = 0
+    let y: u64 = 1
+    while (y < hh - 1) {
+        let x: u64 = 1
+        while (x < ww - 1) {
+            let i = y * ww + x
+            let c = snap[i]
+            if (!is_sky(c)) {
+                // Count the 8 neighbors in N8 order, keeping first-seen order.
+                let keys: [u32; 8] = [0, 0, 0, 0, 0, 0, 0, 0]
+                let cnts: [u32; 8] = [0, 0, 0, 0, 0, 0, 0, 0]
+                let used: u64 = 0
+                let n: u64 = 0
+                while (n < 9) {
+                    if (n != 4) {
+                        let ni = i + (n / 3) * ww + (n % 3) - ww - 1
+                        let key = snap[ni]
+                        let slot: u64 = 0
+                        let found = false
+                        while (slot < used) {
+                            if (keys[slot] == key) { cnts[slot] += 1; found = true; break }
+                            slot += 1
+                        }
+                        if (!found) { keys[used] = key; cnts[used] = 1; used += 1 }
+                    }
+                    n += 1
+                }
+                // Stable top two: first entry with the max, then the max of the rest.
+                let t1: u64 = 0
+                let k: u64 = 1
+                while (k < used) {
+                    if (cnts[k] > cnts[t1]) { t1 = k }
+                    k += 1
+                }
+                let t2: u64 = 0
+                let have2 = false
+                k = 0
+                while (k < used) {
+                    if (k != t1 && (!have2 || cnts[k] > cnts[t2])) { t2 = k; have2 = true }
+                    k += 1
+                }
+                if (used >= 2 && cnts[t1] >= 2 && cnts[t2] >= 2) {
+                    let a = keys[t1]
+                    let b = keys[t2]
+                    if (!same(c, a) && !same(c, b)) {
+                        let abr = r_of(b) - r_of(a)
+                        let abg = g_of(b) - g_of(a)
+                        let abb = b_of(b) - b_of(a)
+                        let acr = r_of(c) - r_of(a)
+                        let acg = g_of(c) - g_of(a)
+                        let acb = b_of(c) - b_of(a)
+                        let len2 = abr * abr + abg * abg + abb * abb
+                        if (len2 != 0.0) {
+                            let t = (acr * abr + acg * abg + acb * abb) / len2
+                            if (t > 0.12 && t < 0.88) {
+                                let pr = r_of(a) + abr * t
+                                let pg = g_of(a) + abg * t
+                                let pb = b_of(a) + abb * t
+                                let dr = r_of(c) - pr
+                                let dg = g_of(c) - pg
+                                let db = b_of(c) - pb
+                                let residual = std.f64.sqrt(dr * dr * W_R + dg * dg * W_G + db * db * W_B)
+                                if (residual <= 8.0) {
+                                    let dst = if (t < 0.5) { a } else { b }
+                                    if (!(is_sea(c) && !is_sea(dst)) && !(is_sky(dst) && !is_sky(a) && !is_sky(b))) {
+                                        if (px[i] != dst) { px[i] = dst; changed += 1 }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            x += 1
+        }
+        y += 1
+    }
+    changed
+}
+
+// Metrics: distinct colors, isolated pixels, 1-2 px speckles and the
+// changed/visible counts. `res` receives [colors, orphans, speckles,
+// changed, visible], matching the JS `metrics()` return.
+@export("cl_metrics")
+pub fn metrics(px: [u32], orig: [u32], alpha: [u8], w: u32, h: u32, mut res: [u32]) {
+    let ww = w.to_u64()
+    let hh = h.to_u64()
+    let n = ww * hh
+
+    let colors = Map.new<u32, ()>()
+    let i: u64 = 0
+    while (i < n) {
+        colors.insert(px[i], ())
+        i += 1
+    }
+
+    // Speckles: pixels inside components of size <= 2 (8-connected, same color).
+    let seen = Vec.with_capacity<u8>(n)
+    for _ in 0..n { seen.push(0) }
+    let stack = Vec.with_capacity<u32>(n)
+    let speckles: u32 = 0
+    let idx: u64 = 0
+    while (idx < n) {
+        if (seen[idx] != 0) { idx += 1; continue }
+        let c = px[idx]
+        stack.push(idx.to_u32())
+        seen[idx] = 1
+        let size: u32 = 0
+        while (stack.len() > 0) {
+            let q = stack.pop() ?? 0
+            size += 1
+            let qq = q.to_u64()
+            let qx = qq % ww
+            let qy = qq / ww
+            let k: u64 = 0
+            while (k < 9) {
+                if (k != 4) {
+                    let nx = qx.to_i64() + (k % 3).to_i64() - 1
+                    let ny = qy.to_i64() + (k / 3).to_i64() - 1
+                    if (nx >= 0 && ny >= 0 && nx < ww.to_i64() && ny < hh.to_i64()) {
+                        let ni = ny.to_u64() * ww + nx.to_u64()
+                        if (seen[ni] == 0 && px[ni] == c) { seen[ni] = 1; stack.push(ni.to_u32()) }
+                    }
+                }
+                k += 1
+            }
+        }
+        if (size <= 2) { speckles += size }
+        idx += 1
+    }
+
+    // Orphans: pixels with no 8-neighbor of the same color.
+    let orphans: u32 = 0
+    let y: u64 = 0
+    while (y < hh) {
+        let x: u64 = 0
+        while (x < ww) {
+            let at = y * ww + x
+            let alone = true
+            let k: u64 = 0
+            while (k < 9) {
+                if (k != 4) {
+                    let nx = x.to_i64() + (k % 3).to_i64() - 1
+                    let ny = y.to_i64() + (k / 3).to_i64() - 1
+                    if (nx >= 0 && ny >= 0 && nx < ww.to_i64() && ny < hh.to_i64()) {
+                        if (px[ny.to_u64() * ww + nx.to_u64()] == px[at]) { alone = false; break }
+                    }
+                }
+                k += 1
+            }
+            if (alone) { orphans += 1 }
+            x += 1
+        }
+        y += 1
+    }
+
+    let changed: u32 = 0
+    let visible: u32 = 0
+    let j: u64 = 0
+    while (j < n) {
+        if (alpha[j] != 0) {
+            visible += 1
+            if (px[j] != orig[j]) { changed += 1 }
+        }
+        j += 1
+    }
+
+    res[0] = colors.len().to_u32()
+    res[1] = orphans
+    res[2] = speckles
+    res[3] = changed
+    res[4] = visible
+}
+
+// Magenta/white checkerboard preview of a cutout at 8x, 4 px cells, RGBA.
+// `out` must hold (w * 8) * (h * 8) * 4 bytes.
+@export("cl_cutout")
+pub fn cutout(layer: [u32], alpha: [u8], w: u32, h: u32, mut out: [u8]) {
+    let ww = w.to_u64()
+    let ow = ww * 8
+    let oh = h.to_u64() * 8
+    let y: u64 = 0
+    while (y < oh) {
+        let x: u64 = 0
+        while (x < ow) {
+            let i = (y / 8) * ww + (x / 8)
+            let o = (y * ow + x) * 4
+            if (alpha[i] != 0) {
+                let k = layer[i]
+                out[o] = ((k >> 16) & 255).to_u8()
+                out[o + 1] = ((k >> 8) & 255).to_u8()
+                out[o + 2] = (k & 255).to_u8()
+                out[o + 3] = 255
+            } else {
+                let magenta = ((x / 4 + y / 4) & 1) == 1
+                out[o] = 255
+                out[o + 1] = if (magenta) { 0 } else { 255 }
+                out[o + 2] = 255
+                out[o + 3] = 255
+            }
+            x += 1
+        }
+        y += 1
+    }
+}
+
+// One despeckle/merge pass: finds every 8-connected component of one exact
+// color up to `max_size` px and folds it into its dominant neighbor when the
+// rules allow. `share` or `dominance` of 0 disables that check, so the same
+// kernel serves despeckle (share), merge (dominance) and their tuning.
+//
+// Mirrors components() + dominantNeighbor() in trace-jetty.mjs: same
+// component order, same BFS order and same first-seen Map order.
+@export("cl_island_pass")
+pub fn island_pass(mut px: [u32], w: u32, h: u32, max_size: u32, contrast: f64, share: f64, dominance: u32) -> u32 {
+    let ww = w.to_u64()
+    let hh = h.to_u64()
+    let n = ww * hh
+    let seen = Vec.with_capacity<u8>(n)
+    for _ in 0..n { seen.push(0) }
+    let stack = Vec.with_capacity<u32>(n)
+    let pixels = Vec.with_capacity<u32>(256)
+    let mark = Vec.with_capacity<u8>(n)
+    for _ in 0..n { mark.push(0) }
+    let changed: u32 = 0
+    let idx: u64 = 0
+    while (idx < n) {
+        if (seen[idx] != 0) { idx += 1; continue }
+        let c = px[idx]
+        stack.clear()
+        pixels.clear()
+        stack.push(idx.to_u32())
+        seen[idx] = 1
+        while (stack.len() > 0) {
+            let q = stack.pop() ?? 0
+            pixels.push(q)
+            let qq = q.to_u64()
+            let qx = qq % ww
+            let qy = qq / ww
+            let k: u64 = 0
+            while (k < 9) {
+                if (k != 4) {
+                    let nx = qx.to_i64() + (k % 3).to_i64() - 1
+                    let ny = qy.to_i64() + (k / 3).to_i64() - 1
+                    if (nx >= 0 && ny >= 0 && nx < ww.to_i64() && ny < hh.to_i64()) {
+                        let ni = ny.to_u64() * ww + nx.to_u64()
+                        if (seen[ni] == 0 && px[ni] == c) { seen[ni] = 1; stack.push(ni.to_u32()) }
+                    }
+                }
+                k += 1
+            }
+        }
+        for q in pixels { mark[q.to_u64()] = 1 }
+        changed += fold_island(mut px, pixels, mark, c, ww, hh, max_size, contrast, share, dominance)
+        for q in pixels { mark[q.to_u64()] = 0 }
+        idx += 1
+    }
+    changed
+}
+
+fn fold_island(mut px: [u32], pixels: [u32], mark: [u8], color: u32, ww: u64, hh: u64, max_size: u32, contrast: f64, share: f64, dominance: u32) -> u32 {
+    if (pixels.len() > max_size.to_u64()) { return 0 }
+    if (is_sky(color)) { return 0 }
+    // Dominant border neighbor, counting the pixels outside the island the
+    // same way the JS inComp set does.
+    let counts = Map.new<u32, u32>()
+    for q in pixels {
+        let qq = q.to_u64()
+        let qx = qq % ww
+        let qy = qq / ww
+        let k: u64 = 0
+        while (k < 9) {
+            if (k != 4) {
+                let nx = qx.to_i64() + (k % 3).to_i64() - 1
+                let ny = qy.to_i64() + (k / 3).to_i64() - 1
+                if (nx >= 0 && ny >= 0 && nx < ww.to_i64() && ny < hh.to_i64()) {
+                    let ni = ny.to_u64() * ww + nx.to_u64()
+                    if (mark[ni] == 0) {
+                        let key = px[ni]
+                        let cnt = counts.lookup(key) ?? 0
+                        counts.insert(key, cnt + 1)
+                    }
+                }
+            }
+            k += 1
+        }
+    }
+    let best: u32 = 0
+    let best_n: u32 = 0
+    let total: u32 = 0
+    for key in counts.keys_view() {
+        let cnt = counts.lookup(key) ?? 0
+        total += cnt
+        if (cnt > best_n) { best_n = cnt; best = key }
+    }
+    if (best_n == 0) { return 0 }
+    if (is_sky(best)) { return 0 }
+    if (is_sea(color) && !is_sea(best)) { return 0 }
+    if (dist(color, best) > contrast) { return 0 }
+    if (share > 0.0 && best_n.to_f64() < total.to_f64() * share) { return 0 }
+    if (dominance > 0 && best_n < pixels.len().to_u32() * dominance) { return 0 }
+    for q in pixels { px[q.to_u64()] = best }
+    pixels.len().to_u32()
+}
+
+// Isolated single pixels inside one landmark box, for the per-landmark report.
+@export("cl_orphans_in")
+pub fn orphans_in(rgb: [u32], w: u32, h: u32, x0: u32, y0: u32, bw: u32, bh: u32) -> u32 {
+    let ww = w.to_u64()
+    let hh = h.to_u64()
+    let n: u32 = 0
+    let y = y0.to_u64()
+    while (y < y0.to_u64() + bh.to_u64() && y < hh) {
+        let x = x0.to_u64()
+        while (x < x0.to_u64() + bw.to_u64() && x < ww) {
+            let at = y * ww + x
+            let alone = true
+            let k: u64 = 0
+            while (k < 9) {
+                if (k != 4) {
+                    let nx = x.to_i64() + (k % 3).to_i64() - 1
+                    let ny = y.to_i64() + (k / 3).to_i64() - 1
+                    if (nx >= 0 && ny >= 0 && nx < ww.to_i64() && ny < hh.to_i64()) {
+                        if (rgb[ny.to_u64() * ww + nx.to_u64()] == rgb[at]) { alone = false; break }
+                    }
+                }
+                k += 1
+            }
+            if (alone) { n += 1 }
+            x += 1
+        }
+        y += 1
+    }
+    n
+}

@@ -1,0 +1,107 @@
+namespace casa_limon_kernels
+
+// Property tests for the kernels: random inputs, invariants that must hold for
+// every one. Run from blood/ with:
+//   blood test --engine vm
+
+fn test_palette() -> Vec<u32> {
+    let pal = Vec.with_capacity<u32>(6)
+    pal.push(0x164A2B)
+    pal.push(0x3C8872)
+    pal.push(0x40A86A)
+    pal.push(0xFEFEFA)
+    pal.push(0xF06B4D)
+    pal.push(0x08130D)
+    pal
+}
+
+fn random_pixels(mut random: std.Tape, count: u64, pal: [u32]) -> Vec<u32> {
+    let px = Vec.with_capacity<u32>(count)
+    for _ in 0..count { px.push(pal[random.pick(pal.len())]) }
+    px
+}
+
+test "palette lock returns a palette member" (seed: u64, mut random: std.Tape) {
+    let pal = test_palette()
+    let px = Vec.with_capacity<u32>(128)
+    for _ in 0..128 {
+        let r = random.pick(256).to_u32()
+        let g = random.pick(256).to_u32()
+        let b = random.pick(256).to_u32()
+        px.push((r << 16) | (g << 8) | b)
+    }
+    palette_lock(mut px, pal)
+    for v in px {
+        let found = false
+        for p in pal { if p == v { found = true } }
+        assert found
+    }
+}
+
+test "palette lock picks no closer color" (seed: u64, mut random: std.Tape) {
+    let pal = test_palette()
+    let px = Vec.with_capacity<u32>(64)
+    for _ in 0..64 {
+        let r = random.pick(256).to_u32()
+        let g = random.pick(256).to_u32()
+        let b = random.pick(256).to_u32()
+        px.push((r << 16) | (g << 8) | b)
+    }
+    let before = px.clone()
+    palette_lock(mut px, pal)
+    for i in 0..px.len() {
+        let d = dist(before[i], px[i])
+        for p in pal { assert !(dist(before[i], p) < d) }
+    }
+}
+
+test "halo only snaps to colors that were already there" (seed: u64, mut random: std.Tape) {
+    let w: u32 = 23
+    let h: u32 = 17
+    let pal = test_palette()
+    let px = random_pixels(mut random, w.to_u64() * h.to_u64(), pal)
+    let before = px.clone()
+    let changed = halo_pass(mut px, w, h)
+    let diff: u32 = 0
+    for i in 0..px.len() {
+        if (px[i] != before[i]) { diff += 1 }
+    }
+    assert changed == diff
+    for v in px {
+        let found = false
+        for p in before { if p == v { found = true } }
+        assert found
+    }
+}
+
+test "metrics stays inside its own counts" (seed: u64, mut random: std.Tape) {
+    let w: u32 = 19
+    let h: u32 = 13
+    let n = w.to_u64() * h.to_u64()
+    let pal = test_palette()
+    let px = random_pixels(mut random, n, pal)
+    let alpha = Vec.with_capacity<u8>(n)
+    for _ in 0..n { alpha.push(if (random.bool()) { 255 } else { 0 }) }
+    let res = Vec.with_capacity<u32>(5)
+    for _ in 0..5 { res.push(0) }
+    metrics(px, px, alpha, w, h, mut res)
+    assert res[4].to_u64() <= n
+    assert res[3] <= res[4]
+    assert res[1] <= res[2]
+    assert res[0] >= 1
+}
+
+test "cutout always writes opaque pixels" (seed: u64, mut random: std.Tape) {
+    let w: u32 = 5
+    let h: u32 = 4
+    let pal = test_palette()
+    let layer = random_pixels(mut random, w.to_u64() * h.to_u64(), pal)
+    let alpha = Vec.with_capacity<u8>(layer.len())
+    for _ in 0..layer.len() { alpha.push(if (random.bool()) { 255 } else { 0 }) }
+    let out = Vec.with_capacity<u8>(w.to_u64() * 8 * h.to_u64() * 8 * 4)
+    for _ in 0..(w.to_u64() * 8 * h.to_u64() * 8 * 4) { out.push(0) }
+    cutout(layer, alpha, w, h, mut out)
+    for i in 0..(w.to_u64() * 8 * h.to_u64() * 8) {
+        assert out[i * 4 + 3] == 255
+    }
+}

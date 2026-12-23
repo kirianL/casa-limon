@@ -28,6 +28,7 @@ import sharp from "sharp";
 import { createHash } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import { PAL, LANDMARKS, JETTY_W, JETTY_H, sampleCaribbeanSea } from "../src/js/jetty-art.js";
+import { loadBloodKernels } from "./blood-loader.mjs";
 
 // ── Paths ────────────────────────────────────────────────────────────────────────
 const SRC_DUSK = "_research/backup-pre-pixel-real/jetty.png";
@@ -84,6 +85,9 @@ const nearestPalette = (c) => {
 };
 const N8 = [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]];
 const LANDMARKS_BY_ID = new Map(LANDMARKS.map((lm) => [lm.id, lm]));
+// Blood WASM kernels (blood/kernels.blood). Null keeps the pure-JS passes.
+const kernels = loadBloodKernels();
+const PALETTE_PACKED = PALETTE.map(([r, g, b]) => pack(r, g, b));
 
 // ── Tuning ──────────────────────────────────────────────────────────────────────
 // Contrasts are perceptual distances (see dist). A speckle is only removed when it is
@@ -178,7 +182,11 @@ const rgbMd5 = (rgb, w, h) => md5(Buffer.from(rgb.buffer, rgb.byteOffset, w * h 
 async function cutoutCheck(layer, alpha, w, h, id) {
   const scale = 8, cell = 4;
   const W = w * scale, H = h * scale;
-  const buf = Buffer.alloc(W * H * 4);
+  let buf;
+  if (kernels) {
+    buf = Buffer.from(kernels.cutout(layer, alpha, w, h));
+  } else {
+  buf = Buffer.alloc(W * H * 4);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const i = ((y / scale) | 0) * w + ((x / scale) | 0);
     const o = (y * W + x) * 4;
@@ -189,6 +197,7 @@ async function cutoutCheck(layer, alpha, w, h, id) {
       const magenta = ((Math.floor(x / cell) + Math.floor(y / cell)) & 1) === 1;
       buf[o] = 255; buf[o + 1] = magenta ? 0 : 255; buf[o + 2] = 255; buf[o + 3] = 255;
     }
+  }
   }
   await sharp(buf, { raw: { width: W, height: H, channels: 4 } }).png({ compressionLevel: 9 })
     .toFile(`${OUT_REVIEW}/cutout-check-${id}-8x.png`);
@@ -368,14 +377,23 @@ function clean(src, tag, log) {
   for (let y = 0; y < 5; y++) for (let x = 0; x < w; x++) set(y * w + x, SKY);
 
   // 1) palette lock
-  for (let i = 0; i < w * h; i++) set(i, nearestPalette(unpack(out[i])));
+  if (kernels) kernels.paletteLock(out, PALETTE_PACKED);
+  else for (let i = 0; i < w * h; i++) set(i, nearestPalette(unpack(out[i])));
 
   // 1b) selective flat-surface polish on the large architectural planes only
   planePolish(w, h, out, PLANE_LANDMARKS.map((id) => LANDMARKS_BY_ID.get(id)), { minSize: TUNING.planeMinSize }, log, tag);
 
   // 2) despeckle: 1-2 px islands sitting inside a single material
   for (let pass = 0; pass < TUNING.despecklePasses; pass++) {
-    let n = 0;
+    let n;
+    if (kernels) {
+      n = kernels.islandPass(out, w, h, {
+        maxSize: TUNING.despeckleMaxSize,
+        contrast: TUNING.despeckleContrast,
+        share: TUNING.despeckleShare,
+      });
+    } else {
+    n = 0;
     for (const comp of components(w, h, out, (c) => c.pixels.length <= TUNING.despeckleMaxSize)) {
       if (isSky(comp.color)) continue; // never touch the sky
       const dom = dominantNeighbor(w, h, out, comp);
@@ -386,6 +404,7 @@ function clean(src, tag, log) {
       for (const q of comp.pixels) set(q, dom.color);
       n += comp.pixels.length;
     }
+    }
     log(`  [${tag}] despeckle ${pass}: ${n} px`);
     if (!n) break;
   }
@@ -393,6 +412,10 @@ function clean(src, tag, log) {
   // 3) halo snap: an edge pixel whose color is a blend of the two colors around it
   //    snaps to the nearer one. Only fires between real neighbors, never on the sky.
   for (let pass = 0; pass < TUNING.haloPasses; pass++) {
+    let n;
+    if (kernels) {
+      n = kernels.haloPass(out, w, h);
+    } else {
     const snap = new Uint32Array(out);
     for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
       const i = y * w + x;
@@ -420,15 +443,24 @@ function clean(src, tag, log) {
       if (isSky(dst) && !isSky(A) && !isSky(B)) continue;
       snap[i] = pack(...dst);
     }
-    let n = 0;
+    n = 0;
     for (let i = 0; i < w * h; i++) if (snap[i] !== out[i]) { set(i, unpack(snap[i])); n++; }
+    }
     log(`  [${tag}] halo ${pass}: ${n} px`);
     if (!n) break;
   }
 
   // 4) island merge: near-duplicate shades inside a bigger material
   for (let pass = 0; pass < TUNING.mergePasses; pass++) {
-    let n = 0;
+    let n;
+    if (kernels) {
+      n = kernels.islandPass(out, w, h, {
+        maxSize: TUNING.mergeMaxSize,
+        contrast: TUNING.mergeDist,
+        dominance: TUNING.mergeDominance,
+      });
+    } else {
+    n = 0;
     for (const comp of components(w, h, out, (c) => c.pixels.length <= TUNING.mergeMaxSize)) {
       if (isSky(comp.color)) continue;
       const dom = dominantNeighbor(w, h, out, comp);
@@ -438,6 +470,7 @@ function clean(src, tag, log) {
       if (dist(comp.color, dom.color) > TUNING.mergeDist) continue;
       for (const q of comp.pixels) set(q, dom.color);
       n += comp.pixels.length;
+    }
     }
     log(`  [${tag}] merge ${pass}: ${n} px`);
     if (!n) break;
@@ -481,6 +514,7 @@ function clean(src, tag, log) {
 
 // ── Metrics ────────────────────────────────────────────────────────────────────
 function metrics(src, out) {
+  if (kernels) return kernels.metrics(out, src.rgb, src.alpha, src.w, src.h);
   const { w, h, rgb, alpha } = src;
   const colors = new Set();
   for (let i = 0; i < w * h; i++) colors.add(out[i]);
@@ -525,6 +559,7 @@ function metrics(src, out) {
 
 // Isolated single pixels inside one landmark box, for the per-landmark report.
 function orphansIn(rgb, lm) {
+  if (kernels) return kernels.orphansIn(rgb, JETTY_W, JETTY_H, lm);
   let n = 0;
   for (let y = lm.y; y < lm.y + lm.h; y++) for (let x = lm.x; x < lm.x + lm.w; x++) {
     const i = y * JETTY_W + x;

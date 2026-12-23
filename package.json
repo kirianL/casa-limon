@@ -12,6 +12,8 @@
     "icons": "node scripts/generate-icons.mjs",
     "pixels": "node scripts/pixelize-directory.mjs",
     "trace": "node scripts/trace-jetty.mjs",
+    "blood:build": "node scripts/build-blood.mjs",
+    "blood:test": "node scripts/blood/test-kernels.mjs",
     "qa": "node scripts/qa.mjs"
   },
   "devDependencies": {
