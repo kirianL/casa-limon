@@ -9,6 +9,7 @@ import {
   computeRoutesFromNode,
   formatCompactTime,
 } from "./race-routes.js";
+import { STOP_GUIDES } from "./stop-guides.js";
 import GEO from "../data/limon-geo.json" with { type: "json" };
 
 const BAYER4 = [
@@ -271,6 +272,7 @@ export function initRaceMap({ race, raceStart, dialogs, onSyncNotebook } = {}) {
   const setOriginBtn = $("[data-map-set-origin]", root);
   const openNoteBtn = $("[data-map-open-note]", root);
   const annotateBtn = $("[data-map-annotate]", root);
+  const guideEl = $("[data-stop-guide]", root);
 
   if (!stage || !canvas || !pinsWrap) return null;
   const ctx = canvas.getContext("2d");
@@ -749,9 +751,71 @@ export function initRaceMap({ race, raceStart, dialogs, onSyncNotebook } = {}) {
     prevOriginId = state.origin.id;
   };
 
+  let prevGuideId = "";
+  let measuredGuideWidth = 0;
+
+  const paintGuide = (stopId) => {
+    if (!guideEl) return;
+    const stop = STOPS_BY_ID.get(stopId);
+    const guide = STOP_GUIDES[stopId];
+    if (!stop || !guide) {
+      guideEl.hidden = true;
+      guideEl.replaceChildren();
+      return;
+    }
+    const rows = [
+      [t("Qué hacer", "What to do"), guide.do],
+      [t("Cuándo ir", "When to go"), guide.when],
+      [t("Ojo", "Watch out"), guide.watch],
+    ];
+    const head = document.createElement("p");
+    head.className = "stop-guide-head";
+    head.textContent = t(`Ficha de ${stop.name}`, `${stop.name} field card`);
+    const list = document.createElement("dl");
+    list.className = "stop-guide-list";
+    rows.forEach(([label, text]) => {
+      const row = document.createElement("div");
+      row.className = "stop-guide-row";
+      const dt = document.createElement("dt");
+      dt.textContent = label;
+      const dd = document.createElement("dd");
+      dd.textContent = text;
+      row.append(dt, dd);
+      list.append(row);
+    });
+    guideEl.hidden = false;
+    guideEl.replaceChildren(head, list);
+  };
+
+  const renderGuide = (stop) => {
+    if (!guideEl || stop.id === prevGuideId) return;
+    prevGuideId = stop.id;
+    paintGuide(stop.id);
+  };
+
+  // Reserve the tallest field card at the current width so switching stops never shifts the page.
+  const measureGuides = () => {
+    if (!guideEl || guideEl.hidden) return;
+    const width = guideEl.clientWidth;
+    if (!width || Math.abs(width - measuredGuideWidth) < 2) return;
+    measuredGuideWidth = width;
+    const current = prevGuideId;
+    guideEl.style.visibility = "hidden";
+    guideEl.style.minHeight = "0";
+    let tallest = 0;
+    Object.keys(STOP_GUIDES).forEach((id) => {
+      paintGuide(id);
+      tallest = Math.max(tallest, guideEl.offsetHeight);
+    });
+    guideEl.style.visibility = "";
+    guideEl.style.minHeight = `${tallest}px`;
+    paintGuide(current);
+  };
+
   const updateInfo = (stopId) => {
     const stop = STOPS.find((s) => s.id === stopId) || STOPS[0];
     if (!stop) return;
+    renderGuide(stop);
     const minutes = state.times[stop.id] ?? 0;
     const infoKey = `${stop.id}|${state.origin.id}|${minutes}`;
     if (infoKey === prevInfoKey) return;
@@ -993,11 +1057,19 @@ export function initRaceMap({ race, raceStart, dialogs, onSyncNotebook } = {}) {
       const [w, h] = bufferSizeForStage(rect.width, rect.height);
       if (`${w}x${h}` !== lastSizeBucket) renderFull();
       else if (cachedProj) layoutPins(cachedProj, false);
+      measureGuides();
     });
     ro.observe(stage);
   }
 
   renderFull({ originChanged: true });
+  measureGuides();
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(() => {
+      measuredGuideWidth = 0;
+      measureGuides();
+    });
+  }
   return {
     render: () => renderFull(),
     selectStop(stopId) {

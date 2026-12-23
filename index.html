@@ -753,6 +753,7 @@
                 <button class="origin-action" type="button" data-map-annotate data-notebook-toggle data-nb-kind="stops" data-nb-id="cahuita" data-nb-label="Cahuita" data-nb-detail="Caribe Sur por la 36 y 256" data-nb-idle="Anotar parada" data-nb-saved="Parada anotada" aria-pressed="false">Anotar parada</button>
               </div>
             </div>
+            <div class="stop-guide" data-stop-guide hidden></div>
           </div>
           <div class="chart">
             <div class="track-key"><span data-track-origin>Desde Limón centro</span><span class="track-key-end">Tiempo estimado</span></div>
@@ -863,32 +864,6 @@
               <summary>Cómo se calculan los tiempos <svg class="icon summary-icon" width="20" height="20" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
               <div class="methods">
                 <p>Cada fila avanza según el tiempo estimado en buseta, auto, lancha o sendero desde la salida elegida. Al cambiar el origen se recalculan los tramos sin guardar tu ubicación. Promedios de referencia sujetos a lluvia, marea y tránsito. Cartografía base de OpenStreetMap (ODbL) y Natural Earth.</p>
-              </div>
-            </details>
-            <details class="method" id="tarifas-bus">
-              <summary>Busetas y tarifas oficiales <svg class="icon summary-icon" width="20" height="20" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-              <div class="methods">
-                <table class="bus-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Tramo</th>
-                      <th scope="col">Operador</th>
-                      <th scope="col">Frecuencia</th>
-                      <th scope="col">Tarifa</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr><td>San José a Limón</td><td class="bus-op">Grupo Caribeños, Ruta 703</td><td class="bus-freq">Cada ~1 h (5:00 a 19:30)</td><td class="bus-fare">₡4.270</td></tr>
-                    <tr><td>San José a Cahuita</td><td class="bus-op">MEPE, Atlántico Norte</td><td class="bus-freq">6:00, 8:00, 10:00, 14:00, 16:00</td><td class="bus-fare">₡6.390</td></tr>
-                    <tr><td>San José a Puerto Viejo</td><td class="bus-op">MEPE, Atlántico Norte</td><td class="bus-freq">6:00, 8:00, 10:00, 14:00, 16:00</td><td class="bus-fare">₡7.440</td></tr>
-                    <tr><td>San José a Sixaola</td><td class="bus-op">MEPE, vía Cahuita y Bribri</td><td class="bus-freq">5 salidas diarias</td><td class="bus-fare">₡9.130</td></tr>
-                    <tr><td>Limón a Cahuita</td><td class="bus-op">MEPE, Ruta 36</td><td class="bus-freq">Cada ~1 h (5:30 a 19:30)</td><td class="bus-fare">₡1.660</td></tr>
-                    <tr><td>Limón a Puerto Viejo</td><td class="bus-op">MEPE, Ruta 36</td><td class="bus-freq">Cada ~1 h (5:30 a 19:30)</td><td class="bus-fare">₡2.460</td></tr>
-                    <tr><td>Limón a Manzanillo</td><td class="bus-op">MEPE, Ruta 36</td><td class="bus-freq">Conexión Caribe Sur</td><td class="bus-fare">₡3.360</td></tr>
-                    <tr><td>La Pavona a Tortuguero</td><td class="bus-op">Lancha colectiva (enlace Cariari)</td><td class="bus-freq">7:00, 9:15, 11:15, 12:45, 15:15, 16:15</td><td class="bus-fare">₡6.000</td></tr>
-                  </tbody>
-                </table>
-                <p>Tarifas reguladas por ARESEP verificadas al 16 de diciembre de 2026 en Autotransportes MEPE (mepecr.com) y Grupo Caribeños Ruta 703 (vía Turrialba ₡4.860), más lancha colectiva en La Pavona (₡10.000 ida y vuelta). Confirma horarios en boletería.</p>
               </div>
             </details>
           </div>
