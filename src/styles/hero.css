@@ -579,12 +579,13 @@
 }
 
 @media (max-width: 767px) {
-  /* Extend behind both the notch and iOS 26 Safari's translucent floating bottom bar
-     so no green strip appears at top and #features never peeks through on entry. */
+  /* Cover the full physical iPhone screen including both top notch and bottom
+     home-indicator / iOS 26 Safari floating bar so #features never peeks on entry.
+     On devices without safe-area insets this resolves cleanly to 100lvh. */
   .hero {
     min-height: 100svh;
-    min-height: calc(100lvh + env(safe-area-inset-bottom, 0px));
-    height: calc(100lvh + env(safe-area-inset-bottom, 0px));
+    min-height: calc(100lvh + env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px));
+    height: calc(100lvh + env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px));
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
