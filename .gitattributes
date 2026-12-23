@@ -1,0 +1,3 @@
+# GitHub's language stats (Linguist) do not know the .blood extension yet.
+# These overrides are best effort: they only count if Linguist accepts the name.
+*.blood linguist-language=Blood linguist-detectable=true
