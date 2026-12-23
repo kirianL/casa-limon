@@ -198,6 +198,15 @@ export function initHeroScene() {
 
   const applyMode = (nextMode, syncLights = true) => {
     if (!PALETTES[nextMode]) return;
+    if (nextMode !== mode && !reducedMotion() && bgCanvas.width > 0 && bgCanvas.height > 0 && !bgDirty) {
+      prevBgCanvas.width = bgCanvas.width;
+      prevBgCanvas.height = bgCanvas.height;
+      prevBgCtx.drawImage(bgCanvas, 0, 0);
+      prevMode = mode;
+      transStart = performance.now();
+    } else {
+      prevMode = null;
+    }
     mode = nextMode;
     C = PALETTES[mode];
     if (syncLights) lightsOn = C.lightsDefault;
@@ -205,6 +214,7 @@ export function initHeroScene() {
     host.dataset.sky = mode;
     host.dataset.lit = String(lightsOn);
     bgDirty = true;
+    startLoop();
     render(performance.now());
   };
 
@@ -214,12 +224,17 @@ export function initHeroScene() {
   let inView = true;
   let rafId = 0;
   let bgDirty = true;
+  let prevMode = null;
+  let transStart = 0;
+  const TRANS_MS = 650;
   let layout = { horizonY: 46, sunX: 170, sunY: 45, sunR: 12 };
   const ripples = [];
   const boats = [];
 
   const bgCanvas = document.createElement("canvas");
   const bgCtx = bgCanvas.getContext("2d", { alpha: false });
+  const prevBgCanvas = document.createElement("canvas");
+  const prevBgCtx = prevBgCanvas.getContext("2d", { alpha: false });
 
   const bp = (x, y, col, w = 1, h = 1) => {
     bgCtx.fillStyle = col;
@@ -264,29 +279,8 @@ export function initHeroScene() {
       }
     }
 
-    // 2. Sun (day / sunset) or crescent moon (night)
-    const bodyY = mode === "day" ? Math.round(horizonY * 0.42) : sunY;
-    const bodyR = mode === "day" ? Math.max(7, sunR - 3) : mode === "night" ? Math.max(7, sunR - 4) : sunR;
-    for (let y = Math.floor(bodyY - bodyR - 2); y <= Math.min(horizonY, Math.ceil(bodyY + bodyR + 2)); y++) {
-      for (let x = Math.floor(sunX - bodyR - 3); x <= Math.ceil(sunX + bodyR + 3); x++) {
-        const d = Math.hypot((x - sunX) * 0.94, y - bodyY);
-        if (C.moon) {
-          // Carve crisp crescent shadow on upper-right side of moon
-          const cutout = Math.hypot(x - (sunX + bodyR * 0.42), y - (bodyY - bodyR * 0.25));
-          if (d <= bodyR && cutout >= bodyR * 0.8) {
-            bp(x, y, d <= bodyR * 0.72 ? C.sunCore : C.sunRim);
-          } else if (d <= bodyR * 1.35 && cutout >= bodyR * 0.8) {
-            if (dither(x, y, 0, 1, 0.25 * (1 - (d - bodyR) / (bodyR * 0.35)))) bp(x, y, C.sunGlow);
-          }
-        } else {
-          if (d <= bodyR * 0.62) bp(x, y, C.sunCore);
-          else if (d <= bodyR * 0.92) bp(x, y, C.sunRim);
-          else if (d <= bodyR * 1.22) {
-            if (dither(x, y, 0, 1, 1 - (d - bodyR * 0.92) / (bodyR * 0.3))) bp(x, y, C.sunGlow);
-          }
-        }
-      }
-    }
+    // 2. Sun / moon is drawn dynamically in render() so mode switches animate
+    //    a clean sequential set/rise handoff with zero overlap.
 
     // 3. Talamanca ridges, Isla Uvita (lush wild island, no toy lighthouse) & headland
     for (let x = 0; x < W; x++) {
@@ -664,12 +658,70 @@ export function initHeroScene() {
     }
   };
 
+  const drawCelestialForMode = (targetMode, yOffset = 0, alpha = 1) => {
+    const pal = PALETTES[targetMode];
+    if (!pal || alpha <= 0.01) return;
+    const { horizonY, sunX, sunY, sunR } = layout;
+    const bodyY = Math.round((targetMode === "day" ? Math.round(horizonY * 0.42) : sunY) + yOffset);
+    const bodyR = targetMode === "day" ? Math.max(7, sunR - 3) : targetMode === "night" ? Math.max(7, sunR - 4) : sunR;
+    const prevAlpha = ctx.globalAlpha;
+    ctx.globalAlpha = prevAlpha * alpha;
+    for (let y = Math.floor(bodyY - bodyR - 2); y <= Math.min(horizonY, Math.ceil(bodyY + bodyR + 2)); y++) {
+      if (y < 0) continue;
+      for (let x = Math.floor(sunX - bodyR - 3); x <= Math.ceil(sunX + bodyR + 3); x++) {
+        const d = Math.hypot((x - sunX) * 0.94, y - bodyY);
+        if (pal.moon) {
+          const cutout = Math.hypot(x - (sunX + bodyR * 0.42), y - (bodyY - bodyR * 0.25));
+          if (d <= bodyR && cutout >= bodyR * 0.8) {
+            p(x, y, d <= bodyR * 0.72 ? pal.sunCore : pal.sunRim);
+          } else if (d <= bodyR * 1.35 && cutout >= bodyR * 0.8) {
+            if (dither(x, y, 0, 1, 0.25 * (1 - (d - bodyR) / (bodyR * 0.35)))) p(x, y, pal.sunGlow);
+          }
+        } else {
+          if (d <= bodyR * 0.62) p(x, y, pal.sunCore);
+          else if (d <= bodyR * 0.92) p(x, y, pal.sunRim);
+          else if (d <= bodyR * 1.22) {
+            if (dither(x, y, 0, 1, 1 - (d - bodyR * 0.92) / (bodyR * 0.3))) p(x, y, pal.sunGlow);
+          }
+        }
+      }
+    }
+    ctx.globalAlpha = prevAlpha;
+  };
+
   const render = (nowMs) => {
     if (bgDirty) bakeBackdrop();
     const sec = nowMs / 1000;
     const { horizonY, sunX, sunR } = layout;
 
-    ctx.drawImage(bgCanvas, 0, 0);
+    let mix = 1;
+    if (prevMode && !reducedMotion()) {
+      mix = Math.min(1, Math.max(0, (nowMs - transStart) / TRANS_MS));
+      if (mix >= 1) prevMode = null;
+    } else if (prevMode) {
+      prevMode = null;
+    }
+
+    if (prevMode) {
+      ctx.drawImage(prevBgCanvas, 0, 0);
+      ctx.globalAlpha = mix;
+      ctx.drawImage(bgCanvas, 0, 0);
+      ctx.globalAlpha = 1;
+      // Sequential set/rise handoff matching the jetty panorama (zero overlap)
+      if (mix < 0.48) {
+        const t = mix / 0.48;
+        const ease = t * t;
+        drawCelestialForMode(prevMode, ease * 18, 1 - ease);
+      } else if (mix > 0.52) {
+        const t = (1 - mix) / 0.48;
+        const ease = t * t;
+        drawCelestialForMode(mode, ease * 18, 1 - ease);
+      }
+    } else {
+      ctx.drawImage(bgCanvas, 0, 0);
+      drawCelestialForMode(mode, 0, 1);
+    }
+
     drawSkyDynamic(sec, horizonY);
     drawOceanDynamic(sec, horizonY, sunX, sunR);
     drawShoreHouseAndPier(sec, horizonY);
