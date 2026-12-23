@@ -690,7 +690,7 @@
   }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 768px) and (max-width: 1536px) {
   .hero {
     min-height: 100svh;
     display: flex;
@@ -705,9 +705,11 @@
   }
 
   .a-lake {
-    height: clamp(300px, 48svh, 480px);
+    height: clamp(300px, 48svh, 420px);
   }
+}
 
+@media (min-width: 768px) {
   .menu-list {
     display: none !important;
   }
