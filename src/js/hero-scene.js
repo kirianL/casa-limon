@@ -383,7 +383,28 @@ export function initHeroScene() {
     bgDirty = false;
   };
 
+  let lastMobileW = 0;
+  const lockMobileHeroHeight = () => {
+    const w = window.innerWidth;
+    if (w <= 767) {
+      // Only lock once per width/orientation change so mobile toolbar collapse never jumps.
+      // window.screen.height guarantees the hero covers the entire physical iOS Safari screen
+      // including behind Liquid Glass floating bars, with zero #features peeking on entry.
+      if (w !== lastMobileW) {
+        lastMobileW = w;
+        const fullH = Math.max(window.innerHeight, window.screen?.height || 0);
+        hero.style.height = `${fullH}px`;
+        hero.style.minHeight = `${fullH}px`;
+      }
+    } else if (lastMobileW !== 0) {
+      lastMobileW = 0;
+      hero.style.height = "";
+      hero.style.minHeight = "";
+    }
+  };
+
   const resize = () => {
+    lockMobileHeroHeight();
     const rect = host.getBoundingClientRect();
     const cssW = Math.max(240, Math.round(rect.width));
     const cssH = Math.max(140, Math.round(rect.height));

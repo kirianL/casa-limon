@@ -579,13 +579,10 @@
 }
 
 @media (max-width: 767px) {
-  /* Cover the full physical iPhone screen including both top notch and bottom
-     home-indicator / iOS 26 Safari floating bar so #features never peeks on entry.
-     On devices without safe-area insets this resolves cleanly to 100lvh. */
+  /* Fallback for first paint before hero-scene.js locks exact physical screen height. */
   .hero {
-    min-height: 100svh;
-    min-height: calc(100lvh + env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px));
-    height: calc(100lvh + env(safe-area-inset-top, 0px) + env(safe-area-inset-bottom, 0px));
+    min-height: 100lvh;
+    height: 100lvh;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
