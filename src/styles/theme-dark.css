@@ -1,5 +1,35 @@
 /* Dark theme: deep forest surfaces, light text and a brighter leaf accent. */
 
+/* Smooth theme color crossfade active only while toggling (zero idle cost). */
+.is-theme-switching,
+.is-theme-switching body,
+.is-theme-switching :is(
+  main, section, footer, header,
+  .feature-grid h2, .feature-grid p, .feature-link,
+  .picture-window, .picture-action, .picture-next, .picture-state,
+  .track-key, .race-controller, .map-stage
+) {
+  transition:
+    background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.is-theme-switching :is(.btn, .a-cmd, .jetty-btn) {
+  transition:
+    background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-theme-switching,
+  .is-theme-switching * {
+    transition: none !important;
+  }
+}
+
 /* Silky GPU-composited theme crossfade (zero layout reflow / hitch) */
 ::view-transition-old(root),
 ::view-transition-new(root) {

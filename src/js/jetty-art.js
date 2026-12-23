@@ -118,28 +118,38 @@ const SUN_SPRITE = [
   "......RRRR......",
 ];
 
-export function drawCelestialBody(cx, canvasW, isNight, yOffset = 0) {
+const celestialBitmapCache = { day: null, night: null };
+
+function getCelestialBitmap(isNight) {
+  const key = isNight ? "night" : "day";
+  if (celestialBitmapCache[key]) return celestialBitmapCache[key];
   const sprite = isNight ? MOON_SPRITE : SUN_SPRITE;
   const palette = isNight
     ? { C: "#FFFFFF", W: "#EBF2FF", R: "#B9D0F2" }
     : { C: "#FFFFFF", W: "#FFF3B0", R: "#FFD264" };
-  const bodyX = Math.round(canvasW * 0.5 + (815 - JETTY_W * 0.5));
-  const x0 = bodyX - Math.floor(sprite[0].length / 2);
-  const y0 = Math.round(20 + yOffset);
-
+  const off = document.createElement("canvas");
+  off.width = sprite[0].length;
+  off.height = sprite.length;
+  const octx = off.getContext("2d");
   for (let row = 0; row < sprite.length; row++) {
     const line = sprite[row];
     for (let col = 0; col < line.length; col++) {
-      const ch = line[col];
-      const color = palette[ch];
+      const color = palette[line[col]];
       if (!color) continue;
-      const px = x0 + col;
-      const py = y0 + row;
-      if (px < 0 || px >= canvasW || py < 0 || py >= SCENE_H) continue;
-      cx.fillStyle = color;
-      cx.fillRect(px, py, 1, 1);
+      octx.fillStyle = color;
+      octx.fillRect(col, row, 1, 1);
     }
   }
+  celestialBitmapCache[key] = off;
+  return off;
+}
+
+export function drawCelestialBody(cx, canvasW, isNight, yOffset = 0) {
+  const bmp = getCelestialBitmap(isNight);
+  const bodyX = Math.round(canvasW * 0.5 + (815 - JETTY_W * 0.5));
+  const x0 = bodyX - Math.floor(bmp.width / 2);
+  const y0 = Math.round(20 + yOffset);
+  cx.drawImage(bmp, x0, y0);
 }
 
 export const PAL = {

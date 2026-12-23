@@ -127,6 +127,7 @@
   cursor: grab;
   touch-action: pan-y;
   opacity: 0;
+  transform: translateZ(0);
   transition: opacity var(--duration-fast) var(--ease-out);
 }
 

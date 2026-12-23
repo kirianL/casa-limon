@@ -554,23 +554,23 @@ export function initJetty() {
   };
 
   const loop = GameLoop({
-    fps: 60,
     blur: true,
     clearCanvas: false,
     context,
     update(dt) {
+      const cdt = Math.min(0.05, dt);
       const targetMix = state.lit ? 1 : 0;
       if (reducedQuery.matches) {
         state.litMix = targetMix;
       } else if (Math.abs(targetMix - state.litMix) > 0.002) {
-        state.litMix += (targetMix - state.litMix) * (1 - Math.exp(-5.5 * dt));
+        state.litMix += (targetMix - state.litMix) * (1 - Math.exp(-5.5 * cdt));
       } else {
         state.litMix = targetMix;
       }
       if (state.tourActive && !reducedQuery.matches) {
         const { maxPan } = getPanBounds();
         if (maxPan > 4) {
-          state.targetPanX += state.tourDir * dt * 26;
+          state.targetPanX += state.tourDir * cdt * 26;
           if (state.targetPanX <= -maxPan) {
             state.targetPanX = -maxPan;
             state.tourDir = 1;
@@ -588,11 +588,11 @@ export function initJetty() {
       }
       const panDiff = state.targetPanX - state.cameraPanX;
       if (Math.abs(panDiff) > 0.08) {
-        state.cameraPanX += panDiff * (1 - Math.exp(-9 * dt));
+        state.cameraPanX += panDiff * (1 - Math.exp(-9 * cdt));
       } else {
         state.cameraPanX = state.targetPanX;
       }
-      for (const sp of sprites) sp.update(dt);
+      for (const sp of sprites) sp.update(cdt);
     },
     render() {
       renderFrame();

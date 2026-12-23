@@ -189,6 +189,10 @@
   filter: none;
 }
 
+.theme-toggle[data-sky="sunset"] {
+  color: #ffd264;
+}
+
 .menu-trigger .icon {
   grid-area: 1 / 1;
 }
@@ -516,6 +520,8 @@
   height: 100%;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
+  contain: layout paint;
+  transform: translateZ(0);
 }
 
 .a-lake:focus-visible {

@@ -161,7 +161,13 @@ function readRequestedMode() {
   } catch {
     /* ignore */
   }
-  return modeForHour(getCostaRicaHour());
+  try {
+    const saved = localStorage.getItem("casa-limon-sky");
+    if (saved === "day" || saved === "sunset" || saved === "night") return saved;
+  } catch {
+    /* ignore */
+  }
+  return document.documentElement.dataset.theme === "dark" ? "night" : "day";
 }
 
 export function initHeroScene() {
@@ -175,7 +181,7 @@ export function initHeroScene() {
     canvas.setAttribute("aria-hidden", "true");
     host.prepend(canvas);
   }
-  const ctx = canvas.getContext("2d", { alpha: false });
+  const ctx = canvas.getContext("2d", { alpha: true });
   if (!ctx) return;
 
   const live = $("[data-lake-live]", host);
@@ -196,11 +202,15 @@ export function initHeroScene() {
     });
   };
 
+  const backdropCache = new Map();
+  const clearBackdropCache = () => backdropCache.clear();
+
   const applyMode = (nextMode, syncLights = true) => {
     if (!PALETTES[nextMode]) return;
     if (nextMode !== mode && !reducedMotion() && bgCanvas.width > 0 && bgCanvas.height > 0 && !bgDirty) {
       prevBgCanvas.width = bgCanvas.width;
       prevBgCanvas.height = bgCanvas.height;
+      prevBgCtx.clearRect(0, 0, prevBgCanvas.width, prevBgCanvas.height);
       prevBgCtx.drawImage(bgCanvas, 0, 0);
       prevMode = mode;
       transStart = performance.now();
@@ -232,9 +242,9 @@ export function initHeroScene() {
   const boats = [];
 
   const bgCanvas = document.createElement("canvas");
-  const bgCtx = bgCanvas.getContext("2d", { alpha: false });
+  const bgCtx = bgCanvas.getContext("2d", { alpha: true });
   const prevBgCanvas = document.createElement("canvas");
-  const prevBgCtx = prevBgCanvas.getContext("2d", { alpha: false });
+  const prevBgCtx = prevBgCanvas.getContext("2d", { alpha: true });
 
   const bp = (x, y, col, w = 1, h = 1) => {
     bgCtx.fillStyle = col;
@@ -256,16 +266,28 @@ export function initHeroScene() {
   ];
   const FLOCK_OFFSETS = [[0, 0], [-6, -3], [-11, 2], [-16, -4]];
 
-  const bakeBackdrop = () => {
-    bgCanvas.width = W;
-    bgCanvas.height = H;
-    bgCtx.imageSmoothingEnabled = false;
-    const { horizonY, sunX, sunY, sunR } = layout;
+  const renderBackdropTo = (targetCanvas, targetCtx, targetMode) => {
+    const pal = PALETTES[targetMode];
+    targetCanvas.width = W;
+    targetCanvas.height = H;
+    targetCtx.imageSmoothingEnabled = false;
+    targetCtx.clearRect(0, 0, W, H);
+    const { horizonY, sunX, sunR } = layout;
 
-    // 1. Dithered Caribbean sky gradient (with smooth top feather into --hero-bg)
-    const skyStops = C.sky;
+    const rbp = (x, y, col, w = 1, h = 1) => {
+      targetCtx.fillStyle = col;
+      targetCtx.fillRect(x | 0, y | 0, w | 0, h | 0);
+    };
+
+    // 1. Dithered Caribbean sky gradient: longer transparent top lead + soft
+    //    ease-in feather so .hero::before melts seamlessly with zero seam.
+    const skyStops = pal.sky;
+    const lead = 6;
+    const featherRows = 18;
     for (let y = 0; y < horizonY; y++) {
-      const feather = y < 10 ? y / 10 : 1;
+      if (y < lead) continue;
+      const lin = Math.min(1, (y - lead) / featherRows);
+      const feather = Math.pow(lin, 1.5);
       const u = Math.pow(y / Math.max(1, horizonY - 1), 1.35) * feather;
       const scaled = u * (skyStops.length - 1);
       const i = Math.min(skyStops.length - 2, Math.floor(scaled));
@@ -274,15 +296,14 @@ export function initHeroScene() {
       const colB = skyStops[i + 1];
       for (let x = 0; x < W; x++) {
         const dist = Math.abs(x - sunX) / (W * 0.45);
-        const boost = C.moon ? 0 : Math.max(0, 1 - dist) * u * 0.36;
-        bp(x, y, dither(x, y, colA, colB, Math.min(1, frac + boost)));
+        const boost = pal.moon ? 0 : Math.max(0, 1 - dist) * u * 0.36;
+        const picked = dither(x, y, colA, colB, Math.min(1, frac + boost));
+        if (i === 0 && picked === colA) continue;
+        rbp(x, y, picked);
       }
     }
 
-    // 2. Sun / moon is drawn dynamically in render() so mode switches animate
-    //    a clean sequential set/rise handoff with zero overlap.
-
-    // 3. Talamanca ridges, Isla Uvita (lush wild island, no toy lighthouse) & headland
+    // 3. Talamanca ridges, Isla Uvita & headland
     for (let x = 0; x < W; x++) {
       const u = x / W;
       const farH =
@@ -290,77 +311,71 @@ export function initHeroScene() {
         Math.max(0, Math.sin(u * Math.PI * 5.2 + 0.8) * 3.5);
       if (u < 0.62) {
         const h = Math.round(farH * (1 - u / 0.62));
-        if (h > 0) bp(x, horizonY - h, C.mtnFar, 1, h);
+        if (h > 0) rbp(x, horizonY - h, pal.mtnFar, 1, h);
       }
       const uv = (u - 0.34) / 0.085;
       if (Math.abs(uv) < 1) {
         const ih = Math.round(Math.pow(1 - uv * uv, 0.75) * 5.5 + (Math.sin(x * 0.7) > 0.3 ? 1 : 0));
-        if (ih > 0) bp(x, horizonY - ih, C.mtnMid, 1, ih);
+        if (ih > 0) rbp(x, horizonY - ih, pal.mtnMid, 1, ih);
       }
       const hd = (u - 0.88) / 0.22;
       if (hd > -1) {
         const k = Math.min(1, (hd + 1) * 0.65);
         const hh = Math.round(k * 9 + Math.sin(x * 0.28) * 1.6 + Math.cos(x * 0.65) * 0.8);
-        if (hh > 0) bp(x, horizonY - hh, C.mtnNear, 1, hh);
+        if (hh > 0) rbp(x, horizonY - hh, pal.mtnNear, 1, hh);
       }
     }
 
-    // 3b. Unified-grid pixel-art APM Terminals Moín crane & cargo ship on far left bay
-    // (The coral shipping container animates smoothly up & down in the dynamic pass!)
+    // 3b. APM Terminals Moín crane & cargo ship
     if (W >= 180) {
       const gx = Math.round(W * 0.14);
       const gy = horizonY;
-      bp(gx, gy - 13, "#2E8BC0", 1, 13);
-      bp(gx + 4, gy - 13, "#2E8BC0", 1, 13);
-      bp(gx + 1, gy - 8, "#E9F5EE", 3, 1);
-      bp(gx - 3, gy - 12, "#F4F8FA", 13, 1);
-      bp(gx - 3, gy - 11, "#2E8BC0", 13, 1);
-      bp(gx + 1, gy - 16, "#6BC4F0", 2, 4);
-      bp(gx - 4, gy - 2, "#1A5276", 16, 2);
-      bp(gx - 3, gy - 4, SHARED.coral, 3, 2);
-      bp(gx + 1, gy - 4, "#F3AE4B", 3, 2);
-      bp(gx + 7, gy - 5, "#F4F8FA", 3, 3);
+      rbp(gx, gy - 13, "#2E8BC0", 1, 13);
+      rbp(gx + 4, gy - 13, "#2E8BC0", 1, 13);
+      rbp(gx + 1, gy - 8, "#E9F5EE", 3, 1);
+      rbp(gx - 3, gy - 12, "#F4F8FA", 13, 1);
+      rbp(gx - 3, gy - 11, "#2E8BC0", 13, 1);
+      rbp(gx + 1, gy - 16, "#6BC4F0", 2, 4);
+      rbp(gx - 4, gy - 2, "#1A5276", 16, 2);
+      rbp(gx - 3, gy - 4, SHARED.coral, 3, 2);
+      rbp(gx + 1, gy - 4, "#F3AE4B", 3, 2);
+      rbp(gx + 7, gy - 5, "#F4F8FA", 3, 3);
     }
 
-    // 3c. Unified-grid pixel-art GREEN Black Star Line building (~25% bigger + outer stairs!)
+    // 3c. Black Star Line building
     const bsX = Math.round(W * 0.77);
     const bsY = horizonY - 13;
-    // Wooden stilts foundation anchored to the headland
-    for (const sx of [0, 6, 12, 18, 24]) bp(bsX + sx, bsY + 11, SHARED.woodDk, 1, 3);
-    // Iconic heritage emerald-green two-story wooden facade
-    bp(bsX - 1, bsY, "#2E8B57", 27, 11);
-    bp(bsX + 20, bsY, "#1F633D", 6, 11);
-    // White Victorian double veranda railings & vertical posts
-    bp(bsX - 2, bsY + 5, "#E9F5EE", 29, 1);
-    bp(bsX - 2, bsY + 10, "#164A2B", 29, 1);
-    for (const px of [0, 8, 16, 24]) bp(bsX + px, bsY, "#D5E8DC", 1, 10);
-    // External wooden staircase on the right side
+    for (const sx of [0, 6, 12, 18, 24]) rbp(bsX + sx, bsY + 11, SHARED.woodDk, 1, 3);
+    rbp(bsX - 1, bsY, "#2E8B57", 27, 11);
+    rbp(bsX + 20, bsY, "#1F633D", 6, 11);
+    rbp(bsX - 2, bsY + 5, "#E9F5EE", 29, 1);
+    rbp(bsX - 2, bsY + 10, "#164A2B", 29, 1);
+    for (const px of [0, 8, 16, 24]) rbp(bsX + px, bsY, "#D5E8DC", 1, 10);
     for (let st = 0; st < 6; st++) {
-      bp(bsX + 26 + st, bsY + 5 + st, "#7D5B45", 2, 1);
-      bp(bsX + 26 + st, bsY + 6 + st, SHARED.woodDk, 1, 1);
+      rbp(bsX + 26 + st, bsY + 5 + st, "#7D5B45", 2, 1);
+      rbp(bsX + 26 + st, bsY + 6 + st, SHARED.woodDk, 1, 1);
     }
-    // Corrugated silver-grey zinc gabled roof + central crest
-    bp(bsX - 3, bsY - 1, "#7F938D", 31, 1);
-    bp(bsX - 2, bsY - 2, "#A8BBB5", 29, 1);
-    bp(bsX, bsY - 3, "#6D827B", 25, 1);
-    bp(bsX + 8, bsY - 4, "#2E8B57", 9, 1);
-    bp(bsX + 10, bsY - 5, "#A8BBB5", 5, 1);
-    bp(bsX + 12, bsY - 6, "#E9F5EE", 1, 1);
+    rbp(bsX - 3, bsY - 1, "#7F938D", 31, 1);
+    rbp(bsX - 2, bsY - 2, "#A8BBB5", 29, 1);
+    rbp(bsX, bsY - 3, "#6D827B", 25, 1);
+    rbp(bsX + 8, bsY - 4, "#2E8B57", 9, 1);
+    rbp(bsX + 10, bsY - 5, "#A8BBB5", 5, 1);
+    rbp(bsX + 12, bsY - 6, "#E9F5EE", 1, 1);
 
     // 4. Vivid turquoise Caribbean Sea base & horizon highlight
     const seaH = Math.max(1, H - horizonY);
     for (let y = horizonY; y < H; y++) {
       const d = (y - horizonY) / seaH;
-      const base = d < 0.14 ? C.sea3 : d < 0.4 ? C.sea2 : d < 0.72 ? C.sea1 : C.sea0;
-      const next = d < 0.14 ? C.sea2 : d < 0.4 ? C.sea1 : d < 0.72 ? C.sea0 : C.seaDeep;
+      const base = d < 0.14 ? pal.sea3 : d < 0.4 ? pal.sea2 : d < 0.72 ? pal.sea1 : pal.sea0;
+      const next = d < 0.14 ? pal.sea2 : d < 0.4 ? pal.sea1 : d < 0.72 ? pal.sea0 : pal.seaDeep;
       const localFrac = (d * 3.1) % 1;
       for (let x = 0; x < W; x++) {
-        bp(x, y, dither(x, y, base, next, localFrac * 0.65));
+        rbp(x, y, dither(x, y, base, next, localFrac * 0.65));
       }
     }
-    bp(0, horizonY, C.seaGlint, W, 1);
+    rbp(0, horizonY, pal.seaGlint, W, 1);
     const hlW = Math.round(sunR * 2.8);
-    bp(Math.round(sunX - hlW / 2), horizonY, C.reflectCore, hlW, 1);
+    rbp(Math.round(sunX - hlW / 2), horizonY, pal.reflectCore, hlW, 1);
 
     // 5. Sandy beach peninsula on left
     const waterLine = horizonY + Math.round((H - horizonY) * 0.36);
@@ -370,10 +385,30 @@ export function initHeroScene() {
       const topY = waterLine - Math.round(Math.pow(1 - u, 0.85) * 6);
       const botY = waterLine + Math.round(Math.pow(1 - u, 1.3) * 5) + 1;
       for (let y = topY; y < botY; y++) {
-        bp(x, y, y <= topY + 1 ? SHARED.sandLit : y >= botY - 2 ? SHARED.sandDk : SHARED.sandMid);
+        rbp(x, y, y <= topY + 1 ? SHARED.sandLit : y >= botY - 2 ? SHARED.sandDk : SHARED.sandMid);
       }
     }
+  };
 
+  const getModeBackdrop = (targetMode) => {
+    const key = `${targetMode}:${W}x${H}`;
+    let cached = backdropCache.get(key);
+    if (!cached) {
+      const off = document.createElement("canvas");
+      const octx = off.getContext("2d", { alpha: true });
+      renderBackdropTo(off, octx, targetMode);
+      cached = off;
+      backdropCache.set(key, cached);
+    }
+    return cached;
+  };
+
+  const bakeBackdrop = () => {
+    const cached = getModeBackdrop(mode);
+    bgCanvas.width = W;
+    bgCanvas.height = H;
+    bgCtx.clearRect(0, 0, W, H);
+    bgCtx.drawImage(cached, 0, 0);
     bgDirty = false;
   };
 
@@ -411,6 +446,7 @@ export function initHeroScene() {
       canvas.width = W;
       canvas.height = H;
       ctx.imageSmoothingEnabled = false;
+      clearBackdropCache();
       const horizonY = Math.round(H * (W < 180 ? 0.50 : 0.46));
       layout = {
         horizonY,
@@ -422,8 +458,12 @@ export function initHeroScene() {
     }
   };
 
+  let lastFill = "";
   const p = (x, y, col, w = 1, h = 1) => {
-    ctx.fillStyle = col;
+    if (col !== lastFill) {
+      ctx.fillStyle = col;
+      lastFill = col;
+    }
     ctx.fillRect(x | 0, y | 0, w | 0, h | 0);
   };
 
@@ -658,34 +698,81 @@ export function initHeroScene() {
     }
   };
 
-  const drawCelestialForMode = (targetMode, yOffset = 0, alpha = 1) => {
+  // Cache sun/sunset/moon sprites on tiny offscreen canvases so each frame
+  // draws the celestial body with a single drawImage() instead of hundreds of Math.hypot/fillRect calls.
+  const celestialCache = new Map();
+  const getCelestialSprite = (targetMode) => {
     const pal = PALETTES[targetMode];
-    if (!pal || alpha <= 0.01) return;
-    const { horizonY, sunX, sunY, sunR } = layout;
-    const bodyY = Math.round((targetMode === "day" ? Math.round(horizonY * 0.42) : sunY) + yOffset);
+    if (!pal) return null;
+    const { sunR } = layout;
     const bodyR = targetMode === "day" ? Math.max(7, sunR - 3) : targetMode === "night" ? Math.max(7, sunR - 4) : sunR;
-    const prevAlpha = ctx.globalAlpha;
-    ctx.globalAlpha = prevAlpha * alpha;
-    for (let y = Math.floor(bodyY - bodyR - 2); y <= Math.min(horizonY, Math.ceil(bodyY + bodyR + 2)); y++) {
-      if (y < 0) continue;
-      for (let x = Math.floor(sunX - bodyR - 3); x <= Math.ceil(sunX + bodyR + 3); x++) {
-        const d = Math.hypot((x - sunX) * 0.94, y - bodyY);
+    const key = `${targetMode}:${bodyR}`;
+    const cached = celestialCache.get(key);
+    if (cached) return cached;
+    const pad = Math.ceil(bodyR * 1.45) + 2;
+    const size = pad * 2 + 1;
+    const off = document.createElement("canvas");
+    off.width = size;
+    off.height = size;
+    const octx = off.getContext("2d");
+    const cx = pad;
+    const cy = pad;
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const d = Math.hypot((x - cx) * 0.94, y - cy);
         if (pal.moon) {
-          const cutout = Math.hypot(x - (sunX + bodyR * 0.42), y - (bodyY - bodyR * 0.25));
+          const cutout = Math.hypot(x - (cx + bodyR * 0.42), y - (cy - bodyR * 0.25));
           if (d <= bodyR && cutout >= bodyR * 0.8) {
-            p(x, y, d <= bodyR * 0.72 ? pal.sunCore : pal.sunRim);
+            octx.fillStyle = d <= bodyR * 0.72 ? pal.sunCore : pal.sunRim;
+            octx.fillRect(x, y, 1, 1);
           } else if (d <= bodyR * 1.35 && cutout >= bodyR * 0.8) {
-            if (dither(x, y, 0, 1, 0.25 * (1 - (d - bodyR) / (bodyR * 0.35)))) p(x, y, pal.sunGlow);
+            if (dither(x, y, 0, 1, 0.25 * (1 - (d - bodyR) / (bodyR * 0.35)))) {
+              octx.fillStyle = pal.sunGlow;
+              octx.fillRect(x, y, 1, 1);
+            }
           }
         } else {
-          if (d <= bodyR * 0.62) p(x, y, pal.sunCore);
-          else if (d <= bodyR * 0.92) p(x, y, pal.sunRim);
-          else if (d <= bodyR * 1.22) {
-            if (dither(x, y, 0, 1, 1 - (d - bodyR * 0.92) / (bodyR * 0.3))) p(x, y, pal.sunGlow);
+          if (d <= bodyR * 0.62) {
+            octx.fillStyle = pal.sunCore;
+            octx.fillRect(x, y, 1, 1);
+          } else if (d <= bodyR * 0.92) {
+            octx.fillStyle = pal.sunRim;
+            octx.fillRect(x, y, 1, 1);
+          } else if (d <= bodyR * 1.22) {
+            if (dither(x, y, 0, 1, 1 - (d - bodyR * 0.92) / (bodyR * 0.3))) {
+              octx.fillStyle = pal.sunGlow;
+              octx.fillRect(x, y, 1, 1);
+            }
           }
         }
       }
     }
+    const entry = { canvas: off, pad, bodyR };
+    celestialCache.set(key, entry);
+    return entry;
+  };
+
+  const drawCelestialForMode = (targetMode, yOffset = 0, alpha = 1) => {
+    if (alpha <= 0.01) return;
+    const sprite = getCelestialSprite(targetMode);
+    if (!sprite) return;
+    const { horizonY, sunX, sunY } = layout;
+    const { bodyR, pad } = sprite;
+    // Keep the full crescent moon & daytime sun completely above the horizon
+    // (never sunk/clipped); only the sunset sun rests on the horizon line.
+    const baseBodyY =
+      targetMode === "sunset"
+        ? sunY
+        : Math.max(bodyR + 3, Math.min(horizonY - bodyR - 4, Math.round(horizonY * 0.38)));
+    const bodyY = Math.round(baseBodyY + yOffset);
+    const maxDrawY = targetMode === "sunset" ? horizonY : horizonY - 3;
+    const dx = Math.round(sunX - pad);
+    const dy = Math.round(bodyY - pad);
+    const clipH = Math.min(sprite.canvas.height, maxDrawY - dy + 1);
+    if (clipH <= 0) return;
+    const prevAlpha = ctx.globalAlpha;
+    ctx.globalAlpha = prevAlpha * alpha;
+    ctx.drawImage(sprite.canvas, 0, 0, sprite.canvas.width, clipH, dx, dy, sprite.canvas.width, clipH);
     ctx.globalAlpha = prevAlpha;
   };
 
@@ -693,7 +780,9 @@ export function initHeroScene() {
     if (bgDirty) bakeBackdrop();
     const sec = nowMs / 1000;
     const { horizonY, sunX, sunR } = layout;
+    lastFill = "";
 
+    ctx.clearRect(0, 0, W, H);
     let mix = 1;
     if (prevMode && !reducedMotion()) {
       mix = Math.min(1, Math.max(0, (nowMs - transStart) / TRANS_MS));
@@ -747,11 +836,18 @@ export function initHeroScene() {
     if (!document.hidden && inView) startLoop();
   });
 
-  // Sync smoothly via custom theme event (respects real Costa Rica hour when returning to light!)
+  // Sync smoothly across all 3 modes (day / sunset / night) via custom theme event
   window.addEventListener("casa-limon:theme", (event) => {
+    const explicitSky = event.detail?.sky;
     const isDark = Boolean(event.detail?.dark);
-    const realMode = modeForHour(getCostaRicaHour());
-    const targetMode = isDark ? "night" : (realMode === "sunset" ? "sunset" : "day");
+    const targetMode =
+      explicitSky === "day" || explicitSky === "sunset" || explicitSky === "night"
+        ? explicitSky
+        : isDark
+          ? "night"
+          : modeForHour(getCostaRicaHour()) === "sunset"
+            ? "sunset"
+            : "day";
     if (mode !== targetMode) applyMode(targetMode);
   });
 
@@ -761,6 +857,20 @@ export function initHeroScene() {
   host.dataset.lit = String(lightsOn);
   render(performance.now());
   startLoop();
+
+  // Pre-warm the other two sky backdrops & celestial sprites during idle time
+  // so every day / sunset / night switch runs with 0 ms bake lag.
+  const prewarm = () => {
+    for (const m of ["day", "sunset", "night"]) {
+      getModeBackdrop(m);
+      getCelestialSprite(m);
+    }
+  };
+  if (typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(prewarm, { timeout: 1500 });
+  } else {
+    window.setTimeout(prewarm, 400);
+  }
 
   if (typeof ResizeObserver === "function") {
     const ro = new ResizeObserver(() => {
