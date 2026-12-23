@@ -34,7 +34,11 @@ export function initTheme() {
   };
 
   const applySmooth = (theme, persist = false) => {
+    // View Transitions snapshots crop slightly above iOS Safari's floating bottom bar
+    // and flash a flat rectangle during the fade, so use it on desktop pointers only.
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const canVT =
+      finePointer &&
       typeof document.startViewTransition === "function" &&
       !reducedMotion();
     if (canVT) {
