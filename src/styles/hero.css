@@ -100,7 +100,7 @@
 
 @keyframes cl-win-glow {
   0%, 100% { fill: #ffe6a0; }
-  50%      { fill: #164a2b; }
+  50%      { fill: #16354a; }
 }
 
 @media (prefers-reduced-motion: reduce) {

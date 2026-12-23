@@ -58,18 +58,44 @@ const hexToRgb = (h) => {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 };
 const PALETTE = [...new Set([...HEX_PALETTE, ...Object.values(PAL)].map((h) => h.toUpperCase()))].map(hexToRgb);
-const SKY = [22, 74, 43]; // #164A2B
-// The six open-sea colors of sampleCaribbeanSea (jetty-art.js), used to recognize water.
+const SKY = [22, 74, 43]; // #164A2B (source backup sky, kept for clean/WASM passes)
+// Target Caribbean blue sky (exact topBg of hero day palette in hero-scene.js).
+const SKY_BLUE = [15, 94, 142]; // #0F5E8E
+// The six open-sea colors of the source backup, used to recognize water during clean().
 const SEA = [
   [60, 136, 114], [40, 108, 91], [26, 83, 70], [19, 66, 52], [16, 58, 34], [10, 40, 23],
+];
+// Target Caribbean blue day sea ramp (mirrors sampleCaribbeanSea in jetty-art.js).
+const SEA_BLUE = [
+  [53, 201, 200], [27, 170, 178], [15, 136, 155], [10, 107, 130], [7, 83, 106], [6, 56, 78],
 ];
 
 // ── Pixel helpers ───────────────────────────────────────────────────────────────
 const pack = (r, g, b) => (r << 16) | (g << 8) | b;
+const SEA_REMAP = new Map([
+  [pack(60, 136, 114), pack(53, 201, 200)],   // #3C8872 -> #35C9C8 (sea3)
+  [pack(40, 108, 91), pack(27, 170, 178)],    // #286C5B -> #1BAAB2 (sea2)
+  [pack(26, 83, 70), pack(15, 136, 155)],     // #1A5346 -> #0F889B (sea1)
+  [pack(19, 66, 52), pack(10, 107, 130)],     // #134234 -> #0A6B82 (sea0)
+  [pack(16, 58, 34), pack(7, 83, 106)],       // #103A22 -> #07536A (seaDeep)
+  [pack(10, 40, 23), pack(6, 56, 78)],        // #0A2817 -> #06384E (abyss)
+]);
+// Extra reflection tints only remapped inside the lower open water (y >= 106)
+// so trees, grass, and building facades stay untouched.
+const WATER_REFLECT_REMAP = new Map([
+  [pack(91, 166, 143), pack(118, 209, 236)],  // #5BA68F -> #76D1EC
+  [pack(126, 214, 205), pack(162, 244, 236)], // #7ED6CD -> #A2F4EC
+  [pack(22, 74, 43), pack(7, 83, 106)],       // #164A2B -> #07536A
+  [pack(35, 100, 59), pack(10, 107, 130)],    // #23643B -> #0A6B82
+  [pack(63, 145, 105), pack(27, 170, 178)],   // #3F9169 -> #1BAAB2
+  [pack(62, 94, 62), pack(15, 104, 128)],     // #3E5E3E -> #0F6880
+]);
 const unpack = (k) => [(k >> 16) & 255, (k >> 8) & 255, k & 255];
 const same = (a, b) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
 const isSky = (c) => same(c, SKY);
+const isSkyBlue = (c) => same(c, SKY_BLUE);
 const isSea = (c) => SEA.some((s) => same(s, c));
+const isSeaBlue = (c) => SEA_BLUE.some((s) => same(s, c));
 // Perceptual distance: green weighs most, blue least.
 const dist = (a, b) => {
   const dr = a[0] - b[0], dg = a[1] - b[1], db = a[2] - b[2];
@@ -622,6 +648,325 @@ function tightenLit(litRgb, duskRgb) {
 }
 tightenLit(litOut, duskOut);
 
+// Remap the green sky & sea to the hero's daytime Caribbean blue palette while
+// preserving tropical greens inside foliage, palms, and the WOLABA sign.
+function recolorToCaribbeanBlue(rgb, tag) {
+  const skyKey = pack(...SKY);
+  const skyBlueKey = pack(...SKY_BLUE);
+  let skyPx = 0, seaPx = 0, reflectPx = 0;
+
+  // 1) Sky: every #164A2B above the shoreline (y < 104) becomes #0F5E8E so both
+  //    open sky and tiny enclosed sky gaps in stadium towers/palm fronds match.
+  //    (Real foliage uses #16381C / #225023 / #326B2B / #3E5E3E, never #164A2B.)
+  //    Also clear stray green sky-noise dots floating in open sky above Correos.
+  const straySkyNoise = new Set([pack(16, 58, 34), pack(19, 66, 52)]); // #103A22, #134234
+  for (let y = 0; y < 104; y++) {
+    for (let x = 0; x < JETTY_W; x++) {
+      const i = y * JETTY_W + x;
+      if (rgb[i] === skyKey) {
+        rgb[i] = skyBlueKey;
+        skyPx++;
+      } else if (y < 33 && x >= 390 && x < 460 && straySkyNoise.has(rgb[i])) {
+        rgb[i] = skyBlueKey;
+        skyPx++;
+      }
+    }
+  }
+
+  // 1b) Stadium floodlight halo (lit mode only): the backup blended yellow light
+  //     over green sky (#3E5E3E, #225023, #6D7B4A, #968B50). Re-tint that outer
+  //     halo to Caribbean blue glow tones so it melts naturally into #0F5E8E sky.
+  if (tag === "lit") {
+    const haloRemap = new Map([
+      [pack(34, 80, 35), pack(21, 112, 163)],  // #225023 -> #1570A3
+      [pack(62, 94, 62), pack(49, 112, 173)],  // #3E5E3E -> #3170AD
+      [pack(109, 123, 74), pack(75, 131, 160)], // #6D7B4A -> #4B83A0
+      [pack(150, 139, 80), pack(124, 179, 203)], // #968B50 -> #7CB3CB
+      [pack(19, 66, 52), pack(15, 94, 142)],   // #134234 -> #0F5E8E
+      [pack(16, 58, 34), pack(15, 94, 142)],   // #103A22 -> #0F5E8E
+      [pack(22, 56, 28), pack(15, 94, 142)],   // #16381C -> #0F5E8E
+    ]);
+    for (let y = 0; y < 32; y++) {
+      for (let x = 580; x < 676; x++) {
+        const i = y * JETTY_W + x;
+        const m = haloRemap.get(rgb[i]);
+        if (m !== undefined) rgb[i] = m;
+      }
+    }
+  }
+
+  // 1c) Sky-fringe cleanup: the original green sky left quantized fringe pixels
+  //     (#0A2817, #103A22, #134234, #1A5346, #1E5836, #23643B, #2E7449) hugging
+  //     the silhouettes of palms, the cruise ship, pier, kiosk, and towers.
+  //     Peel only pixels of that emerald sky ramp that touch #0F5E8E sky, while
+  //     protecting the WOLABA rasta flag/sign lettering and building facades.
+  const emeraldFringe = new Set([
+    pack(10, 40, 23),  // #0A2817
+    pack(16, 58, 34),  // #103A22
+    pack(19, 66, 52),  // #134234
+    pack(26, 83, 70),  // #1A5346
+    pack(30, 88, 54),  // #1E5836
+    pack(35, 100, 59), // #23643B
+    pack(46, 116, 73), // #2E7449
+  ]);
+  const isProtectedFromFringe = (x, y) => {
+    // Protect WOLABA rasta flag + lettering
+    if (x >= 890 && x <= 956 && y >= 55 && y <= 84) return true;
+    // Protect Black Star Line facade
+    if (x >= 488 && x <= 576 && y >= 48 && y <= 98) return true;
+    // Protect Edificio de Correos facade
+    if (x >= 392 && x <= 478 && y >= 44 && y <= 98) return true;
+    // Protect Pollos Cyro's
+    if (x >= 680 && x <= 740 && y >= 55 && y <= 98) return true;
+    // Protect Estadio stands interior
+    if (x >= 584 && x <= 670 && y >= 42 && y <= 98) return true;
+    return false;
+  };
+  let fringePx = 0;
+  for (let pass = 0; pass < 6; pass++) {
+    const toClear = [];
+    for (let y = 1; y < 98; y++) {
+      for (let x = 1; x < JETTY_W - 1; x++) {
+        if (isProtectedFromFringe(x, y)) continue;
+        const i = y * JETTY_W + x;
+        if (!emeraldFringe.has(rgb[i])) continue;
+        const n4Sky =
+          (rgb[i - 1] === skyBlueKey ? 1 : 0) +
+          (rgb[i + 1] === skyBlueKey ? 1 : 0) +
+          (rgb[i - JETTY_W] === skyBlueKey ? 1 : 0) +
+          (rgb[i + JETTY_W] === skyBlueKey ? 1 : 0);
+        const n8Sky = n4Sky +
+          (rgb[i - JETTY_W - 1] === skyBlueKey ? 1 : 0) +
+          (rgb[i - JETTY_W + 1] === skyBlueKey ? 1 : 0) +
+          (rgb[i + JETTY_W - 1] === skyBlueKey ? 1 : 0) +
+          (rgb[i + JETTY_W + 1] === skyBlueKey ? 1 : 0);
+        if (n4Sky >= 1 || n8Sky >= 2) toClear.push(i);
+      }
+    }
+    if (!toClear.length) break;
+    for (const i of toClear) { rgb[i] = skyBlueKey; fringePx++; }
+  }
+
+  // Also clear isolated 1-2 px stray green dots sitting directly inside open sky
+  // around the cruise ship (muelle_limon) and right of the ship, where no real
+  // foliage exists.
+  const shipGreenDots = new Set([
+    ...emeraldFringe,
+    pack(22, 56, 28),  // #16381C
+    pack(34, 80, 35),  // #225023
+    pack(59, 131, 84), // #3B8354
+    pack(62, 94, 62),  // #3E5E3E
+  ]);
+  for (let pass = 0; pass < 2; pass++) {
+    const toClear = [];
+    for (let y = 50; y < 95; y++) {
+      for (let x = 152; x < 268; x++) {
+        const i = y * JETTY_W + x;
+        if (!shipGreenDots.has(rgb[i])) continue;
+        let skyN = 0;
+        for (const [dx, dy] of N8) {
+          if (rgb[(y + dy) * JETTY_W + (x + dx)] === skyBlueKey) skyN++;
+        }
+        if (skyN >= 4) toClear.push(i);
+      }
+    }
+    for (const i of toClear) { rgb[i] = skyBlueKey; fringePx++; }
+  }
+
+  // 1d) Quiosco del Parque Vargas arches & Estadio Juan Gobán roof/tower gaps:
+  //     the open background visible through the three kiosk arches and under
+  //     the stadium roof/lattice still carries the old emerald green. Remap it
+  //     to deep Caribbean blue (#0F5E8E / #1570A3) so they look out onto sky.
+  const kioskArchRemap = new Map([
+    [pack(59, 131, 84), pack(21, 112, 163)],  // #3B8354 -> #1570A3
+    [pack(46, 116, 73), pack(15, 94, 142)],   // #2E7449 -> #0F5E8E
+    [pack(35, 100, 59), pack(15, 94, 142)],   // #23643B -> #0F5E8E
+    [pack(30, 88, 54), pack(15, 94, 142)],    // #1E5836 -> #0F5E8E
+    [pack(26, 83, 70), pack(15, 94, 142)],    // #1A5346 -> #0F5E8E
+    [pack(19, 66, 52), pack(15, 94, 142)],    // #134234 -> #0F5E8E
+    [pack(16, 58, 34), pack(15, 94, 142)],    // #103A22 -> #0F5E8E
+    [pack(10, 40, 23), pack(15, 94, 142)],    // #0A2817 -> #0F5E8E
+  ]);
+  for (let y = 62; y <= 92; y++) {
+    for (let x = 304; x <= 347; x++) {
+      const i = y * JETTY_W + x;
+      const m = kioskArchRemap.get(rgb[i]);
+      if (m !== undefined) { rgb[i] = m; fringePx++; }
+    }
+  }
+  // Estadio Juan Gobán lattice towers & open gap under the roof (y=8..66)
+  const stadiumGapRemap = new Map([
+    ...kioskArchRemap,
+    [pack(34, 80, 35), pack(15, 94, 142)],   // #225023 -> #0F5E8E
+    [pack(22, 56, 28), pack(15, 94, 142)],   // #16381C -> #0F5E8E
+    [pack(62, 94, 62), pack(15, 94, 142)],   // #3E5E3E -> #0F5E8E
+  ]);
+  for (let y = 8; y <= 66; y++) {
+    for (let x = 584; x <= 670; x++) {
+      // Only inside the two lattice towers (y < 42) or the dark open band right
+      // beneath the roof (y = 53..65), leaving the stands & lower grass alone.
+      if (y >= 42 && y < 53) continue;
+      if (y >= 53 && y <= 65 && (x < 588 || x > 666)) continue;
+      const i = y * JETTY_W + x;
+      const m = stadiumGapRemap.get(rgb[i]);
+      if (m !== undefined) { rgb[i] = m; fringePx++; }
+    }
+  }
+
+  // 2) Open sea: remap the 6 sea ramp colors inside the water regions.
+  for (let y = 68; y < JETTY_H; y++) {
+    for (let x = 0; x < JETTY_W; x++) {
+      const inWaterZone =
+        y >= 106 ||
+        (y >= 96 && x < 260) ||
+        (y >= 68 && x >= 746);
+      if (!inWaterZone) continue;
+      const i = y * JETTY_W + x;
+      const mapped = SEA_REMAP.get(rgb[i]);
+      if (mapped !== undefined) {
+        rgb[i] = mapped;
+        seaPx++;
+        continue;
+      }
+      if (y >= 106) {
+        const refMapped = WATER_REFLECT_REMAP.get(rgb[i]);
+        if (refMapped !== undefined) {
+          rgb[i] = refMapped;
+          reflectPx++;
+        }
+      }
+    }
+  }
+
+  // 3) Re-lock the outermost sea columns on the new Caribbean blue sampleCaribbeanSea
+  //    so buildWideBackdrop ultrawide wings stay 100% seamless.
+  for (let y = 96; y < JETTY_H; y++) rgb[y * JETTY_W] = pack(...sampleCaribbeanSea(0, y, "left"));
+  for (let y = 68; y < JETTY_H; y++) rgb[y * JETTY_W + (JETTY_W - 1)] = pack(...sampleCaribbeanSea(JETTY_W - 1, y, "right"));
+
+  log(`  [${tag}] caribbean blue remap: sky ${skyPx} px, fringe ${fringePx} px, sea ${seaPx} px, reflect ${reflectPx} px`);
+}
+recolorToCaribbeanBlue(duskOut, "dusk");
+recolorToCaribbeanBlue(litOut, "lit");
+
+// Clean muddy old-green/grey reflection blobs under the seawall (x=260..755, y=108..143)
+// and paint crisp, shimmering pixel-art light reflections on the Caribbean blue water
+// in lit mode aligned directly beneath every real light source.
+function rebuildWaterReflections(duskRgb, litRgb) {
+  const muddyWater = new Set([
+    pack(67, 80, 70),   // #435046
+    pack(100, 114, 103), // #647267
+    pack(139, 153, 142), // #8B998E
+    pack(44, 53, 47),   // #2C352F
+    pack(109, 123, 74), // #6D7B4A
+    pack(150, 139, 80), // #968B50
+    pack(34, 80, 35),   // #225023
+    pack(22, 56, 28),   // #16381C
+    pack(30, 88, 54),   // #1E5836
+    pack(46, 116, 73),  // #2E7449
+    pack(59, 131, 84),  // #3B8354
+    pack(62, 94, 62),   // #3E5E3E
+    pack(15, 104, 128), // #0F6880
+    pack(182, 193, 181), // #B6C1B5
+    pack(217, 210, 191), // #D9D2BF
+    pack(164, 123, 65), // #A47B41
+    pack(209, 170, 98), // #D1AA62
+    pack(133, 83, 46),  // #85532E
+    pack(124, 58, 34),  // #7C3A22
+    pack(179, 82, 45),  // #B3522D
+    pack(223, 117, 62), // #DF753E
+  ]);
+
+  const seaColorAt = (x, y) => sampleCaribbeanSea(x, y, x < 576 ? "left" : "right");
+
+  // 1) Scrub muddy blobs out of the seawall water band in BOTH dusk and lit
+  //    so the Caribbean sea reads clean and crisp everywhere.
+  for (let y = 108; y < JETTY_H; y++) {
+    for (let x = 258; x < 756; x++) {
+      const i = y * JETTY_W + x;
+      if (muddyWater.has(duskRgb[i])) duskRgb[i] = pack(...seaColorAt(x, y));
+      if (muddyWater.has(litRgb[i])) litRgb[i] = pack(...seaColorAt(x, y));
+    }
+  }
+
+  // 2) Paint delicate, airy horizontal ripple reflections in lit mode only.
+  //    Using broken scanlines with gaps of real sea water + aqua-tinted fade
+  //    so reflections feel genuinely inside the Caribbean waves (never blocky).
+  const REFLECT_COLS = [
+    // Muelle Alemán dock lamps
+    { cx: 186, y0: 112, len: 9, halfW: 2, ramp: ["#FFE6A0", "#76D1EC", "#35C9C8"] },
+    { cx: 220, y0: 112, len: 9, halfW: 2, ramp: ["#FFE6A0", "#76D1EC", "#35C9C8"] },
+    // Parque Vargas streetlamps & golden kiosk arches
+    { cx: 277, y0: 110, len: 10, halfW: 2, ramp: ["#FFE6A0", "#F3AE4B", "#35C9C8"] },
+    { cx: 289, y0: 110, len: 10, halfW: 2, ramp: ["#FFE6A0", "#F3AE4B", "#35C9C8"] },
+    { cx: 314, y0: 110, len: 16, halfW: 3, ramp: ["#FFF6DE", "#FFE6A0", "#35C9C8"] },
+    { cx: 326, y0: 110, len: 19, halfW: 4, ramp: ["#FFF6DE", "#FFE6A0", "#76D1EC"] },
+    { cx: 339, y0: 110, len: 16, halfW: 3, ramp: ["#FFF6DE", "#FFE6A0", "#35C9C8"] },
+    { cx: 363, y0: 110, len: 10, halfW: 2, ramp: ["#FFE6A0", "#F3AE4B", "#35C9C8"] },
+    // Edificio de Correos (5 upper lit windows)
+    { cx: 400, y0: 110, len: 14, halfW: 2, ramp: ["#FFE6A0", "#76D1EC", "#35C9C8"] },
+    { cx: 418, y0: 110, len: 15, halfW: 2, ramp: ["#FFF6DE", "#FFE6A0", "#35C9C8"] },
+    { cx: 435, y0: 110, len: 15, halfW: 2, ramp: ["#FFF6DE", "#FFE6A0", "#35C9C8"] },
+    { cx: 452, y0: 110, len: 15, halfW: 2, ramp: ["#FFF6DE", "#FFE6A0", "#35C9C8"] },
+    { cx: 469, y0: 110, len: 14, halfW: 2, ramp: ["#FFE6A0", "#76D1EC", "#35C9C8"] },
+    // Black Star Line veranda lanterns & doorways
+    { cx: 505, y0: 110, len: 13, halfW: 2, ramp: ["#FFE6A0", "#A2F4EC", "#35C9C8"] },
+    { cx: 521, y0: 110, len: 14, halfW: 2, ramp: ["#FFE6A0", "#A2F4EC", "#35C9C8"] },
+    { cx: 540, y0: 110, len: 14, halfW: 2, ramp: ["#FFE6A0", "#A2F4EC", "#35C9C8"] },
+    { cx: 558, y0: 110, len: 13, halfW: 2, ramp: ["#FFE6A0", "#A2F4EC", "#35C9C8"] },
+    // Estadio Juan Gobán twin floodlight towers + press box (cool aqua shimmer)
+    { cx: 594, y0: 110, len: 22, halfW: 4, ramp: ["#E7FBF9", "#A2F4EC", "#76D1EC"] },
+    { cx: 627, y0: 110, len: 13, halfW: 3, ramp: ["#FFF6DE", "#A2F4EC", "#35C9C8"] },
+    { cx: 656, y0: 110, len: 22, halfW: 4, ramp: ["#E7FBF9", "#A2F4EC", "#76D1EC"] },
+    // Pollos Cyro's warm storefront & neon red/gold sign
+    { cx: 694, y0: 110, len: 12, halfW: 2, ramp: ["#FFE6A0", "#F3AE4B", "#35C9C8"] },
+    { cx: 712, y0: 110, len: 15, halfW: 3, ramp: ["#FFF6DE", "#FFE6A0", "#F3AE4B"] },
+    { cx: 730, y0: 110, len: 12, halfW: 2, ramp: ["#FFE6A0", "#F3AE4B", "#35C9C8"] },
+  ];
+
+  // Clear any old lit-only water residue left in the seawall band before painting fresh ripples
+  for (let y = 108; y < JETTY_H; y++) {
+    for (let x = 258; x < 756; x++) {
+      const i = y * JETTY_W + x;
+      if (litRgb[i] !== duskRgb[i]) {
+        litRgb[i] = pack(...seaColorAt(x, y));
+      }
+    }
+  }
+
+  let painted = 0;
+  for (const col of REFLECT_COLS) {
+    const [cHi, cMid, cLow] = col.ramp.map((h) => pack(...hexToRgb(h)));
+    for (let row = 0; row < col.len; row++) {
+      const y = col.y0 + row;
+      if (y >= JETTY_H - 2) break;
+      const t = row / col.len;
+      // Leave horizontal sea scanline gaps on alternating rows so the wave pattern breathes
+      if (row % 2 === 1 && (t > 0.25 || ((row + col.cx) % 3 !== 0))) continue;
+      if (t > 0.68 && ((row + col.cx) % 2 === 1)) continue;
+      const shift = Math.round(Math.sin(row * 1.6 + col.cx * 0.31) * (t < 0.3 ? 1.0 : 1.8));
+      const span = Math.max(1, Math.round(col.halfW * (1 - t * 0.72)));
+      for (let dx = -span; dx <= span; dx++) {
+        const x = col.cx + shift + dx;
+        if (x < 1 || x >= JETTY_W - 1) continue;
+        // Break solid bars into organic horizontal glints
+        const edgeRatio = Math.abs(dx) / Math.max(1, span);
+        if (edgeRatio > 0.65 && ((x + y) & 1) === 1) continue;
+        if (t > 0.35 && Math.abs(dx) > 1 && ((x * 5 + y * 3) % 4 === 0)) continue;
+        const i = y * JETTY_W + x;
+        litRgb[i] =
+          edgeRatio < 0.35 && t < 0.32
+            ? cHi
+            : t < 0.65 && edgeRatio < 0.75
+              ? cMid
+              : cLow;
+        painted++;
+      }
+    }
+  }
+  log(`  [lit] clean water reflections painted: ${painted} px`);
+}
+rebuildWaterReflections(duskOut, litOut);
+
 const after = { dusk: metrics(dusk, duskOut), lit: metrics(lit, litOut) };
 
 // ── Write the cleaned composites ───────────────────────────────────────────────
@@ -634,7 +979,7 @@ await savePng(litOut, lit.alpha, JETTY_W, JETTY_H, OUT_LIT);
 // those same colors (window glass, hull shadow) stay with the landmark.
 await mkdir(OUT_REVIEW, { recursive: true });
 await mkdir(OUT_SCENE, { recursive: true });
-const isBackgroundColor = (c) => isSky(c) || isSea(c);
+const isBackgroundColor = (c) => isSkyBlue(c) || isSeaBlue(c);
 
 function cutLayer(rgb, box) {
   const { x: bx, y: by, w: bw, h: bh } = box;
@@ -678,7 +1023,7 @@ function cutLayer(rgb, box) {
   let kept = 0;
   for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
     const i = y * bw + x;
-    if (!seen[i] || !isSky(unpack(layer[i]))) continue;
+    if (!seen[i] || !isSkyBlue(unpack(layer[i]))) continue;
     if (gap(x, y, -1, 0, 2) > 2 || gap(x, y, 1, 0, 2) > 2) continue;
     if (gap(x, y, 0, -1, 3) > 3 || gap(x, y, 0, 1, 3) > 3) continue;
     seen[i] = 0;
@@ -767,7 +1112,7 @@ function buildPartFrames(spec, base) {
         if (!dx) continue;
         const row = y * bw;
         const mask = [];
-        for (let x = 0; x < bw; x++) if (!isSky(unpack(out[row + x]))) mask.push(x);
+        for (let x = 0; x < bw; x++) if (!isSkyBlue(unpack(out[row + x]))) mask.push(x);
         if (!mask.length) continue;
         const min = mask[0], max = mask[mask.length - 1];
         const src = mask.map((x) => out[row + x]);

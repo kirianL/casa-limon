@@ -5,12 +5,15 @@ import { loadImage } from "./media.js";
 import {
   JETTY_W,
   JETTY_H,
+  SKY_PAD,
+  SCENE_H,
   HORIZON_Y,
   LANDMARKS,
   COAST_ZONES,
   PAL,
   createCanvasPainter,
   buildWideBackdrop,
+  drawCelestialBody,
   drawLancha,
   drawPelican,
   drawHoverBrackets,
@@ -53,6 +56,7 @@ export function initJetty() {
     canvasW: JETTY_W,
     worldX: 0,
     lit: false,
+    litMix: 0,
     tourActive: false,
     tourDir: -1, // -1 sweeps cameraPanX from +maxPan (left coast) toward -maxPan (right coast)
     pelicansBoost: false,
@@ -95,6 +99,7 @@ export function initJetty() {
     lightsBtn?.setAttribute("aria-pressed", String(state.lit));
     tourBtn?.setAttribute("aria-pressed", String(state.tourActive));
     scene.classList.toggle("is-on", state.lit);
+    document.documentElement.classList.toggle("is-jetty-lit", state.lit);
   };
 
   const updatePanBounds = (rect = canvas.getBoundingClientRect()) => {
@@ -102,9 +107,9 @@ export function initJetty() {
       state.bounds = { scale: 1, offsetX: 0, offsetY: 0, maxPan: 0, ready: false };
       return state.bounds;
     }
-    const scale = Math.max(rect.width / state.canvasW, rect.height / JETTY_H);
+    const scale = Math.max(rect.width / state.canvasW, rect.height / SCENE_H);
     const offsetX = (rect.width - state.canvasW * scale) * 0.5;
-    const offsetY = rect.height - JETTY_H * scale;
+    const offsetY = rect.height - SCENE_H * scale;
     const visibleW = rect.width / scale;
     const maxPan = Math.max(0, (JETTY_W - visibleW) * 0.5);
     state.bounds = { scale, offsetX, offsetY, maxPan, ready: true };
@@ -148,15 +153,16 @@ export function initJetty() {
   };
 
   const stars = [
-    { x: 52, y: 12, phase: 0.2 },
-    { x: 162, y: 16, phase: 1.7 },
-    { x: 288, y: 10, phase: 2.9 },
-    { x: 432, y: 15, phase: 0.8 },
-    { x: 544, y: 11, phase: 3.4 },
-    { x: 702, y: 16, phase: 2.1 },
-    { x: 836, y: 12, phase: 4.0 },
-    { x: 968, y: 18, phase: 1.1 },
-    { x: 1094, y: 13, phase: 2.6 },
+    { x: 52, y: -26, phase: 0.2 },
+    { x: 162, y: -18, phase: 1.7 },
+    { x: 288, y: -28, phase: 2.9 },
+    { x: 432, y: -22, phase: 0.8 },
+    { x: 544, y: -30, phase: 3.4 },
+    { x: 702, y: -16, phase: 2.1 },
+    { x: 938, y: -26, phase: 1.1 },
+    { x: 1094, y: -20, phase: 2.6 },
+    { x: 120, y: 12, phase: 4.0 },
+    { x: 968, y: 14, phase: 0.5 },
   ];
 
   const fireflies = [
@@ -177,6 +183,7 @@ export function initJetty() {
       state.starT += dt * 1.4;
     },
     render() {
+      if (!state.lit) return;
       for (const s of stars) {
         if (Math.sin(state.starT + s.phase) > 0.35) {
           painter.set(s.x, s.y, "blue2");
@@ -217,10 +224,12 @@ export function initJetty() {
     render() {
       const step = Math.floor(state.waveT);
       const span = Math.max(JETTY_W, state.canvasW);
+      const hiCol = state.lit ? "#4DB3C9" : "tealHi";
+      const loCol = state.lit ? "#185E80" : "teal";
       for (let i = 0; i < 12; i++) {
         const sx = -state.worldX + ((step * 17 + i * 71) % Math.max(120, span - 14));
         const sy = HORIZON_Y + 5 + ((i * 7 + step) % 18);
-        painter.hline(sx, sx + 2, sy, sy < 118 ? "tealHi" : "teal");
+        painter.hline(sx, sx + 2, sy, sy < 118 ? hiCol : loCol);
       }
       for (const r of state.ripples) {
         const rad = Math.round(2 + r.age * 13);
@@ -463,26 +472,48 @@ export function initJetty() {
   const sprites = [partsSprite, starsSprite, firefliesSprite, wavesSprite, microDetailsSprite, lanchaSprite, pelicansSprite];
 
   const rebuildBackdrops = () => {
-    if (state.duskImg) state.offBackdrop = buildWideBackdrop(state.canvasW, state.duskImg);
-    if (state.litImg) state.litBackdrop = buildWideBackdrop(state.canvasW, state.litImg);
+    if (state.duskImg) state.offBackdrop = buildWideBackdrop(state.canvasW, state.duskImg, false);
+    if (state.litImg) state.litBackdrop = buildWideBackdrop(state.canvasW, state.litImg, true);
   };
 
   const renderFrame = () => {
-    context.clearRect(0, 0, state.canvasW, JETTY_H);
+    context.clearRect(0, 0, state.canvasW, SCENE_H);
     const pan = Math.round(state.cameraPanX);
+    const mix = reducedQuery.matches ? (state.lit ? 1 : 0) : state.litMix;
     if (pan !== 0) {
-      context.fillStyle = PAL.ocean;
-      context.fillRect(0, 0, state.canvasW, HORIZON_Y);
-      context.fillStyle = PAL.tide;
-      context.fillRect(0, HORIZON_Y, state.canvasW, JETTY_H - HORIZON_Y);
+      context.fillStyle = mix >= 0.5 ? "#0f2d54" : PAL.ocean;
+      context.fillRect(0, 0, state.canvasW, SKY_PAD + HORIZON_Y);
+      context.fillStyle = mix >= 0.5 ? "#041224" : PAL.tide;
+      context.fillRect(0, SKY_PAD + HORIZON_Y, state.canvasW, JETTY_H - HORIZON_Y);
     }
-    const backdrop = state.lit && state.litBackdrop ? state.litBackdrop : state.offBackdrop;
     context.save();
     context.translate(pan, 0);
-    if (backdrop) {
-      context.drawImage(backdrop, 0, 0);
+    if (state.offBackdrop && state.litBackdrop && mix > 0.005 && mix < 0.995) {
+      context.drawImage(state.offBackdrop, 0, 0);
+      context.globalAlpha = mix;
+      context.drawImage(state.litBackdrop, 0, 0);
+      context.globalAlpha = 1;
+    } else {
+      const backdrop = mix >= 0.5 && state.litBackdrop ? state.litBackdrop : state.offBackdrop;
+      if (backdrop) {
+        context.drawImage(backdrop, 0, 0);
+      }
     }
-    context.translate(state.worldX, 0);
+    // Sequential sun-set / moon-rise handoff so the two sprites never overlap.
+    if (mix < 0.48) {
+      const p = mix / 0.48; // 0 = high day sun, 1 = setting sun
+      const ease = p * p;
+      context.globalAlpha = 1 - ease;
+      drawCelestialBody(context, state.canvasW, false, ease * 22);
+      context.globalAlpha = 1;
+    } else if (mix > 0.52) {
+      const p = (1 - mix) / 0.48; // 0 = high night moon, 1 = rising moon
+      const ease = p * p;
+      context.globalAlpha = 1 - ease;
+      drawCelestialBody(context, state.canvasW, true, ease * 22);
+      context.globalAlpha = 1;
+    }
+    context.translate(state.worldX, SKY_PAD);
     for (const sp of sprites) sp.render();
     const boxId = state.hoveredId || state.selectedId;
     if (boxId) {
@@ -495,15 +526,15 @@ export function initJetty() {
   const syncCanvasWidth = () => {
     const rect = scene.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
-    const targetW = Math.min(2048, Math.max(JETTY_W, Math.ceil(rect.width / (rect.height / JETTY_H))));
+    const targetW = Math.min(2048, Math.max(JETTY_W, Math.ceil(rect.width / (rect.height / SCENE_H))));
     const resized = targetW !== state.canvasW || !state.offBackdrop;
     state.canvasW = targetW;
     state.worldX = Math.max(0, Math.floor((targetW - JETTY_W) / 2));
     if (resized) {
       canvas.width = targetW;
-      canvas.height = JETTY_H;
+      canvas.height = SCENE_H;
       context.imageSmoothingEnabled = false;
-      painter = createCanvasPainter(context, -state.worldX, targetW - state.worldX, JETTY_H);
+      painter = createCanvasPainter(context, -state.worldX, targetW - state.worldX, JETTY_H, -SKY_PAD);
       rebuildBackdrops();
     }
     const { maxPan } = updatePanBounds();
@@ -528,6 +559,14 @@ export function initJetty() {
     clearCanvas: false,
     context,
     update(dt) {
+      const targetMix = state.lit ? 1 : 0;
+      if (reducedQuery.matches) {
+        state.litMix = targetMix;
+      } else if (Math.abs(targetMix - state.litMix) > 0.002) {
+        state.litMix += (targetMix - state.litMix) * (1 - Math.exp(-5.5 * dt));
+      } else {
+        state.litMix = targetMix;
+      }
       if (state.tourActive && !reducedQuery.matches) {
         const { maxPan } = getPanBounds();
         if (maxPan > 4) {
@@ -667,7 +706,7 @@ export function initJetty() {
     if (!state.bounds.ready) updatePanBounds(rect);
     const { scale, offsetX, offsetY } = state.bounds;
     const vx = (event.clientX - rect.left - offsetX) / scale - state.worldX - state.cameraPanX;
-    const vy = (event.clientY - rect.top - offsetY) / scale;
+    const vy = (event.clientY - rect.top - offsetY) / scale - SKY_PAD;
     return { vx, vy };
   };
 
@@ -805,6 +844,30 @@ export function initJetty() {
 
   syncButtons();
 
+  // Make day-sky (#0F5E8E) and stadium blue-halo background pixels transparent on
+  // lit spritesheets so they never stamp a bright-blue box over the dark night sky.
+  const chromaKeyPartSheet = (img, clearStadiumHalo = false) => {
+    const c = document.createElement("canvas");
+    c.width = img.width;
+    c.height = img.height;
+    const cx = c.getContext("2d", { willReadFrequently: true });
+    if (!cx) return img;
+    cx.drawImage(img, 0, 0);
+    const id = cx.getImageData(0, 0, c.width, c.height);
+    const d = id.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const r = d[i], g = d[i + 1], b = d[i + 2];
+      const isSky = Math.abs(r - 15) <= 6 && Math.abs(g - 94) <= 6 && Math.abs(b - 142) <= 6;
+      const isHalo = clearStadiumHalo && (
+        (Math.abs(r - 21) <= 6 && Math.abs(g - 112) <= 6 && Math.abs(b - 163) <= 6) ||
+        (Math.abs(r - 49) <= 6 && Math.abs(g - 112) <= 6 && Math.abs(b - 173) <= 6)
+      );
+      if (isSky || isHalo) d[i + 3] = 0;
+    }
+    cx.putImageData(id, 0, 0);
+    return c;
+  };
+
   // Parts load lazily after the base panorama: a late or failed fetch never blocks
   // the scene, and nothing is drawn until a sheet is ready.
   const loadSceneParts = () => {
@@ -823,7 +886,10 @@ export function initJetty() {
               if (!file) continue;
               jobs.push(
                 loadImage(`/assets/art/scene/${file}`)
-                  .then((img) => { part.sheets[variant] = img; })
+                  .then((img) => {
+                    part.sheets[variant] =
+                      variant === "lit" ? chromaKeyPartSheet(img, meta.name === "floodlights") : img;
+                  })
                   .catch(() => {})
               );
             }

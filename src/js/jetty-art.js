@@ -3,17 +3,154 @@
 
 export const JETTY_W = 1152;
 export const JETTY_H = 144;
+export const SKY_PAD = 48;
+export const SCENE_H = JETTY_H + SKY_PAD;
 export const HORIZON_Y = 106;
 
+const BAYER = [
+  [0, 8, 2, 10],
+  [12, 4, 14, 6],
+  [3, 11, 1, 9],
+  [15, 7, 13, 5],
+];
+
+const DAY_SKY_STOPS = ["#0c4f78", "#0d5580", "#0e5a87", "#0F5E8E"];
+const NIGHT_SKY_STOPS = ["#0b2242", "#0d253e", "#0f2d54", "#153966"];
+
+// Exact hero night sea palette (matches PALETTES.night in hero-scene.js)
+const NIGHT_SEA_REMAP = [
+  [[53, 201, 200], [24, 94, 128]],   // sea3 #35C9C8 -> #185E80
+  [[27, 170, 178], [16, 69, 105]],   // sea2 #1BAAB2 -> #104569
+  [[15, 136, 155], [11, 49, 82]],    // sea1 #0F889B -> #0B3152
+  [[10, 107, 130], [7, 32, 58]],     // sea0 #0A6B82 -> #07203A
+  [[7, 83, 106], [4, 18, 36]],       // seaDeep #07536A -> #041224
+  [[6, 56, 78], [4, 18, 36]],        // abyss #06384E -> #041224
+  [[15, 104, 128], [7, 32, 58]],     // muted reflect #0F6880 -> #07203A
+  [[118, 209, 236], [77, 179, 201]], // bright glint #76D1EC -> #4DB3C9
+  [[162, 244, 236], [126, 200, 224]],// surfHi #A2F4EC -> soft moonlit aqua
+  [[231, 251, 249], [164, 220, 239]],// foam #E7FBF9 -> #A4DCEF
+];
+
+function matchColor(r, g, b, target, tol = 4) {
+  return (
+    Math.abs(r - target[0]) <= tol &&
+    Math.abs(g - target[1]) <= tol &&
+    Math.abs(b - target[2]) <= tol
+  );
+}
+
+function isDaySkyRgb(r, g, b) {
+  return Math.abs(r - 15) <= 6 && Math.abs(g - 94) <= 6 && Math.abs(b - 142) <= 6;
+}
+
+function remapNightSea(r, g, b) {
+  for (let k = 0; k < NIGHT_SEA_REMAP.length; k++) {
+    const [src, dst] = NIGHT_SEA_REMAP[k];
+    if (matchColor(r, g, b, src, 4)) return dst;
+  }
+  return null;
+}
+
+const hexToRgbTuple = (h) => {
+  const n = parseInt(h.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+};
+
+const DAY_SKY_RGB = DAY_SKY_STOPS.map(hexToRgbTuple);
+const NIGHT_SKY_RGB = NIGHT_SKY_STOPS.map(hexToRgbTuple);
+
+function bayerPick(x, y, a, b, frac) {
+  const th = (BAYER[y & 3][x & 3] + 0.5) / 16;
+  return frac > th ? b : a;
+}
+
+function sampleDitherSky(x, y, stopsRgb, totalH) {
+  const lead = 6;
+  if (y < lead) return [stopsRgb[0][0], stopsRgb[0][1], stopsRgb[0][2], 0];
+  const lin = Math.max(0, Math.min(1, (y - lead) / Math.max(1, totalH - lead - 1)));
+  // Ease-in curve (like hero-scene.js) with transparent top lead so the
+  // section background shows straight through — zero divider line even mid-transition.
+  const u = Math.pow(lin, 1.65);
+  const scaled = u * (stopsRgb.length - 1);
+  const idx = Math.min(stopsRgb.length - 2, Math.floor(scaled));
+  const picked = bayerPick(x, y, stopsRgb[idx], stopsRgb[idx + 1], scaled - idx);
+  const a = idx === 0 && picked === stopsRgb[0] ? 0 : 255;
+  return [picked[0], picked[1], picked[2], a];
+}
+
+// Hand-pixelated crisp crescent moon (16x16) and sun (16x16) so silhouettes stay
+// sharp and balanced at every zoom without noisy Bayer halo dots.
+const MOON_SPRITE = [
+  ".....RRRRR......",
+  "...RRWWWWWRR....",
+  "..RWWWWWRR......",
+  ".RWWWWC.........",
+  ".RWWWC..........",
+  "RWWWWC..........",
+  "RWWWWC..........",
+  "RWWWWC..........",
+  "RWWWWC..........",
+  "RWWWWC..........",
+  "RWWWWC..........",
+  ".RWWWC..........",
+  ".RWWWWC.........",
+  "..RWWWWWRR...R..",
+  "...RRWWWWWRRR...",
+  ".....RRRRR......",
+];
+
+const SUN_SPRITE = [
+  "......RRRR......",
+  "....RRWWWWWR....",
+  "...RWWWWWWWWR...",
+  "..RWWCCCCCCWWR..",
+  ".RWWCCCCCCCCWWR.",
+  ".RWWCCCCCCCCWWR.",
+  "RWWCCCCCCCCCCWWR",
+  "RWWCCCCCCCCCCWWR",
+  "RWWCCCCCCCCCCWWR",
+  "RWWCCCCCCCCCCWWR",
+  ".RWWCCCCCCCCWWR.",
+  ".RWWCCCCCCCCWWR.",
+  "..RWWCCCCCCWWR..",
+  "...RWWWWWWWWR...",
+  "....RRWWWWWR....",
+  "......RRRR......",
+];
+
+export function drawCelestialBody(cx, canvasW, isNight, yOffset = 0) {
+  const sprite = isNight ? MOON_SPRITE : SUN_SPRITE;
+  const palette = isNight
+    ? { C: "#FFFFFF", W: "#EBF2FF", R: "#B9D0F2" }
+    : { C: "#FFFFFF", W: "#FFF3B0", R: "#FFD264" };
+  const bodyX = Math.round(canvasW * 0.5 + (815 - JETTY_W * 0.5));
+  const x0 = bodyX - Math.floor(sprite[0].length / 2);
+  const y0 = Math.round(20 + yOffset);
+
+  for (let row = 0; row < sprite.length; row++) {
+    const line = sprite[row];
+    for (let col = 0; col < line.length; col++) {
+      const ch = line[col];
+      const color = palette[ch];
+      if (!color) continue;
+      const px = x0 + col;
+      const py = y0 + row;
+      if (px < 0 || px >= canvasW || py < 0 || py >= SCENE_H) continue;
+      cx.fillStyle = color;
+      cx.fillRect(px, py, 1, 1);
+    }
+  }
+}
+
 export const PAL = {
-  ocean: "#164A2B",
-  tide: "#103A22",
-  navy: "#0A2817",
-  ink: "#08130D",
-  blue5: "#3B8354",
-  blue4: "#63A678",
-  blue3: "#9CC7A8",
-  blue2: "#D2E6D5",
+  ocean: "#0F5E8E",
+  tide: "#0A6B82",
+  navy: "#07536A",
+  ink: "#070E13",
+  blue5: "#1570A3",
+  blue4: "#329FD1",
+  blue3: "#76D1EC",
+  blue2: "#D8F5FA",
   paper: "#FEFEFA",
   cream: "#FFF6DE",
   sun: "#FFE6A0",
@@ -21,10 +158,10 @@ export const PAL = {
   coral: "#DF753E",
   coralDark: "#B3522D",
   woodLight: "#85532E",
-  teal: "#3C8872",
-  tealHi: "#5BA68F",
-  foam: "#EDF0E1",
-  surfHi: "#7ED6CD",
+  teal: "#0F889B",
+  tealHi: "#35C9C8",
+  foam: "#E7FBF9",
+  surfHi: "#A2F4EC",
   stoneHi: "#8B998E",
   creamWall: "#D9D2BF",
   rastaGreen: "#3B8354",
@@ -35,12 +172,12 @@ export const PAL = {
   darkWood: "#382112",
 };
 
-const SEA_CREST_HI = [60, 136, 114];
-const SEA_LIGHT = [40, 108, 91];
-const SEA_MID = [26, 83, 70];
-const SEA_DEEP = [19, 66, 52];
-const SEA_ABYSS_HI = [16, 58, 34];
-const SEA_ABYSS = [10, 40, 23];
+const SEA_CREST_HI = [53, 201, 200];
+const SEA_LIGHT = [27, 170, 178];
+const SEA_MID = [15, 136, 155];
+const SEA_DEEP = [10, 107, 130];
+const SEA_ABYSS_HI = [7, 83, 106];
+const SEA_ABYSS = [6, 56, 78];
 
 export function sampleCaribbeanSea(gx, y, side) {
   const swell =
@@ -248,7 +385,7 @@ export const COAST_ZONES = [
   },
 ];
 
-export function createCanvasPainter(ctx, minX = 0, maxX = JETTY_W, height = JETTY_H) {
+export function createCanvasPainter(ctx, minX = 0, maxX = JETTY_W, height = JETTY_H, minY = 0) {
   let lastKey = "";
   const useColor = (key) => {
     const color = PAL[key] || key;
@@ -261,7 +398,7 @@ export function createCanvasPainter(ctx, minX = 0, maxX = JETTY_W, height = JETT
     set(x, y, key) {
       const ix = Math.round(x);
       const iy = Math.round(y);
-      if (ix < minX || iy < 0 || ix >= maxX || iy >= height) return;
+      if (ix < minX || iy < minY || ix >= maxX || iy >= height) return;
       useColor(key);
       ctx.fillRect(ix, iy, 1, 1);
     },
@@ -270,7 +407,7 @@ export function createCanvasPainter(ctx, minX = 0, maxX = JETTY_W, height = JETT
       const iy = Math.round(y);
       const iw = Math.round(w);
       const ih = Math.round(h);
-      if (iw <= 0 || ih <= 0 || ix >= maxX || iy >= height || ix + iw <= minX || iy + ih <= 0) return;
+      if (iw <= 0 || ih <= 0 || ix >= maxX || iy >= height || ix + iw <= minX || iy + ih <= minY) return;
       useColor(key);
       ctx.fillRect(ix, iy, iw, ih);
     },
@@ -287,69 +424,126 @@ export function createCanvasPainter(ctx, minX = 0, maxX = JETTY_W, height = JETT
   };
 }
 
-// Builds a cached canvasW x 144 buffer extending open Caribbean sea & flat emerald sky seamlessly
-// across ultrawide screens (where canvasW > 1152) using the continuous shared wave-field function.
-export function buildWideBackdrop(canvasW, img) {
+// Builds a cached canvasW x SCENE_H buffer with Bayer 4x4 ordered-dither sky
+// transitioning seamlessly from --ocean (#16354a) into the Caribbean blue day sky
+// (or deep night sky when isNight is true), a matching sun or crescent moon above
+// the stadium towers, and continuous ultrawide open-sea wings.
+export function buildWideBackdrop(canvasW, img, isNight = false) {
   const c = document.createElement("canvas");
   c.width = canvasW;
-  c.height = JETTY_H;
-  const cx = c.getContext("2d");
+  c.height = SCENE_H;
+  const cx = c.getContext("2d", { willReadFrequently: true });
   if (!cx || !img) return c;
   cx.imageSmoothingEnabled = false;
 
   const worldX = Math.max(0, Math.floor((canvasW - JETTY_W) / 2));
   const rightX = worldX + JETTY_W;
-  const rightW = canvasW - rightX;
+  const bandH = SKY_PAD + 6;
+  const skyAt = (px, py) => sampleDitherSky(px, py, isNight ? NIGHT_SKY_RGB : DAY_SKY_RGB, bandH);
 
-  cx.drawImage(img, worldX, 0);
+  // Read the raw panorama on an isolated software canvas so GPU readback/color
+  // management never alters exact #0F5E8E sky or sea pixels.
+  const srcCanvas = document.createElement("canvas");
+  srcCanvas.width = JETTY_W;
+  srcCanvas.height = JETTY_H;
+  const sc = srcCanvas.getContext("2d", { willReadFrequently: true });
+  sc.imageSmoothingEnabled = false;
+  sc.drawImage(img, 0, 0);
+  const srcData = sc.getImageData(0, 0, JETTY_W, JETTY_H).data;
 
-  if (worldX > 0) {
-    const leftImg = cx.createImageData(worldX, JETTY_H);
-    const ld = leftImg.data;
-    for (let py = 0; py < JETTY_H; py++) {
-      const topAlpha = py < 5 ? Math.round((py / 5) * 255) : 255;
-      for (let px = 0; px < worldX; px++) {
-        const i = (py * worldX + px) * 4;
-        if (py < 96) {
-          ld[i] = 22;
-          ld[i + 1] = 74;
-          ld[i + 2] = 43;
-          ld[i + 3] = topAlpha;
+  // Build the entire canvasW x SCENE_H frame in one deterministic ImageData pass
+  // (zero seams between headroom, center panorama, and ultrawide wings!).
+  const outImg = cx.createImageData(canvasW, SCENE_H);
+  const out = outImg.data;
+  for (let sy = 0; sy < SCENE_H; sy++) {
+    const py = sy - SKY_PAD;
+    for (let sx = 0; sx < canvasW; sx++) {
+      const oi = (sy * canvasW + sx) * 4;
+
+      // Top headroom (0..SKY_PAD-1)
+      if (py < 0) {
+        const [r, g, b, sa] = skyAt(sx, sy);
+        out[oi] = r;
+        out[oi + 1] = g;
+        out[oi + 2] = b;
+        out[oi + 3] = sa;
+        continue;
+      }
+
+      // Ultrawide left/right wings
+      if (sx < worldX || sx >= rightX) {
+        const isLeft = sx < worldX;
+        const skyLimit = isLeft ? 96 : 68;
+        if (py < skyLimit) {
+          const [r, g, b, sa] = skyAt(sx, sy);
+          out[oi] = r;
+          out[oi + 1] = g;
+          out[oi + 2] = b;
+          out[oi + 3] = sa;
         } else {
-          const [r, g, b] = sampleCaribbeanSea(px - worldX, py, "left");
-          ld[i] = r;
-          ld[i + 1] = g;
-          ld[i + 2] = b;
-          ld[i + 3] = 255;
+          const gx = isLeft ? sx - worldX : JETTY_W + (sx - rightX);
+          const sea = sampleCaribbeanSea(gx, py, isLeft ? "left" : "right");
+          const mapped = isNight ? remapNightSea(sea[0], sea[1], sea[2]) || sea : sea;
+          out[oi] = mapped[0];
+          out[oi + 1] = mapped[1];
+          out[oi + 2] = mapped[2];
+          out[oi + 3] = 255;
         }
+        continue;
       }
-    }
-    cx.putImageData(leftImg, 0, 0);
 
-    if (rightW > 0) {
-      const rightImg = cx.createImageData(rightW, JETTY_H);
-      const rd = rightImg.data;
-      for (let py = 0; py < JETTY_H; py++) {
-        const topAlpha = py < 5 ? Math.round((py / 5) * 255) : 255;
-        for (let px = 0; px < rightW; px++) {
-          const i = (py * rightW + px) * 4;
-          if (py < 68) {
-            rd[i] = 22;
-            rd[i + 1] = 74;
-            rd[i + 2] = 43;
-            rd[i + 3] = topAlpha;
-          } else {
-            const [r, g, b] = sampleCaribbeanSea(JETTY_W + px, py, "right");
-            rd[i] = r;
-            rd[i + 1] = g;
-            rd[i + 2] = b;
-            rd[i + 3] = 255;
-          }
+      // Center 1152x144 panorama
+      const lx = sx - worldX;
+      const si = (py * JETTY_W + lx) * 4;
+      let r = srcData[si];
+      let g = srcData[si + 1];
+      let b = srcData[si + 2];
+      const a = srcData[si + 3];
+
+      if (py < 5) {
+        const bg = skyAt(sx, sy);
+        if (a < 255 || isDaySkyRgb(r, g, b)) {
+          r = bg[0];
+          g = bg[1];
+          b = bg[2];
+          out[oi + 3] = bg[3];
+        } else {
+          out[oi + 3] = 255;
         }
+      } else if (isNight) {
+        const isKioskArchBlue = lx >= 304 && lx <= 347 && py >= 60 && py <= 92 && matchColor(r, g, b, [21, 112, 163], 6);
+        const isStadiumSkyBlue = lx >= 580 && lx <= 676 && py < 36 && (matchColor(r, g, b, [21, 112, 163], 6) || matchColor(r, g, b, [49, 112, 173], 6));
+        if (isDaySkyRgb(r, g, b) || isKioskArchBlue) {
+          const bg = skyAt(sx, sy);
+          r = bg[0];
+          g = bg[1];
+          b = bg[2];
+          out[oi + 3] = bg[3];
+        } else if (isStadiumSkyBlue) {
+          const bg = skyAt(sx, sy);
+          r = Math.min(255, bg[0] + 18);
+          g = Math.min(255, bg[1] + 24);
+          b = Math.min(255, bg[2] + 36);
+          out[oi + 3] = 255;
+        } else {
+          const seaMapped = py >= 68 ? remapNightSea(r, g, b) : null;
+          if (seaMapped) {
+            r = seaMapped[0];
+            g = seaMapped[1];
+            b = seaMapped[2];
+          }
+          out[oi + 3] = 255;
+        }
+      } else {
+        out[oi + 3] = 255;
       }
-      cx.putImageData(rightImg, rightX, 0);
+
+      out[oi] = r;
+      out[oi + 1] = g;
+      out[oi + 2] = b;
     }
   }
+  cx.putImageData(outImg, 0, 0);
   return c;
 }
 

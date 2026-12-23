@@ -282,7 +282,7 @@
   position: relative;
 }
 
-/* A two row checker eats the join between the deep green above and the white
+/* A two row checker eats the join between the deep sea above and the white
    below, so the seam belongs to the same grid as the type. */
 .a-foot::before {
   content: "";
@@ -290,7 +290,12 @@
   inset: 0 0 auto;
   height: 8px;
   background:
-    repeating-conic-gradient(var(--ocean) 0% 25%, transparent 0% 50%) 0 0 / 8px 8px;
+    repeating-conic-gradient(#06384e 0% 25%, transparent 0% 50%) 0 0 / 8px 8px;
+}
+
+#instalar:has(.a-flot.is-on) + .a-foot::before {
+  background:
+    repeating-conic-gradient(#041224 0% 25%, transparent 0% 50%) 0 0 / 8px 8px;
 }
 
 .a-foot .foot-top {

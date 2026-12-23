@@ -29,20 +29,20 @@
 [data-theme="dark"] .season {
   --px-sun-rim: var(--mango);
 
-  --px-cloud-shd: #4c9268;
+  --px-cloud-shd: #4c7692;
   --px-cloud-mid: var(--leaf-3);
   --px-cloud-hi: var(--leaf-2);
   --px-drop: var(--accent-text);
 
-  --px-storm-dark: #1b3d28;
+  --px-storm-dark: #1b2f3d;
   --px-storm-mid: var(--leaf-5);
   --px-storm-hi: var(--accent-text);
   --px-spark: var(--sun);
   --px-drop-heavy: var(--accent-hover);
 
-  --px-hatch-sea: #2b6a4a;
+  --px-hatch-sea: #2b516a;
   --px-hatch-foam: var(--foam);
-  --px-hatch-track: #6fa982;
+  --px-hatch-track: #6f92a9;
 }
 
 .season [data-turtle="verde"] {
@@ -57,21 +57,21 @@
   --px-turtle-skin: var(--leaf-4);
   --px-turtle-rim: var(--pine);
   --px-turtle-shell: var(--accent-text);
-  --px-turtle-ridge: #0f2d20;
-  --px-turtle-eye: #08130d;
+  --px-turtle-ridge: #0f212d;
+  --px-turtle-eye: #080f13;
 }
 
 .season [data-turtle="baula"] {
-  --px-turtle-skin: #234733;
-  --px-turtle-rim: #08130d;
+  --px-turtle-skin: #233947;
+  --px-turtle-rim: #080f13;
   --px-turtle-shell: var(--tide);
   --px-turtle-ridge: var(--sun);
   --px-turtle-eye: #fefefe;
 }
 
 [data-theme="dark"] .season [data-turtle="baula"] {
-  --px-turtle-skin: #557f63;
-  --px-turtle-rim: #0a2817;
+  --px-turtle-skin: #556e7f;
+  --px-turtle-rim: #0a1c28;
   --px-turtle-shell: var(--leaf-6);
   --px-turtle-ridge: var(--sun);
   --px-turtle-eye: #fefefe;
@@ -120,11 +120,11 @@
 }
 
 [data-theme="dark"] .beach-now {
-  --w-deep: #23643b;
+  --w-deep: #234a64;
   --w-mid: var(--leaf-4);
-  --w-foam: #eef5ef;
+  --w-foam: #eef2f5;
   --w-warn: var(--sun);
-  --w-mark: #08130d;
+  --w-mark: #080f13;
 }
 
 .beach-now-head {
@@ -215,7 +215,7 @@
 [data-theme="dark"] .beach-zones button[aria-pressed="true"] {
   background: var(--accent-text);
   border-color: var(--accent-text);
-  color: #07110b;
+  color: #070d11;
 }
 
 .beach-refresh {
@@ -287,11 +287,11 @@
 .px-wave-alert .w-warn { fill: var(--w-warn); }
 .px-wave-alert .w-mark { fill: var(--w-mark); }
 
-.px-night .n-sky { fill: #0a2817; }
-.px-night .n-sea { fill: #103a22; }
+.px-night .n-sky { fill: #0a1c28; }
+.px-night .n-sea { fill: #10293a; }
 .px-night .n-moon { fill: #fff3d1; }
 .px-night .n-star { fill: #f6c453; }
-.px-night .n-wave { fill: #4c9268; }
+.px-night .n-wave { fill: #4c7692; }
 
 .beach-icon-box[data-icon="sun"] .px-rays-b { animation: px-rays-pulse 1.3s steps(2, end) infinite; }
 .beach-icon-box[data-icon="partly"] .px-sun-peek { animation: px-rays-pulse 1.8s steps(2, end) infinite; }
@@ -679,23 +679,23 @@
   image-rendering: pixelated;
 
   /* Sky & ocean base: Caribbean deep/emerald ramp so cream sun, moon, clouds pop cleanly */
-  --sc-sky: #225a3f;
-  --sc-sky-low: #387d58;
-  --sc-horizon: #6dae84;
-  --sc-sea: #164a2b;
-  --sc-sea-deep: #0f3620;
-  --sc-wave: #63a678;
-  --sc-cape: #0b2419;
-  --sc-cape-hi: #1b4d36;
+  --sc-sky: #22445a;
+  --sc-sky-low: #38617d;
+  --sc-horizon: #6d94ae;
+  --sc-sea: #16354a;
+  --sc-sea-deep: #0f2636;
+  --sc-wave: #638ba6;
+  --sc-cape: #0b1a24;
+  --sc-cape-hi: #1b394d;
   --sc-trunk: #332924;
-  --sc-frond: #0a2817;
+  --sc-frond: #0a1c28;
   --sc-nut: #f2a03d;
-  --sc-wet: #92a486;
-  --sc-foam: #eef5ef;
+  --sc-wet: #8698a4;
+  --sc-foam: #eef2f5;
   --sc-sand: #e7dcb4;
   --sc-sand-hi: #fff3d1;
   --sc-sand-dot: #c3b27e;
-  --sc-track: #92a486;
+  --sc-track: #8698a4;
   --sc-glint: #ffe6a0;
   --sc-star: #fff3d1;
 
@@ -704,36 +704,36 @@
   --sc-sun-fill: #f6c453;
   --sc-sun-hi: #fff3d1;
 
-  --sc-cloud-shd: #9cc7a8;
-  --sc-cloud-mid: #d2e6d5;
+  --sc-cloud-shd: #9cb6c7;
+  --sc-cloud-mid: #d2dee6;
   --sc-cloud-hi: #fefefe;
-  --sc-storm-dark: #0a2817;
-  --sc-storm-mid: #1d4c33;
-  --sc-storm-hi: #4f9066;
+  --sc-storm-dark: #0a1c28;
+  --sc-storm-mid: #1d394c;
+  --sc-storm-hi: #4f7690;
   --sc-bolt: #f6c453;
-  --sc-drop: #cde5d2;
+  --sc-drop: #cddbe5;
 }
 
 .season-scene[data-rain="baja"] {
-  --sc-sky: #2b6a4a;
-  --sc-sky-low: #4c9268;
-  --sc-horizon: #9acaa9;
+  --sc-sky: #2b516a;
+  --sc-sky-low: #4c7692;
+  --sc-horizon: #9ab7ca;
 }
 
 .season-scene[data-rain="media"] {
-  --sc-sky: #1b4d36;
-  --sc-sky-low: #2b6a4a;
-  --sc-horizon: #63a678;
+  --sc-sky: #1b394d;
+  --sc-sky-low: #2b516a;
+  --sc-horizon: #638ba6;
 }
 
 .season-scene[data-rain="alta"] {
-  --sc-sky: #0b2419;
-  --sc-sky-low: #133727;
-  --sc-horizon: #2b6a4a;
-  --sc-sea: #0f2d20;
-  --sc-sea-deep: #08130d;
-  --sc-wave: #4c9268;
-  --sc-wet: #6e7f67;
+  --sc-sky: #0b1a24;
+  --sc-sky-low: #132937;
+  --sc-horizon: #2b516a;
+  --sc-sea: #0f212d;
+  --sc-sea-deep: #080f13;
+  --sc-wave: #4c7692;
+  --sc-wet: #67757f;
   --sc-sand: #cabd90;
   --sc-sand-hi: #dfd3a7;
 }
@@ -772,17 +772,17 @@
 .season-scene .scene-alta .c-mid { fill: var(--sc-storm-mid); }
 .season-scene .scene-alta .c-hi { fill: var(--sc-storm-hi); }
 
-.season-scene .tb-skin { fill: #234733; }
-.season-scene .tb-rim { fill: #08130d; }
-.season-scene .tb-shell { fill: #103a22; }
+.season-scene .tb-skin { fill: #233947; }
+.season-scene .tb-rim { fill: #080f13; }
+.season-scene .tb-shell { fill: #10293a; }
 .season-scene .tb-ridge { fill: #f6c453; }
 .season-scene .tb-eye { fill: #fefefe; }
 
-.season-scene .tv-skin { fill: #3b8354; }
-.season-scene .tv-rim { fill: #0a2817; }
-.season-scene .tv-shell { fill: #63a678; }
-.season-scene .tv-ridge { fill: #d2e6d5; }
-.season-scene .tv-eye { fill: #08130d; }
+.season-scene .tv-skin { fill: #3b6683; }
+.season-scene .tv-rim { fill: #0a1c28; }
+.season-scene .tv-shell { fill: #638ba6; }
+.season-scene .tv-ridge { fill: #d2dee6; }
+.season-scene .tv-eye { fill: #080f13; }
 
 /* Toggle weather + wildlife scene layers crisply via data-* attributes */
 .season-scene .scene-baja,

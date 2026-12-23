@@ -9,19 +9,19 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #07110b;
-  --deep: #eef5ef;
-  --low: #a3b5a8;
-  --line: #24382a;
-  --mist: #0e1d14;
-  --foam: #172b1e;
-  --leaf-2: #1b3324;
-  --accent-text: #8fd3a6;
-  --accent-hover: #b7e6c6;
-  --visited: #6fa982;
+  --page: #0c0e17;
+  --deep: #eef2f5;
+  --low: #a3aeb5;
+  --line: #243038;
+  --mist: #0e171d;
+  --foam: #17232b;
+  --leaf-2: #1b2933;
+  --accent-text: #8fbcd3;
+  --accent-hover: #b7d4e6;
+  --visited: #6f8ba9;
   --error-text: #f28568;
-  --control-border: #557f63;
-  --range-track: #557f63;
+  --control-border: #556b7f;
+  --range-track: #556b7f;
   --origin-beacon: #f28568;
   --backdrop-opacity: 0.72;
 }
@@ -94,7 +94,7 @@
 
 [data-theme="dark"] .inverse .btn:active,
 [data-theme="dark"] .menu-list a:last-child:active {
-  background: #c7dfcd;
+  background: #c7d5df;
   color: var(--pine);
 }
 
@@ -165,7 +165,7 @@
 
   [data-theme="dark"] .inverse .btn:hover,
   [data-theme="dark"] .menu-list a:last-child:hover {
-    background: #dfeee2;
+    background: #dfe8ee;
     color: var(--tide);
   }
 
