@@ -1,4 +1,4 @@
-/* A day in Cahuita: a small runnable plan. */
+/* A day in Cahuita: editorial 3-step coastal plan in Caribbean blue. */
 
 .demo {
   padding-top: 0;
@@ -15,192 +15,284 @@
 .demo-head p {
   color: var(--low);
   margin-top: 16px;
+  max-width: 64ch;
 }
 
-.experiment {
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 0;
+.demo-planner {
   margin-top: 32px;
   display: grid;
-}
-
-.demo-cli {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   background: var(--mist);
-  grid-template-rows: auto minmax(0, 1fr) minmax(var(--tap), auto);
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-content: space-between;
-  justify-items: start;
-  column-gap: 8px;
-  gap: 16px;
-  padding: 32px;
-  display: grid;
-}
-
-.demo-cli > * {
-  grid-column: 1 / -1;
-}
-
-.demo-step {
-  font-size: var(--text-caption);
-  color: var(--low);
-  font-variant-numeric: tabular-nums;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  min-height: 24px;
-  width: 100%;
-  display: flex;
-}
-
-.demo-step > span:first-child {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.demo-step .demo-count {
-  white-space: nowrap;
-}
-
-.demo-task {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: center;
-  justify-items: start;
-  gap: 8px;
-  min-width: 0;
-  min-height: calc(var(--text-h3) * 2.4 + 48px + 8px);
-}
-
-.demo-task h3 {
-  text-wrap: balance;
-}
-
-.demo-task code {
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-}
-
-.demo-task code span[aria-hidden] {
-  color: var(--accent-text);
-}
-
-.demo-command,
-.demo-again {
-  grid-row: 2;
-  grid-column: 1;
-  align-self: center;
-  min-height: 40px;
-}
-
-.demo-command {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.demo-again {
-  font-size: var(--text-caption);
-  text-decoration-thickness: 1px;
-}
-
-.run {
-  min-width: min(100%, 224px);
-}
-
-.run > span {
-  min-width: 14ch;
-  text-align: center;
-}
-
-.demo-cli.finished .run > span {
-  min-width: 0;
-}
-
-.run[aria-disabled="true"] {
-  background: var(--tide);
-  cursor: wait;
 }
 
 .demo-visual {
-  background: var(--mist);
-  flex-direction: column;
-  justify-content: end;
-  min-width: 0;
+  position: relative;
   display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  background: var(--pine);
 }
 
 .demo-picture {
+  position: relative;
   flex: 1;
-  min-height: 228px;
+  min-height: 264px;
+  aspect-ratio: 732 / 228;
+  overflow: hidden;
 }
 
-.demo-state,
-.demo-info {
-  font-size: var(--text-caption);
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  display: flex;
+.demo-picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.demo-fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.demo-progress {
+  height: 2px;
+  width: 100%;
+  background: rgb(255 255 255 / 0.14);
+}
+
+.demo-progress > span {
+  display: block;
+  height: 100%;
+  width: 33.333%;
+  background: var(--sun);
+  transition: width 0.36s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .demo-state {
   background: var(--ocean);
   color: var(--wash);
+  font: 400 var(--text-caption)/1.3 var(--font-code);
   min-height: 48px;
-  padding: 16px 24px;
+  padding: 12px 20px;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
 }
 
 .demo-state [role="status"] {
-  align-items: center;
-  gap: 8px;
   display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .lamp {
-  border-radius: var(--radius-full);
-  background: var(--cream);
-  opacity: 0.55;
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
+  background: var(--sun);
   display: block;
   flex: none;
-}
-
-.lamp.off {
-  border: 1px solid var(--foam);
-  background: none;
-}
-
-.lamp.on {
-  background: var(--sun);
-  opacity: 1;
 }
 
 .usage {
   color: var(--wash);
   font-variant-numeric: tabular-nums;
-  min-width: 17ch;
   text-align: end;
+  white-space: nowrap;
+  min-width: 16ch;
+  flex: none;
+}
+
+.demo-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 28px;
+  background: var(--mist);
+  min-width: 0;
+}
+
+.demo-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+}
+
+.demo-tab {
+  appearance: none;
+  position: relative;
+  border: 0;
+  background: transparent;
+  color: var(--low);
+  padding: 0 8px 12px;
+  text-align: left;
+  display: grid;
+  gap: 3px;
+  cursor: pointer;
+  min-height: 48px;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.demo-tab::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--ocean);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] .demo-tab::after {
+  background: var(--accent-text);
+}
+
+.demo-tab-time {
+  font: 500 12px/1.2 var(--font-code);
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-tab-name {
+  font: 500 13px/1.2 var(--font-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.demo-tab[aria-selected="true"] {
+  color: var(--deep);
+}
+
+.demo-tab[aria-selected="true"]::after {
+  transform: scaleX(1);
+}
+
+.demo-tab:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: -2px;
+}
+
+.demo-body {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-height: 204px;
+}
+
+.demo-title {
+  font-size: var(--text-h3);
+  line-height: 1.15;
+  text-wrap: balance;
+  min-height: 2.3em;
+}
+
+.demo-desc {
+  color: var(--low);
+  font-size: var(--text-caption);
+  line-height: 1.5;
+  text-wrap: pretty;
+  min-height: 4.5em;
+}
+
+.demo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 0;
+  margin: 4px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  min-height: 30px;
+}
+
+.demo-chips li {
+  font: 500 12px/1.2 var(--font-code);
+  color: var(--accent-text);
+  white-space: nowrap;
+  padding-inline: 10px;
+  border-left: 1px solid var(--line);
+}
+
+.demo-chips li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.demo-actions .run {
+  min-width: 176px;
+  min-height: 46px;
+}
+
+.demo-copy {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 16px;
+  background: transparent;
+  color: var(--accent-text);
+  border: 1px solid var(--control-border);
+  font: 500 var(--text-caption)/1 var(--font-text);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.demo-copy.is-copied {
+  background: var(--ocean);
+  color: var(--wash);
+  border-color: var(--ocean);
+}
+
+.demo-copy:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
 }
 
 .demo-info {
+  font-size: var(--text-caption);
   color: var(--low);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
   gap: 12px 24px;
   margin-top: 16px;
 }
 
 .demo-docs,
 .demo-references {
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 24px;
-  display: flex;
-}
-
-.demo-docs {
-  justify-content: space-between;
 }
 
 .demo-references a {
@@ -209,63 +301,30 @@
   display: inline-flex;
 }
 
-.demo-cli.finished .demo-step {
-  grid-area: 1 / 1;
+@media (hover: hover) and (pointer: fine) {
+  .demo-tab:hover:not([aria-selected="true"]) {
+    color: var(--deep);
+  }
+
+  .demo-copy:hover:not(.is-copied) {
+    background: var(--foam);
+    border-color: var(--accent-text);
+  }
 }
 
-.demo-cli.finished .demo-step .demo-count {
-  display: none;
-}
-
-.demo-cli.finished .run {
-  grid-area: 1 / 2;
-  width: auto;
-  min-width: 0;
-  min-height: 24px;
-  padding: 0;
-  font-size: var(--text-caption);
-  background: none;
-  color: var(--accent-text);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.demo-cli.finished .demo-command {
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.demo-cli.finished .run[aria-disabled="true"] {
-  display: none;
-}
-
-@container (max-width: 804px) {
-  .experiment {
+@container (max-width: 840px) {
+  .demo-planner {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0;
     margin-top: 24px;
   }
 
-  .demo-cli {
-    grid-template-rows: auto minmax(0, 1fr) minmax(var(--tap), auto);
-    gap: 16px;
-    padding: 16px;
+  .demo-panel {
+    padding: 20px 16px;
+    gap: 20px;
   }
 
-  .demo-task {
-    min-height: calc(var(--text-h3) * 2.4 + 48px + 8px);
-  }
-
-  .demo-state {
-    padding: 12px;
-  }
-
-  .demo-head p {
-    margin-top: 12px;
-  }
-
-  .demo-info {
-    margin-top: 16px;
+  .demo-body {
+    min-height: 164px;
   }
 
   .demo-picture {
@@ -273,68 +332,34 @@
     min-height: 0;
     flex: none;
   }
-}
 
-@container (max-width: 614px) {
-  .demo-docs {
-    gap: 8px 16px;
-    width: 100%;
-  }
-
-  .demo-references {
-    gap: 16px;
-  }
-}
-
-@container (max-width: 486px) {
-  .demo-cli .btn {
-    width: 100%;
-  }
-}
-
-@container (max-width: 390px) {
   .demo-state {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
     padding: 12px 16px;
   }
+}
 
-  .run {
+@container (max-width: 480px) {
+  .demo-tab {
+    padding: 0 4px 10px;
+  }
+
+  .demo-tab-name {
+    font-size: 12px;
+  }
+
+  .demo-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .demo-actions .run,
+  .demo-copy {
     width: 100%;
-  }
-}
-
-@container (min-width: 358px) and (max-width: 390px) {
-  .demo-state {
-    flex-direction: row;
-    align-items: center;
-    gap: 8px;
-    padding: 12px;
-  }
-}
-
-@container not (min-width: 358px) {
-  .usage {
-    padding-left: 16px;
-    min-width: 0;
-    text-align: start;
   }
 }
 
 @media (pointer: coarse), (max-width: 767px) {
   .demo-references a {
     min-height: 44px;
-  }
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .run[aria-disabled="true"]:hover {
-    background: var(--tide);
-  }
-
-  .demo-cli.finished .run:hover {
-    background: none;
-    color: var(--accent-hover);
   }
 }

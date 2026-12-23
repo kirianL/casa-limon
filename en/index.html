@@ -197,38 +197,59 @@
       <div class="wrap">
         <div class="demo-head">
           <h2>One day in Cahuita, step by step</h2>
-          <p>Sketch your plan, watch it unfold, and save it to your notebook. No bookings, no rush.</p>
+          <p>Explore the three chapters of the day with real times, fares, and local tips. Tap a stop or play through the route.</p>
         </div>
-        <div class="experiment">
-          <div class="demo-cli" data-demo>
-            <div class="demo-step">
-              <span>Field notebook, zero fee</span>
-              <span class="demo-count">Step 1 of 3</span>
-            </div>
-            <div class="demo-task">
-              <h3 class="demo-title">Plot your day in Cahuita</h3>
-              <code class="demo-command"><span aria-hidden="true">$ </span><span data-demo-command>route Cahuita --from Limon</span></code>
-              <button class="demo-again text-button" type="button" hidden>Plan another day <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-            </div>
-            <button class="btn run" type="button">
-              <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-play"/></svg>
-              <span>Run plan</span>
-            </button>
-          </div>
+        <div class="experiment demo-planner" data-demo>
           <div class="demo-visual">
             <div class="demo-picture swap">
-              <img data-layer class="demo-art is-visible" src="/assets/art/demo-1.png" alt="Pixel art of a red and white coastal bus waiting on a Cahuita road surrounded by palms and sea." width="732" height="228">
+              <img data-layer class="demo-art is-visible" src="/assets/art/demo-1.png" alt="Pixel art of a red and white MEPE coastal bus parked at the wooden entrance of Cahuita National Park by the Caribbean blue sea." width="732" height="228">
               <img data-layer class="demo-art" src="/assets/art/demo-2.png" alt="" aria-hidden="true" width="732" height="228">
             </div>
+            <div class="demo-progress" aria-hidden="true"><span data-demo-progress></span></div>
             <div class="demo-state">
-              <span role="status"><span class="lamp"></span><span data-demo-state>Ready to roll</span></span>
-              <span class="usage" data-demo-usage>0 min, ₡0</span>
+              <span role="status"><span class="lamp on"></span><span data-demo-state>07:30 - Limón terminal</span></span>
+              <span class="usage" data-demo-usage>₡1.660 so far</span>
+            </div>
+          </div>
+          <div class="demo-panel">
+            <div class="demo-tabs" role="tablist" aria-label="Chapters of a day in Cahuita">
+              <button class="demo-tab" type="button" role="tab" aria-selected="true" data-demo-tab="0">
+                <span class="demo-tab-time">07:30</span>
+                <span class="demo-tab-name">MEPE bus</span>
+              </button>
+              <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="1">
+                <span class="demo-tab-time">10:30</span>
+                <span class="demo-tab-name">Punta Cahuita</span>
+              </button>
+              <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo-tab="2">
+                <span class="demo-tab-time">15:45</span>
+                <span class="demo-tab-name">Beach & dinner</span>
+              </button>
+            </div>
+            <div class="demo-body">
+              <h3 class="demo-title" data-demo-title>Catch the early Route 36 bus</h3>
+              <p class="demo-desc" data-demo-desc>Board the Limón to Cahuita (MEPE) bus at the downtown terminal. Sit on the left side for Caribbean sea views most of the way.</p>
+              <ul class="demo-chips" data-demo-chips>
+                <li>40 min</li>
+                <li>₡1.660 one way</li>
+                <li>Cash in colones</li>
+              </ul>
+            </div>
+            <div class="demo-actions">
+              <button class="btn run" type="button" data-demo-play>
+                <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-play"/></svg>
+                <span>Play the day</span>
+              </button>
+              <button class="demo-copy" type="button" data-demo-copy>
+                <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-copy"/></svg>
+                <span>Copy plan</span>
+              </button>
             </div>
           </div>
         </div>
         <div class="demo-info">
           <div class="demo-docs">
-            <span>Cahuita, 40 min, ₡1.660 one way (MEPE Route 36)</span>
+            <span>Full-day estimate: 8 h 15 min, ₡18.500 per person (round trip, meal and water).</span>
           </div>
           <div class="demo-references">
             <a href="#benchmark">Routes</a>
