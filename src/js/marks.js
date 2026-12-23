@@ -32,44 +32,19 @@ export function initMarks() {
     onIdle(() => preload(sheets));
   }
 
-  // Gentle mobile/touch ambient loop: plays ONE mark at a time only while #voces is visible
-  const hasHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  // On mobile/touch devices, loop all 8 cultural marks automatically while #voces is visible.
+  const isTouchOrMobile =
+    !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
+    window.matchMedia("(max-width: 767px)").matches;
   const section = document.getElementById("voces");
-  if (hasHover || reducedMotion() || !section || typeof IntersectionObserver !== "function") return;
-
-  let activeIdx = 0;
-  let timer = 0;
-  let offTimer = 0;
-
-  const stop = () => {
-    window.clearInterval(timer);
-    window.clearTimeout(offTimer);
-    timer = 0;
-    offTimer = 0;
-    buttons.forEach((b) => b.classList.remove("is-idle-playing"));
-  };
-
-  const pulseNext = () => {
-    buttons.forEach((b) => b.classList.remove("is-idle-playing"));
-    const current = buttons[activeIdx % buttons.length];
-    activeIdx = (activeIdx + 1) % buttons.length;
-    current.classList.add("is-idle-playing");
-    offTimer = window.setTimeout(() => {
-      current.classList.remove("is-idle-playing");
-    }, 1920);
-  };
+  if (!isTouchOrMobile || reducedMotion() || !section || typeof IntersectionObserver !== "function") return;
 
   const io = new IntersectionObserver(
     (entries) => {
       const visible = entries.some((e) => e.isIntersecting);
-      if (visible && !timer) {
-        pulseNext();
-        timer = window.setInterval(pulseNext, 3200);
-      } else if (!visible && timer) {
-        stop();
-      }
+      section.classList.toggle("is-marks-looping", visible);
     },
-    { threshold: 0.15 }
+    { threshold: 0.1 }
   );
   io.observe(section);
 }

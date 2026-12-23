@@ -436,6 +436,8 @@
   color: var(--wash);
   font: 400 var(--text-caption)/1.4 var(--font-code);
   padding-bottom: max(env(safe-area-inset-bottom, 0px), 16px);
+  /* Extend the footer bar color seamlessly behind iOS Safari's floating bottom toolbar. */
+  box-shadow: 0 120px 0 0 var(--ocean);
 }
 
 .a-status-in {

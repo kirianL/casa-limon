@@ -126,6 +126,27 @@
   transform: translateY(-2px);
 }
 
+/* Mobile/touch continuous loop for all 8 marks while #voces is visible. */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  #voces.is-marks-looping .a-mark.is-animated .a-mark-sprite {
+    animation: mark-sprite-play 1.12s steps(1, end) infinite;
+  }
+
+  #voces.is-marks-looping .a-mark:nth-child(2n) .a-mark-sprite {
+    animation-delay: -0.28s;
+  }
+
+  #voces.is-marks-looping .a-mark:nth-child(3n) .a-mark-sprite {
+    animation-delay: -0.56s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #voces.is-marks-looping .a-mark.is-animated .a-mark-sprite {
+    animation: none;
+  }
+}
+
 #voces .a-mark.is-animated:active .a-mark-sprite {
   transform: translateY(0);
 }
