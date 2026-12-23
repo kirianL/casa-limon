@@ -691,6 +691,23 @@
 }
 
 @media (min-width: 768px) {
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    background: var(--hero-bg, #0F5E8E);
+    padding-bottom: 0;
+  }
+
+  .hero::before {
+    inset: 0;
+  }
+
+  .a-lake {
+    height: clamp(300px, 48svh, 480px);
+  }
+
   .menu-list {
     display: none !important;
   }
