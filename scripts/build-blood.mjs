@@ -10,12 +10,14 @@
 //   BLOOD_CC          C compiler identity (e.g. /usr/bin/clang-22). Blood only
 //                     needs it to identify the toolchain; wasm-ld does the link.
 import { spawnSync } from "node:child_process";
+import { copyFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const bloodDir = join(root, "blood");
 const outFile = join(root, "scripts", "blood", "kernels.wasm");
+const publicWasm = join(root, "public", "assets", "wasm", "kernels.wasm");
 const isWin = process.platform === "win32";
 
 const args = [
@@ -47,3 +49,6 @@ if (result.status !== 0) {
   console.error(`blood build failed (${result.status ?? result.error?.message})`);
   process.exit(result.status || 1);
 }
+mkdirSync(dirname(publicWasm), { recursive: true });
+copyFileSync(outFile, publicWasm);
+console.log(`copied ${publicWasm}`);

@@ -105,3 +105,39 @@ test "cutout always writes opaque pixels" (seed: u64, mut random: std.Tape) {
         assert out[i * 4 + 3] == 255
     }
 }
+
+test "bayer quantize emits valid palette indices" (seed: u64, mut random: std.Tape) {
+    let w: u32 = 12
+    let h: u32 = 8
+    let n = w.to_u64() * h.to_u64()
+    let pal = test_palette()
+    let rgb = Vec.with_capacity<u8>(n * 3)
+    for _ in 0..(n * 3) { rgb.push(random.pick(256).to_u8()) }
+    let out = Vec.with_capacity<u8>(n)
+    for _ in 0..n { out.push(0) }
+    bayer_quantize(rgb, w, h, pal, 26.0, mut out)
+    for idx in out {
+        assert idx.to_u64() < pal.len()
+    }
+}
+
+test "recolor sky sea maps top sky and preserves foliage" (seed: u64, mut random: std.Tape) {
+    let w: u32 = 16
+    let h: u32 = 110
+    let px = Vec.with_capacity<u32>(w.to_u64() * h.to_u64())
+    for y in 0..h {
+        for x in 0..w {
+            if (y < 10) { px.push(0x164A2B) }
+            else if (y == 50) { px.push(0x326B2B) }
+            else if (y >= 106) { px.push(0x134234) }
+            else { px.push(0xFEFEFA) }
+        }
+    }
+    let changed = recolor_sky_sea(mut px, w, h, 0)
+    assert changed > 0
+    for x in 0..w {
+        assert px[x.to_u64()] == 0x0F5E8E
+        assert px[50 * w.to_u64() + x.to_u64()] == 0x326B2B
+        assert px[106 * w.to_u64() + x.to_u64()] == 0x0A6B82
+    }
+}

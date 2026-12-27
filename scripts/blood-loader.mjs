@@ -3,10 +3,10 @@
 // The module is compiled from blood/kernels.blood:
 //   npm run blood:build
 //
-// Every wrapper here must behave exactly like its JS counterpart in
-// trace-jetty.mjs: the trace pipeline is verified by comparing md5 hashes of
-// its outputs. When the wasm is missing or fails to load, loadBloodKernels()
-// returns null and callers keep their pure-JS path.
+// Uses a grow-only scratch buffer pool in WASM linear memory so repeated calls
+// (like quantizing 216 directory frames) avoid per-call blood_alloc/blood_free
+// churn. When the wasm is missing or fails to load, loadBloodKernels() returns
+// null and callers keep their pure-JS fallback path.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -27,28 +27,44 @@ export function loadBloodKernels() {
     return null;
   }
 
-  // Runs fn(ptr, len) with `arr` copied into wasm memory. `arr` is a typed
-  // array or a plain array of u32 values. Copies the buffer back into `arr`
-  // when `writeBack` is set. Views are rebuilt inside because memory.buffer
-  // detaches whenever wasm memory grows.
+  // Reusable slot pool keyed by nesting depth. Each slot grows monotonically
+  // and is never freed per call, eliminating allocator overhead in hot loops.
+  const slots = [];
+  let depth = 0;
+
+  const acquireSlot = (minBytes) => {
+    const idx = depth++;
+    let slot = slots[idx];
+    if (!slot || slot.cap < minBytes) {
+      if (slot && slot.ptr) e.blood_free(slot.ptr, slot.cap);
+      const cap = Math.max(minBytes, 4096);
+      const ptr = e.blood_alloc(cap, 16);
+      if (!ptr) throw new Error("blood_alloc failed");
+      slot = { ptr, cap };
+      slots[idx] = slot;
+    }
+    return slot;
+  };
+
+  // Copies `arr` into a pooled wasm buffer, runs fn(ptr, len), optionally writes
+  // back. Views are rebuilt inside because memory.buffer can detach on growth.
   const withBuffer = (arr, fn, writeBack = false) => {
     const data = ArrayBuffer.isView(arr) ? arr : Uint32Array.from(arr);
     const size = data.byteLength;
-    const ptr = e.blood_alloc(size, 16);
-    if (!ptr) throw new Error("blood_alloc failed");
+    const slot = acquireSlot(size);
     try {
-      new Uint8Array(e.memory.buffer, ptr, size).set(
+      new Uint8Array(e.memory.buffer, slot.ptr, size).set(
         new Uint8Array(data.buffer, data.byteOffset, size)
       );
-      const result = fn(ptr, data.length);
+      const result = fn(slot.ptr, data.length);
       if (writeBack) {
         new Uint8Array(data.buffer, data.byteOffset, size).set(
-          new Uint8Array(e.memory.buffer, ptr, size)
+          new Uint8Array(e.memory.buffer, slot.ptr, size)
         );
       }
       return result;
     } finally {
-      e.blood_free(ptr, size);
+      depth -= 1;
     }
   };
 
@@ -112,6 +128,28 @@ export function loadBloodKernels() {
       return withBuffer(
         px,
         (ptr, len) => e.cl_island_pass(ptr, len, w, h, maxSize, contrast, share, dominance),
+        true
+      );
+    },
+    // Ordered-dither Bayer 4x4 quantization returning Uint8Array of palette indices.
+    bayerQuantize(rgb, w, h, pal, spread) {
+      const out = new Uint8Array(w * h);
+      withBuffer(rgb, (rp, rl) =>
+        withBuffer(pal, (pp, pl) =>
+          withBuffer(out, (op, ol) => e.cl_bayer_quantize(rp, rl, w, h, pp, pl, spread, op, ol), true)
+        )
+      );
+      return out;
+    },
+    // Recolors sky (#164A2B -> #0F5E8E), stadium lit halo, open sea & water reflections.
+    recolorSkySea(px, w, h, isLit) {
+      return withBuffer(px, (ptr, len) => e.cl_recolor_sky_sea(ptr, len, w, h, isLit ? 1 : 0), true);
+    },
+    // Browser/Node parity helper: transforms center panorama RGBA buffer for day/night sky & sea.
+    backdropRecolorRgba(rgba, w, h, skyPad, worldX, isNight) {
+      withBuffer(
+        rgba,
+        (ptr, len) => e.cl_backdrop_recolor_rgba(ptr, len, w, h, skyPad, worldX, isNight ? 1 : 0),
         true
       );
     },

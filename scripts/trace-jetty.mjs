@@ -655,10 +655,11 @@ function recolorToCaribbeanBlue(rgb, tag) {
   const skyBlueKey = pack(...SKY_BLUE);
   let skyPx = 0, seaPx = 0, reflectPx = 0;
 
-  // 1) Sky: every #164A2B above the shoreline (y < 104) becomes #0F5E8E so both
-  //    open sky and tiny enclosed sky gaps in stadium towers/palm fronds match.
-  //    (Real foliage uses #16381C / #225023 / #326B2B / #3E5E3E, never #164A2B.)
-  //    Also clear stray green sky-noise dots floating in open sky above Correos.
+  // 1-2) Sky, Correos sky noise, lit stadium floodlight halo, sea & reflections.
+  //      Runs in the Blood WASM kernel when loaded; JS fallback stays bit-identical.
+  if (kernels) {
+    skyPx = kernels.recolorSkySea(rgb, JETTY_W, JETTY_H, tag === "lit");
+  } else {
   const straySkyNoise = new Set([pack(16, 58, 34), pack(19, 66, 52)]); // #103A22, #134234
   for (let y = 0; y < 104; y++) {
     for (let x = 0; x < JETTY_W; x++) {
@@ -693,6 +694,7 @@ function recolorToCaribbeanBlue(rgb, tag) {
         if (m !== undefined) rgb[i] = m;
       }
     }
+  }
   }
 
   // 1c) Sky-fringe cleanup: the original green sky left quantized fringe pixels
@@ -813,7 +815,9 @@ function recolorToCaribbeanBlue(rgb, tag) {
     }
   }
 
-  // 2) Open sea: remap the 6 sea ramp colors inside the water regions.
+  // 2) Open sea: remap the 6 sea ramp colors inside the water regions (JS fallback;
+  //    already performed by kernels.recolorSkySea when WASM is loaded).
+  if (!kernels) {
   for (let y = 68; y < JETTY_H; y++) {
     for (let x = 0; x < JETTY_W; x++) {
       const inWaterZone =
@@ -836,6 +840,7 @@ function recolorToCaribbeanBlue(rgb, tag) {
         }
       }
     }
+  }
   }
 
   // 3) Re-lock the outermost sea columns on the new Caribbean blue sampleCaribbeanSea

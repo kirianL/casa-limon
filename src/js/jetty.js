@@ -2,6 +2,7 @@ import { init, Sprite, GameLoop } from "kontra";
 import { $, $$ } from "./helpers.js";
 import { t } from "./i18n.js";
 import { loadImage } from "./media.js";
+import { loadBrowserWasmKernels } from "./wasm-kernels.js";
 import {
   JETTY_W,
   JETTY_H,
@@ -914,6 +915,9 @@ export function initJetty() {
       renderFrame();
       scene.classList.add("has-canvas");
       loadSceneParts();
+      loadBrowserWasmKernels().then((wasm) => {
+        if (wasm && (state.duskImg || state.litImg)) rebuildBackdrops();
+      });
     })
     .catch(() => {
       /* static PNG fallback remains visible cleanly */

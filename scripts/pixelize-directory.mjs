@@ -10,6 +10,9 @@
 import { mkdirSync, readFileSync, readdirSync } from "node:fs";
 import sharp from "sharp";
 import { bayer, rng } from "./pixel.mjs";
+import { loadBloodKernels } from "./blood-loader.mjs";
+
+const kernels = loadBloodKernels();
 
 const args = process.argv.slice(2);
 const scaleArg = args.find((arg) => arg.startsWith("--scale="));
@@ -41,6 +44,7 @@ const PAL = HEX_PALETTE.map((hex) => {
   const n = parseInt(hex.slice(1), 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 });
+const PAL_PACKED = Uint32Array.from(PAL.map(([r, g, b]) => (r << 16) | (g << 8) | b));
 
 // Palette families that move. Everything else stays rock solid. Foliage is
 // deliberately out: green also lands on clothes and signs.
@@ -100,6 +104,9 @@ async function quantize(file) {
     .removeAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
+  if (kernels) {
+    return kernels.bayerQuantize(data, GRID_W, GRID_H, PAL_PACKED, DITHER);
+  }
   const indices = new Uint8Array(GRID_W * GRID_H);
   for (let y = 0; y < GRID_H; y += 1) {
     for (let x = 0; x < GRID_W; x += 1) {

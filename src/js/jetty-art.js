@@ -1,5 +1,6 @@
 // Shared 1152x144 Puerto Limón to Manzanillo coastal panorama constants,
 // 12-landmark hitboxes, 4 coastal zones, ultrawide wings, and Kontra.js pixel sprites.
+import { getBrowserWasmKernels } from "./wasm-kernels.js";
 
 export const JETTY_W = 1152;
 export const JETTY_H = 144;
@@ -461,10 +462,19 @@ export function buildWideBackdrop(canvasW, img, isNight = false) {
   sc.drawImage(img, 0, 0);
   const srcData = sc.getImageData(0, 0, JETTY_W, JETTY_H).data;
 
-  // Build the entire canvasW x SCENE_H frame in one deterministic ImageData pass
-  // (zero seams between headroom, center panorama, and ultrawide wings!).
+  // Build the entire canvasW x SCENE_H frame in one deterministic ImageData pass.
+  // When the Blood WASM module is loaded, the center 1152x144 RGBA recolor runs
+  // in linear WASM memory; otherwise the identical JS path executes seamlessly.
   const outImg = cx.createImageData(canvasW, SCENE_H);
   const out = outImg.data;
+  const wasm = getBrowserWasmKernels();
+  let wasmCenter = null;
+  if (wasm) {
+    wasmCenter = new Uint8Array(srcData);
+    if (!wasm.backdropRecolorRgba(wasmCenter, JETTY_W, JETTY_H, SKY_PAD, worldX, isNight)) {
+      wasmCenter = null;
+    }
+  }
   for (let sy = 0; sy < SCENE_H; sy++) {
     const py = sy - SKY_PAD;
     for (let sx = 0; sx < canvasW; sx++) {
@@ -505,6 +515,13 @@ export function buildWideBackdrop(canvasW, img, isNight = false) {
       // Center 1152x144 panorama
       const lx = sx - worldX;
       const si = (py * JETTY_W + lx) * 4;
+      if (wasmCenter) {
+        out[oi] = wasmCenter[si];
+        out[oi + 1] = wasmCenter[si + 1];
+        out[oi + 2] = wasmCenter[si + 2];
+        out[oi + 3] = wasmCenter[si + 3];
+        continue;
+      }
       let r = srcData[si];
       let g = srcData[si + 1];
       let b = srcData[si + 2];

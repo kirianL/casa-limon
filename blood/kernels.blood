@@ -409,3 +409,295 @@ pub fn orphans_in(rgb: [u32], w: u32, h: u32, x0: u32, y0: u32, bw: u32, bh: u32
     }
     n
 }
+
+fn clamp_u8_f64(v: f64) -> f64 {
+    if (v < 0.0) { 0.0 } else if (v > 255.0) { 255.0 } else { v }
+}
+
+fn bayer4_norm(x: u64, y: u64) -> f64 {
+    let idx = ((y & 3) << 2) | (x & 3)
+    let v: f64 =
+        if (idx == 0) { 0.0 }
+        else if (idx == 1) { 8.0 }
+        else if (idx == 2) { 2.0 }
+        else if (idx == 3) { 10.0 }
+        else if (idx == 4) { 12.0 }
+        else if (idx == 5) { 4.0 }
+        else if (idx == 6) { 14.0 }
+        else if (idx == 7) { 6.0 }
+        else if (idx == 8) { 3.0 }
+        else if (idx == 9) { 11.0 }
+        else if (idx == 10) { 1.0 }
+        else if (idx == 11) { 9.0 }
+        else if (idx == 12) { 15.0 }
+        else if (idx == 13) { 7.0 }
+        else if (idx == 14) { 13.0 }
+        else { 5.0 }
+    (v + 0.5) / 16.0
+}
+
+fn dist_rgb(r: f64, g: f64, b: f64, k: u32) -> f64 {
+    let dr = r - r_of(k)
+    let dg = g - g_of(k)
+    let db = b - b_of(k)
+    std.f64.sqrt(dr * dr * W_R + dg * dg * W_G + db * db * W_B)
+}
+
+// Ordered-dither quantization matching scripts/pixelize-directory.mjs.
+// `rgb` is w*h*3 bytes, `pal` is packed 0xRRGGBB u32, writes palette indices to `out_idx`.
+@export("cl_bayer_quantize")
+pub fn bayer_quantize(rgb: [u8], w: u32, h: u32, pal: [u32], spread: f64, mut out_idx: [u8]) {
+    let ww = w.to_u64()
+    let hh = h.to_u64()
+    let y: u64 = 0
+    while (y < hh) {
+        let x: u64 = 0
+        while (x < ww) {
+            let p_idx = y * ww + x
+            let at = p_idx * 3
+            let bias = (bayer4_norm(x, y) - 0.5) * spread
+            let r = clamp_u8_f64(rgb[at].to_f64() + bias)
+            let g = clamp_u8_f64(rgb[at + 1].to_f64() + bias)
+            let b = clamp_u8_f64(rgb[at + 2].to_f64() + bias)
+            let best: u64 = 0
+            let bd = dist_rgb(r, g, b, pal[0])
+            let i: u64 = 1
+            while (i < pal.len()) {
+                let d = dist_rgb(r, g, b, pal[i])
+                if (d < bd) { bd = d; best = i }
+                i += 1
+            }
+            out_idx[p_idx] = best.to_u8()
+            x += 1
+        }
+        y += 1
+    }
+}
+
+fn remap_sea_blue(k: u32) -> u32 {
+    if (k == 0x3C8872) { 0x35C9C8 }
+    else if (k == 0x286C5B) { 0x1BAAB2 }
+    else if (k == 0x1A5346) { 0x0F889B }
+    else if (k == 0x134234) { 0x0A6B82 }
+    else if (k == 0x103A22) { 0x07536A }
+    else if (k == 0x0A2817) { 0x06384E }
+    else { k }
+}
+
+fn remap_water_reflect(k: u32) -> u32 {
+    if (k == 0x5BA68F) { 0x76D1EC }
+    else if (k == 0x7ED6CD) { 0xA2F4EC }
+    else if (k == 0x164A2B) { 0x07536A }
+    else if (k == 0x23643B) { 0x0A6B82 }
+    else if (k == 0x3F9169) { 0x1BAAB2 }
+    else if (k == 0x3E5E3E) { 0x0F6880 }
+    else { k }
+}
+
+fn remap_stadium_halo(k: u32) -> u32 {
+    if (k == 0x225023) { 0x1570A3 }
+    else if (k == 0x3E5E3E) { 0x3170AD }
+    else if (k == 0x6D7B4A) { 0x4B83A0 }
+    else if (k == 0x968B50) { 0x7CB3CB }
+    else if (k == 0x134234) { 0x0F5E8E }
+    else if (k == 0x103A22) { 0x0F5E8E }
+    else if (k == 0x16381C) { 0x0F5E8E }
+    else { k }
+}
+
+// Sky & sea recolor pass matching steps 1, 1b, and 2 of recolorToCaribbeanBlue
+// in scripts/trace-jetty.mjs. Foliage, signs, and buildings stay untouched.
+// Returns sky_changed + sea_changed + reflect_changed packed in u32.
+@export("cl_recolor_sky_sea")
+pub fn recolor_sky_sea(mut px: [u32], w: u32, h: u32, is_lit: u32) -> u32 {
+    let ww = w.to_u64()
+    let hh = h.to_u64()
+    let sky_key: u32 = 0x164A2B
+    let sky_blue: u32 = 0x0F5E8E
+    let changed: u32 = 0
+
+    // 1) Sky & stray noise above Correos
+    let y: u64 = 0
+    while (y < 104 && y < hh) {
+        let x: u64 = 0
+        while (x < ww) {
+            let i = y * ww + x
+            let k = px[i]
+            if (k == sky_key) {
+                px[i] = sky_blue
+                changed += 1
+            } else if (y < 33 && x >= 390 && x < 460 && (k == 0x103A22 || k == 0x134234)) {
+                px[i] = sky_blue
+                changed += 1
+            }
+            x += 1
+        }
+        y += 1
+    }
+
+    // 1b) Stadium floodlight halo (lit mode only)
+    if (is_lit != 0) {
+        let hy: u64 = 0
+        while (hy < 32 && hy < hh) {
+            let hx: u64 = 580
+            while (hx < 676 && hx < ww) {
+                let i = hy * ww + hx
+                let m = remap_stadium_halo(px[i])
+                if (m != px[i]) { px[i] = m; changed += 1 }
+                hx += 1
+            }
+            hy += 1
+        }
+    }
+
+    // 2) Open sea & lower-water reflections
+    let wy: u64 = 68
+    while (wy < hh) {
+        let wx: u64 = 0
+        while (wx < ww) {
+            let in_water = wy >= 106 || (wy >= 96 && wx < 260) || (wy >= 68 && wx >= 746)
+            if (in_water) {
+                let i = wy * ww + wx
+                let k = px[i]
+                let mapped = remap_sea_blue(k)
+                if (mapped != k) {
+                    px[i] = mapped
+                    changed += 1
+                } else if (wy >= 106) {
+                    let ref_m = remap_water_reflect(k)
+                    if (ref_m != k) { px[i] = ref_m; changed += 1 }
+                }
+            }
+            wx += 1
+        }
+        wy += 1
+    }
+    changed
+}
+
+fn night_sea_lookup(r: u8, g: u8, b: u8) -> u32 {
+    let ri = r.to_i64()
+    let gi = g.to_i64()
+    let bi = b.to_i64()
+    if (near_rgb(ri, gi, bi, 53, 201, 200, 4)) { 0x185E80 }
+    else if (near_rgb(ri, gi, bi, 27, 170, 178, 4)) { 0x104569 }
+    else if (near_rgb(ri, gi, bi, 15, 136, 155, 4)) { 0x0B3152 }
+    else if (near_rgb(ri, gi, bi, 10, 107, 130, 4)) { 0x07203A }
+    else if (near_rgb(ri, gi, bi, 7, 83, 106, 4)) { 0x041224 }
+    else if (near_rgb(ri, gi, bi, 6, 56, 78, 4)) { 0x041224 }
+    else if (near_rgb(ri, gi, bi, 15, 104, 128, 4)) { 0x07203A }
+    else if (near_rgb(ri, gi, bi, 118, 209, 236, 4)) { 0x4DB3C9 }
+    else if (near_rgb(ri, gi, bi, 162, 244, 236, 4)) { 0x7EC8E0 }
+    else if (near_rgb(ri, gi, bi, 231, 251, 249, 4)) { 0xA4DCEF }
+    else { 0xFFFFFFFF }
+}
+
+fn near_rgb(r: i64, g: i64, b: i64, tr: i64, tg: i64, tb: i64, tol: i64) -> bool {
+    let dr = r - tr
+    let dg = g - tg
+    let db = b - tb
+    let adr = if (dr < 0) { -dr } else { dr }
+    let adg = if (dg < 0) { -dg } else { dg }
+    let adb = if (db < 0) { -db } else { db }
+    adr <= tol && adg <= tol && adb <= tol
+}
+
+fn sample_dither_sky_rgba(x: u64, y: u64, is_night: u32, total_h: u64) -> u32 {
+    let lead: u64 = 6
+    let c0: u32 = if (is_night != 0) { 0x0B2242 } else { 0x0C4F78 }
+    if (y < lead) { return c0 } // alpha 0 signaled by caller via y < lead
+    let denom = if (total_h > lead + 1) { total_h - lead - 1 } else { 1 }
+    let lin = (y - lead).to_f64() / denom.to_f64()
+    let cl = if (lin < 0.0) { 0.0 } else if (lin > 1.0) { 1.0 } else { lin }
+    let u = std.f64.pow(cl, 1.65)
+    let count: u64 = 4
+    let scaled = u * (count - 1).to_f64()
+    let idx = scaled.to_u64()
+    let safe_idx = if (idx >= count - 1) { count - 2 } else { idx }
+    let frac = scaled - safe_idx.to_f64()
+    let col_a: u32 =
+        if (is_night != 0) {
+            if (safe_idx == 0) { 0x0B2242 } else if (safe_idx == 1) { 0x0D253E } else { 0x0F2D54 }
+        } else {
+            if (safe_idx == 0) { 0x0C4F78 } else if (safe_idx == 1) { 0x0D5580 } else { 0x0E5A87 }
+        }
+    let col_b: u32 =
+        if (is_night != 0) {
+            if (safe_idx == 0) { 0x0D253E } else if (safe_idx == 1) { 0x0F2D54 } else { 0x153966 }
+        } else {
+            if (safe_idx == 0) { 0x0D5580 } else if (safe_idx == 1) { 0x0E5A87 } else { 0x0F5E8E }
+        }
+    let picked = if (frac > bayer4_norm(x, y)) { col_b } else { col_a }
+    if (safe_idx == 0 && picked == c0) { return 0x80000000 | picked } // high bit = transparent
+    picked
+}
+
+// Browser-ready helper: converts a w x h center panorama RGBA buffer into a
+// night/day processed RGBA buffer in place, writing transparent Bayer top rows.
+@export("cl_backdrop_recolor_rgba")
+pub fn backdrop_recolor_rgba(mut rgba: [u8], w: u32, h: u32, sky_pad: u32, world_x: u32, is_night: u32) {
+    let ww = w.to_u64()
+    let hh = h.to_u64()
+    let pad = sky_pad.to_u64()
+    let wx = world_x.to_u64()
+    let band_h = pad + 6
+    let y: u64 = 0
+    while (y < hh) {
+        let sy = pad + y
+        let x: u64 = 0
+        while (x < ww) {
+            let i = (y * ww + x) * 4
+            let r = rgba[i]
+            let g = rgba[i + 1]
+            let b = rgba[i + 2]
+            let a = rgba[i + 3]
+            let is_sky_blue = near_rgb(r.to_i64(), g.to_i64(), b.to_i64(), 15, 94, 142, 6)
+            if (y < 5) {
+                if (a < 255 || is_sky_blue) {
+                    let s = sample_dither_sky_rgba(wx + x, sy, is_night, band_h)
+                    let tr = (s >> 31) != 0 || sy < 6
+                    rgba[i] = ((s >> 16) & 255).to_u8()
+                    rgba[i + 1] = ((s >> 8) & 255).to_u8()
+                    rgba[i + 2] = (s & 255).to_u8()
+                    rgba[i + 3] = if (tr) { 0 } else { 255 }
+                } else {
+                    rgba[i + 3] = 255
+                }
+            } else if (is_night != 0) {
+                let is_kiosk_blue = x >= 304 && x <= 347 && y >= 60 && y <= 92 && near_rgb(r.to_i64(), g.to_i64(), b.to_i64(), 21, 112, 163, 6)
+                let is_stadium_blue = x >= 580 && x <= 676 && y < 36 && (near_rgb(r.to_i64(), g.to_i64(), b.to_i64(), 21, 112, 163, 6) || near_rgb(r.to_i64(), g.to_i64(), b.to_i64(), 49, 112, 173, 6))
+                if (is_sky_blue || is_kiosk_blue) {
+                    let s = sample_dither_sky_rgba(wx + x, sy, is_night, band_h)
+                    let tr = (s >> 31) != 0 || sy < 6
+                    rgba[i] = ((s >> 16) & 255).to_u8()
+                    rgba[i + 1] = ((s >> 8) & 255).to_u8()
+                    rgba[i + 2] = (s & 255).to_u8()
+                    rgba[i + 3] = if (tr) { 0 } else { 255 }
+                } else if (is_stadium_blue) {
+                    let s = sample_dither_sky_rgba(wx + x, sy, is_night, band_h)
+                    let sr = ((s >> 16) & 255).to_i64() + 18
+                    let sg = ((s >> 8) & 255).to_i64() + 24
+                    let sb = (s & 255).to_i64() + 36
+                    rgba[i] = (if (sr > 255) { 255 } else { sr }).to_u8()
+                    rgba[i + 1] = (if (sg > 255) { 255 } else { sg }).to_u8()
+                    rgba[i + 2] = (if (sb > 255) { 255 } else { sb }).to_u8()
+                    rgba[i + 3] = 255
+                } else if (y >= 68) {
+                    let mapped = night_sea_lookup(r, g, b)
+                    if (mapped != 0xFFFFFFFF) {
+                        rgba[i] = ((mapped >> 16) & 255).to_u8()
+                        rgba[i + 1] = ((mapped >> 8) & 255).to_u8()
+                        rgba[i + 2] = (mapped & 255).to_u8()
+                    }
+                    rgba[i + 3] = 255
+                } else {
+                    rgba[i + 3] = 255
+                }
+            } else {
+                rgba[i + 3] = 255
+            }
+            x += 1
+        }
+        y += 1
+    }
+}
