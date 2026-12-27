@@ -10,17 +10,17 @@
   .track-key, .race-controller, .map-stage
 ) {
   transition:
-    background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    background-color 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.52s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 .is-theme-switching :is(.btn, .a-cmd, .jetty-btn) {
   transition:
-    background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    background-color 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.52s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -207,15 +207,17 @@ export function initHeroScene() {
 
   const applyMode = (nextMode, syncLights = true) => {
     if (!PALETTES[nextMode]) return;
-    if (nextMode !== mode && !reducedMotion() && bgCanvas.width > 0 && bgCanvas.height > 0 && !bgDirty) {
-      prevBgCanvas.width = bgCanvas.width;
-      prevBgCanvas.height = bgCanvas.height;
-      prevBgCtx.clearRect(0, 0, prevBgCanvas.width, prevBgCanvas.height);
-      prevBgCtx.drawImage(bgCanvas, 0, 0);
+    if (nextMode !== mode && !reducedMotion() && W > 0 && H > 0) {
+      prevBgRef = getModeBackdrop(mode);
+      nextBgRef = getModeBackdrop(nextMode);
       prevMode = mode;
-      transStart = performance.now();
+      // Set transStart = 0 so the next rAF frame captures the exact start timestamp
+      // with zero synchronous paint stall or skipped first frame.
+      transStart = 0;
     } else {
       prevMode = null;
+      prevBgRef = null;
+      nextBgRef = getModeBackdrop(nextMode);
     }
     mode = nextMode;
     C = PALETTES[mode];
@@ -223,9 +225,8 @@ export function initHeroScene() {
     syncTopChrome(C.topBg);
     host.dataset.sky = mode;
     host.dataset.lit = String(lightsOn);
-    bgDirty = true;
+    bgDirty = false;
     startLoop();
-    render(performance.now());
   };
 
   let W = 320;
@@ -235,16 +236,16 @@ export function initHeroScene() {
   let rafId = 0;
   let bgDirty = true;
   let prevMode = null;
+  let prevBgRef = null;
+  let nextBgRef = null;
   let transStart = 0;
-  const TRANS_MS = 650;
+  const TRANS_MS = 520;
   let layout = { horizonY: 46, sunX: 170, sunY: 45, sunR: 12 };
   const ripples = [];
   const boats = [];
 
   const bgCanvas = document.createElement("canvas");
   const bgCtx = bgCanvas.getContext("2d", { alpha: true });
-  const prevBgCanvas = document.createElement("canvas");
-  const prevBgCtx = prevBgCanvas.getContext("2d", { alpha: true });
 
   const bp = (x, y, col, w = 1, h = 1) => {
     bgCtx.fillStyle = col;
@@ -404,11 +405,7 @@ export function initHeroScene() {
   };
 
   const bakeBackdrop = () => {
-    const cached = getModeBackdrop(mode);
-    bgCanvas.width = W;
-    bgCanvas.height = H;
-    bgCtx.clearRect(0, 0, W, H);
-    bgCtx.drawImage(cached, 0, 0);
+    nextBgRef = getModeBackdrop(mode);
     bgDirty = false;
   };
 
@@ -776,38 +773,47 @@ export function initHeroScene() {
     ctx.globalAlpha = prevAlpha;
   };
 
+  // Cubic ease-out matching CSS cubic-bezier(0.22, 1, 0.36, 1) so the hero
+  // canvas crossfade stays locked frame-for-frame with .hero::before.
+  const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+  const easeInOutSine = (t) => -(Math.cos(Math.PI * t) - 1) / 2;
+
   const render = (nowMs) => {
-    if (bgDirty) bakeBackdrop();
+    if (bgDirty || !nextBgRef) bakeBackdrop();
     const sec = nowMs / 1000;
     const { horizonY, sunX, sunR } = layout;
     lastFill = "";
 
     ctx.clearRect(0, 0, W, H);
-    let mix = 1;
-    if (prevMode && !reducedMotion()) {
-      mix = Math.min(1, Math.max(0, (nowMs - transStart) / TRANS_MS));
-      if (mix >= 1) prevMode = null;
+    let rawMix = 1;
+    if (prevMode && prevBgRef && !reducedMotion()) {
+      if (transStart === 0) transStart = nowMs;
+      rawMix = Math.min(1, Math.max(0, (nowMs - transStart) / TRANS_MS));
+      if (rawMix >= 1) {
+        prevMode = null;
+        prevBgRef = null;
+      }
     } else if (prevMode) {
       prevMode = null;
+      prevBgRef = null;
     }
 
-    if (prevMode) {
-      ctx.drawImage(prevBgCanvas, 0, 0);
-      ctx.globalAlpha = mix;
-      ctx.drawImage(bgCanvas, 0, 0);
+    if (prevMode && prevBgRef) {
+      const easedMix = easeOutCubic(rawMix);
+      ctx.drawImage(prevBgRef, 0, 0);
+      ctx.globalAlpha = easedMix;
+      ctx.drawImage(nextBgRef, 0, 0);
       ctx.globalAlpha = 1;
-      // Sequential set/rise handoff matching the jetty panorama (zero overlap)
-      if (mix < 0.48) {
-        const t = mix / 0.48;
-        const ease = t * t;
-        drawCelestialForMode(prevMode, ease * 18, 1 - ease);
-      } else if (mix > 0.52) {
-        const t = (1 - mix) / 0.48;
-        const ease = t * t;
-        drawCelestialForMode(mode, ease * 18, 1 - ease);
+      // Fluid sequential set/rise handoff with zero overlap
+      if (rawMix < 0.48) {
+        const e = easeInOutSine(rawMix / 0.48);
+        drawCelestialForMode(prevMode, e * 12, 1 - e);
+      } else if (rawMix > 0.52) {
+        const e = easeInOutSine((1 - rawMix) / 0.48);
+        drawCelestialForMode(mode, e * 12, 1 - e);
       }
     } else {
-      ctx.drawImage(bgCanvas, 0, 0);
+      ctx.drawImage(nextBgRef, 0, 0);
       drawCelestialForMode(mode, 0, 1);
     }
 
